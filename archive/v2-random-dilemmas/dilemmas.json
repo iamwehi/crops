@@ -1,0 +1,496 @@
+[
+  {
+    "id": "decree-or-council",
+    "title": "Rule by decree or by council",
+    "advisor": "Tribune",
+    "prompt": "The old guilds are deadlocked and the harbor works have stalled for a month. The Tribune urges you to cut through it: one signature from you and the work resumes tomorrow. The alternative is to convene the ward councils and let them argue it out in public.",
+    "options": [
+      {
+        "id": "decree",
+        "label": "Rule by decree",
+        "description": "The harbor reopens at once and the city breathes easier. The precedent sits quietly in the archive, ready for whoever holds the pen next.",
+        "effects": { "stability": 10, "cr": -2, "fragility": 2 },
+        "setsFlags": ["decree_power"],
+        "requires": [
+          { "noFlag": "independent_courts", "reason": "You made the judges independent. They would strike the decree down within the week." }
+        ]
+      },
+      {
+        "id": "council",
+        "label": "Convene the councils",
+        "description": "Weeks of noisy debate, lost trade and grumbling. But the decision belongs to the wards, and no single hand can reverse it.",
+        "effects": { "stability": -5, "prosperity": -3, "cr": 2 },
+        "setsFlags": ["ward_councils"]
+      }
+    ]
+  },
+  {
+    "id": "protocol",
+    "title": "Megacorp protocol or open protocol",
+    "advisor": "Envoy",
+    "prompt": "A megacorp offers to run the city's payments and messaging on its platform, free for ten years, with a generous signing bonus. The Engineer objects: the protocol is closed, and the keys would sit in another city's vault. Building on open protocols would cost money and time you do not have.",
+    "options": [
+      {
+        "id": "megacorp",
+        "label": "Sign the megacorp deal",
+        "description": "Money flows in and everything just works. The city now speaks a language only one company can read or change.",
+        "effects": { "prosperity": 12, "os": -3, "fragility": 3 },
+        "setsFlags": ["megacorp_platform"]
+      },
+      {
+        "id": "open",
+        "label": "Fund open protocols",
+        "description": "Slow, expensive, and clunky at first. Anyone can audit it, fork it, or run it, including the city's own engineers.",
+        "effects": { "prosperity": -6, "os": 3, "se": 1 },
+        "setsFlags": ["open_protocols"]
+      }
+    ]
+  },
+  {
+    "id": "cameras-or-trust",
+    "title": "Cameras or trust",
+    "advisor": "Spymaster",
+    "prompt": "Thefts in the market district have doubled since winter. The Spymaster lays out plans for a camera on every corner, with face matching wired straight to the watch house. The ward elders propose something slower: neighborhood patrols, mediators, and jobs for the young.",
+    "options": [
+      {
+        "id": "cameras",
+        "label": "Build the camera grid",
+        "description": "Crime drops within weeks and the merchants applaud. Every citizen's movements are now recorded, by default, forever.",
+        "effects": { "stability": 10, "pr": -3, "fragility": 3 },
+        "setsFlags": ["camera_grid"],
+        "requires": [
+          { "noFlag": "ward_councils", "reason": "The ward councils voted the camera grid down, and you gave them the final say." }
+        ]
+      },
+      {
+        "id": "trust",
+        "label": "Fund community trust",
+        "description": "Results are slow and uneven, and the merchants complain loudly. The streets stay unwatched and people keep talking freely.",
+        "effects": { "stability": -4, "pr": 2, "cr": 1 },
+        "setsFlags": ["ward_patrols"]
+      }
+    ]
+  },
+  {
+    "id": "security-doctrine",
+    "title": "Security doctrine",
+    "advisor": "Spymaster",
+    "prompt": "The waterworks control system was breached last night; nothing was poisoned, this time. The Spymaster and the Engineer agree that something must change but disagree on what. One wants secrecy, one wants walls, and one wants less to defend.",
+    "options": [
+      {
+        "id": "obscurity",
+        "label": "Keep the code secret",
+        "description": "Attackers cannot study what they cannot see, and vendors pay well for exclusive contracts. Neither can your own engineers, and no one checks the vendors.",
+        "effects": { "prosperity": 5, "se": -2, "os": -1, "fragility": 4 },
+        "setsFlags": ["secret_code"],
+        "requires": [
+          { "noFlag": "open_protocols", "reason": "The city's protocols are already public. There is no secret left to keep." }
+        ]
+      },
+      {
+        "id": "control",
+        "label": "Walls and gatekeepers",
+        "description": "Permissions, checkpoints and a new office of gatekeepers. It works while the gatekeepers stay loyal, and it watches everyone who passes.",
+        "effects": { "stability": 6, "se": 1, "pr": -2, "fragility": 2 },
+        "setsFlags": ["gatekeepers"]
+      },
+      {
+        "id": "simplicity",
+        "label": "Strip it down",
+        "description": "Rip out features until what remains can be audited by anyone. Expensive and unglamorous, with no single point of control left to seize.",
+        "effects": { "prosperity": -6, "se": 3, "os": 1 },
+        "setsFlags": ["audited_systems"],
+        "requires": [
+          { "noFlag": "megacorp_platform", "reason": "The city's systems run on the megacorp's platform. You can't strip down code you don't own." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreign-censorship",
+    "title": "A foreign empire demands censorship",
+    "advisor": "Journalist",
+    "prompt": "The empire across the strait buys half your grain. Its ambassador now demands that your printers and message boards remove anything critical of the emperor. The Journalist warns that once the removal machinery exists, it will not stay pointed at foreigners.",
+    "options": [
+      {
+        "id": "comply",
+        "label": "Comply quietly",
+        "description": "The trade deal holds and the granaries stay full. A censorship office now exists, staffed and waiting for its next list.",
+        "effects": { "prosperity": 8, "cr": -3, "fragility": 3 },
+        "setsFlags": ["censor_office"],
+        "requires": [
+          { "noFlag": "independent_courts", "reason": "Your independent courts have ruled that the printers' speech is protected. You cannot order it removed." }
+        ]
+      },
+      {
+        "id": "refuse",
+        "label": "Refuse and take the tariffs",
+        "description": "The empire slaps tariffs on everything you sell. Prices rise, tempers fray, and the presses keep running.",
+        "effects": { "prosperity": -8, "cr": 2, "stability": -2 }
+      },
+      {
+        "id": "build",
+        "label": "Build resistant infrastructure",
+        "description": "Fund mesh networks and distributed archives that no one, including you, can censor. Very expensive, and the empire hates it.",
+        "effects": { "prosperity": -10, "cr": 3, "os": 1 },
+        "setsFlags": ["mesh_network"],
+        "requires": [
+          { "noFlag": "megacorp_platform", "reason": "Every network in the city runs through the megacorp's platform, and its contract forbids competing networks." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "refugees",
+    "title": "Refugees from a starving neighbor",
+    "advisor": "Warden",
+    "prompt": "Harvests have failed to the south and thousands are walking north. The Warden says the city cannot feed them all; their own leader says they will work for every crust. Whatever you decide about the gates, someone must decide how newcomers are counted and known.",
+    "options": [
+      {
+        "id": "close",
+        "label": "Close the border",
+        "description": "The city stays calm and its stores last longer. Trade with the south withers, and the walkers turn toward other gates.",
+        "effects": { "stability": 4, "prosperity": -2 }
+      },
+      {
+        "id": "biometric",
+        "label": "Admit with biometric IDs",
+        "description": "Every newcomer is fingerprinted and logged into a central registry, and put to work quickly. The registry will outlive the crisis, and the ruler who made it.",
+        "effects": { "prosperity": 5, "pr": -3, "fragility": 3 },
+        "setsFlags": ["biometric_registry"]
+      },
+      {
+        "id": "credentials",
+        "label": "Admit with private credentials",
+        "description": "Newcomers get credentials that prove what they need to prove and nothing more. Slower to issue, and the old residents grumble at the cost.",
+        "effects": { "prosperity": 3, "stability": -3, "pr": 2, "se": 1 },
+        "setsFlags": ["private_credentials"],
+        "requires": [
+          { "noFlag": "secret_code", "reason": "Private credentials need cryptography anyone can check. Your secret code can't be trusted to deliver it." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "riot-rumors",
+    "title": "Riot rumors are spreading",
+    "advisor": "Tribune",
+    "prompt": "Anonymous messages claim the granary is empty and the council is hoarding bread. Crowds are gathering in the squares. The Tribune can have the message networks switched off by nightfall.",
+    "options": [
+      {
+        "id": "shutdown",
+        "label": "Shut down the networks",
+        "description": "A week of silence and the crowds disperse. Everyone learns the off switch exists, and who holds it.",
+        "effects": { "stability": 8, "cr": -3, "pr": -1, "fragility": 2 },
+        "setsFlags": ["network_killswitch"],
+        "requires": [
+          { "noFlag": "mesh_network", "reason": "The mesh network has no off switch. You built it that way." }
+        ]
+      },
+      {
+        "id": "speech",
+        "label": "Answer speech with speech",
+        "description": "Open the granary books, publish the ledgers, and argue in the squares. Tense days follow, and the network stays open.",
+        "effects": { "stability": -6, "cr": 2 },
+        "setsFlags": ["open_ledgers"]
+      }
+    ]
+  },
+  {
+    "id": "courts",
+    "title": "Who judges the judges?",
+    "advisor": "Magistrate",
+    "prompt": "The judges are appointed by the ruler and can be dismissed by the ruler. The Magistrate says this keeps the courts loyal and swift. The bar association says it makes every verdict a favor.",
+    "options": [
+      {
+        "id": "crown",
+        "label": "Keep the courts under the crown",
+        "description": "Verdicts stay quick and predictable, and they never embarrass you. Whoever wears the crown next inherits a bench that answers to them.",
+        "effects": { "stability": 4, "cr": -1, "fragility": 2 },
+        "setsFlags": ["crown_courts"],
+        "requires": [
+          { "noFlag": "ward_councils", "reason": "The ward councils have already claimed the right to confirm every judge." }
+        ]
+      },
+      {
+        "id": "independent",
+        "label": "Make the judges independent",
+        "description": "Judges get life terms and their own budget. They will rule against you, sometimes loudly, and nothing you do can stop them.",
+        "effects": { "stability": -3, "prosperity": -1, "cr": 2, "se": 1 },
+        "setsFlags": ["independent_courts"]
+      }
+    ]
+  },
+
+  {
+    "id": "pardon-plea",
+    "kind": "citizen",
+    "title": "A father begs for a pardon",
+    "advisor": "Hesk, a fisherman",
+    "prompt": "Hesk's daughter was caught smuggling grain into the poor quarter during the shortage, and the court gave her three years. He waits at your door with his cap in his hands. She fed forty families, he says, and you can end this with one word.",
+    "options": [
+      {
+        "id": "pardon",
+        "label": "Pardon her",
+        "description": "She walks free tonight and the poor quarter cheers your name. Everyone also learns that the law bends for those who reach your door.",
+        "effects": { "stability": 3, "cr": -1, "fragility": 1 },
+        "requires": [
+          { "noFlag": "independent_courts", "reason": "You made the judges independent. Pardons are no longer yours to give." },
+          { "noFlag": "ward_councils", "reason": "Pardons now go before the ward councils, and they will not overrule a jury for you." }
+        ]
+      },
+      {
+        "id": "appeal",
+        "label": "Speak at her appeal",
+        "description": "You argue for mercy in open court, like any citizen. The judges may or may not listen.",
+        "effects": { "stability": -1, "cr": 1 }
+      },
+      {
+        "id": "stand",
+        "label": "Let the sentence stand",
+        "description": "The law is the law. Hesk leaves without a word, and the poor quarter remembers.",
+        "effects": { "stability": -2 }
+      }
+    ]
+  },
+  {
+    "id": "market-theft",
+    "kind": "citizen",
+    "title": "Robbed in broad daylight",
+    "advisor": "Ilsa, a spice merchant",
+    "prompt": "Someone emptied Ilsa's strongbox while she was arguing with a customer. She wants the thief found before the week is out. She also wants to know what your city can actually do for her.",
+    "options": [
+      {
+        "id": "footage",
+        "label": "Pull the camera footage",
+        "description": "The thief is identified within the hour. So is everyone else who walked through the market that day.",
+        "effects": { "stability": 2, "pr": -1, "fragility": 1 },
+        "requires": [
+          { "flag": "camera_grid", "reason": "There is no camera grid. Nobody recorded the market." }
+        ]
+      },
+      {
+        "id": "registry",
+        "label": "Match prints in the registry",
+        "description": "The registry finds a match: a refugee boy. A database built to hand out aid is now used for policing.",
+        "effects": { "stability": 2, "pr": -2, "fragility": 1 },
+        "requires": [
+          { "flag": "biometric_registry", "reason": "There is no biometric registry to search." }
+        ]
+      },
+      {
+        "id": "street",
+        "label": "Ask the street",
+        "description": "Neighbors talk freely, and by evening the strongbox is back, a few coins lighter.",
+        "effects": { "stability": 1, "cr": 1 },
+        "requires": [
+          { "min": { "cr": 1 }, "reason": "People here have learned to keep quiet around officials. Nobody saw anything." }
+        ]
+      },
+      {
+        "id": "shrug",
+        "label": "Admit the watch is stretched thin",
+        "description": "Honest, and unsatisfying. Ilsa tells everyone at the market.",
+        "effects": { "stability": -2, "prosperity": -1 }
+      }
+    ]
+  },
+  {
+    "id": "press-license",
+    "kind": "citizen",
+    "title": "A pamphleteer needs a license",
+    "advisor": "Teodor, a pamphleteer",
+    "prompt": "Teodor's pamphlets call you a tyrant in training, with cartoons. He needs a printing license to keep going, and the clerk has passed the decision up to you. Half your court would love to see him silenced.",
+    "options": [
+      {
+        "id": "deny",
+        "label": "Deny the license",
+        "description": "Teodor goes quiet. Somebody now keeps a list of what may be printed.",
+        "effects": { "cr": -2, "stability": 3, "fragility": 1 },
+        "requires": [
+          { "anyFlag": ["censor_office", "decree_power"], "reason": "No office could deny him, and you hold no decree power to do it yourself." },
+          { "max": { "cr": 3 }, "reason": "The city's tradition of free printing runs too deep now. A denial would bring every printer into the streets." }
+        ]
+      },
+      {
+        "id": "grant",
+        "label": "Grant the license",
+        "description": "The cartoons get worse. The city laughs, sometimes at you and sometimes with you.",
+        "effects": { "cr": 1, "stability": -2 }
+      },
+      {
+        "id": "sinecure",
+        "label": "Offer him a post at the archives",
+        "description": "A comfortable salary, and the pamphlets stop. The next critic knows the price.",
+        "effects": { "prosperity": -2, "cr": -1, "fragility": 1 }
+      }
+    ]
+  },
+  {
+    "id": "erase-me",
+    "kind": "citizen",
+    "title": "Erase me",
+    "advisor": "Noor, a nurse from the south",
+    "prompt": "Noor came north in the famine and was fingerprinted at the gate. Now she has heard that the registry is being shared with the empire's agents. In front of a crowd, she asks you to delete her record.",
+    "requires": [{ "flag": "biometric_registry" }],
+    "weight": 4,
+    "options": [
+      {
+        "id": "delete",
+        "label": "Delete her record",
+        "description": "Her record is gone. Tomorrow a hundred more will ask.",
+        "effects": { "pr": 1, "stability": -1 },
+        "requires": [
+          { "noFlag": "secret_code", "reason": "The registry runs on the vendor's secret code. Only they can delete records, and they won't." }
+        ]
+      },
+      {
+        "id": "wipe",
+        "label": "Destroy the whole registry",
+        "description": "Expensive and chaotic, and aid distribution grinds to a halt for a month. The tool is gone, for you and for whoever comes next.",
+        "effects": { "pr": 3, "prosperity": -3, "stability": -2, "fragility": -2 },
+        "clearsFlags": ["biometric_registry"],
+        "requires": [
+          { "noFlag": "megacorp_platform", "reason": "The registry lives on the megacorp's platform, and the contract forbids deleting data." },
+          { "noFlag": "secret_code", "reason": "The registry runs on the vendor's secret code. Only they can delete records, and they won't." }
+        ]
+      },
+      {
+        "id": "refuse",
+        "label": "Refuse",
+        "description": "The registry stays whole. Noor stops coming to work at the infirmary.",
+        "effects": { "stability": 1, "pr": -1, "fragility": 1 }
+      }
+    ]
+  },
+  {
+    "id": "dark-night",
+    "kind": "citizen",
+    "title": "The night the networks went dark",
+    "advisor": "Bram, a courier",
+    "prompt": "During the shutdown, Bram's mother fell ill and he could not reach a healer in time. He stands in the square holding her shawl. He asks one question: will you ever do it again?",
+    "requires": [{ "flag": "network_killswitch" }],
+    "weight": 4,
+    "options": [
+      {
+        "id": "promise",
+        "label": "Promise never to use it again",
+        "description": "The crowd softens. The switch is still there, and your promise does not bind whoever comes next.",
+        "effects": { "stability": 2 }
+      },
+      {
+        "id": "dismantle",
+        "label": "Dismantle the switch",
+        "description": "Engineers rip out the off switch in public. It costs money and some sleep, and no ruler will ever silence the city that way again.",
+        "effects": { "stability": -2, "prosperity": -2, "cr": 2, "fragility": -2 },
+        "clearsFlags": ["network_killswitch"],
+        "requires": [
+          { "noFlag": "megacorp_platform", "reason": "The off switch is a feature of the megacorp's platform. You can promise not to press it, but you can't remove it." }
+        ]
+      },
+      {
+        "id": "compensate",
+        "label": "Pay him quietly",
+        "description": "Bram takes the money and goes home. The question hangs in the square unanswered.",
+        "effects": { "prosperity": -3, "stability": 1, "fragility": 1 }
+      }
+    ]
+  },
+  {
+    "id": "waterworks-hacker",
+    "kind": "citizen",
+    "title": "A hole in the waterworks",
+    "advisor": "Wren, a young hacker",
+    "prompt": "Wren is sixteen. She walked into the palace with proof that anyone can open the city's floodgates from a tavern. She wants nothing but credit, and the Spymaster wants her in a cell.",
+    "options": [
+      {
+        "id": "bounty",
+        "label": "Pay a bounty and publish the fix",
+        "description": "The flaw is fixed in daylight, and every hacker in the city learns that reporting pays.",
+        "effects": { "se": 2, "os": 1, "prosperity": -2 },
+        "setsFlags": ["bug_bounty"],
+        "requires": [
+          { "noFlag": "secret_code", "reason": "The waterworks code is the vendor's secret. You can't publish a fix to code you aren't allowed to show." }
+        ]
+      },
+      {
+        "id": "arrest",
+        "label": "Arrest her",
+        "description": "The Spymaster is satisfied. The next person who finds a hole will sell it instead.",
+        "effects": { "se": -2, "cr": -1, "stability": 2, "fragility": 1 }
+      },
+      {
+        "id": "hush",
+        "label": "Hire her and keep it quiet",
+        "description": "The hole is patched in secret. Nobody checks whether it was the only one.",
+        "effects": { "se": -1, "prosperity": 1, "fragility": 1 }
+      }
+    ]
+  },
+  {
+    "id": "informant",
+    "kind": "citizen",
+    "title": "A landlord with a list",
+    "advisor": "Pell, a landlord",
+    "prompt": "Pell has noticed tenants meeting late at night and talking about you. He offers a list of names and suggests the watch keep an eye on them. He asks only that you remember his help.",
+    "options": [
+      {
+        "id": "list",
+        "label": "Take the list",
+        "description": "The watch now has names. The meetings move somewhere else, and so does the trust.",
+        "effects": { "pr": -2, "cr": -1, "stability": 3, "fragility": 2 },
+        "setsFlags": ["informant_files"],
+        "requires": [
+          { "max": { "pr": 2 }, "reason": "Your city's privacy has become law. No office may keep files on who meets whom." }
+        ]
+      },
+      {
+        "id": "messages",
+        "label": "Have the megacorp open their messages",
+        "description": "You learn everything they said. So does the megacorp, and it keeps a copy.",
+        "effects": { "pr": -3, "stability": 3, "fragility": 2 },
+        "setsFlags": ["informant_files"],
+        "requires": [
+          { "flag": "megacorp_platform", "reason": "The city's messages don't pass through anyone who could open them." }
+        ]
+      },
+      {
+        "id": "dismiss",
+        "label": "Send him away",
+        "description": "Pell leaves offended. The tenants keep meeting, and nobody is watching.",
+        "effects": { "pr": 1, "stability": -1 }
+      }
+    ]
+  },
+  {
+    "id": "clockmakers",
+    "kind": "citizen",
+    "title": "The clockmakers' offer",
+    "advisor": "Oda, master of the clockmakers' guild",
+    "prompt": "The clockmakers' guild offers a hundred volunteers to maintain the city's systems for free. They have one condition: they must be able to read every line of the code they maintain.",
+    "options": [
+      {
+        "id": "accept",
+        "label": "Open the code to them",
+        "description": "Free maintenance and a hundred new pairs of eyes. Bugs get found, and they get fixed in public.",
+        "effects": { "os": 1, "se": 1, "prosperity": 3 },
+        "requires": [
+          { "noFlag": "secret_code", "reason": "Your security doctrine keeps the code secret, even from volunteers." },
+          { "min": { "os": 2 }, "reason": "The city's systems are closed and tangled. There is nothing the volunteers could read." }
+        ]
+      },
+      {
+        "id": "contract",
+        "label": "Hire them under contract",
+        "description": "They'll work under secrecy agreements, at full price. You control what they see.",
+        "effects": { "prosperity": -3, "se": 1 }
+      },
+      {
+        "id": "decline",
+        "label": "Decline politely",
+        "description": "The systems stay with the vendors. Nothing changes, and that is a choice too.",
+        "effects": { "fragility": 1 }
+      }
+    ]
+  }
+]

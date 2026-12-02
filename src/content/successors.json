@@ -1,0 +1,138 @@
+[
+  {
+    "id": "big-brother",
+    "title": "Big Brother",
+    "axis": "pr",
+    "summary": "You neglected privacy most. Your successor watches everyone.",
+    "people": [
+      {
+        "when": {
+          "flag": "camera_grid",
+          "noFlag": "hollis_arrested"
+        },
+        "name": "Hollis",
+        "text": "Hollis inherits the camera room and never leaves it. Every face, every corner, every hour. The city learns to live as if it is always watched, because it is."
+      },
+      {
+        "when": {
+          "flag": "message_access"
+        },
+        "name": "The Minister of Records",
+        "text": "The door you opened into one boy's messages turns out to open into everyone's. The new Minister of Records reads them all, and keeps notes."
+      },
+      {
+        "name": "The Minister of Records",
+        "text": "The new ruler starts with a census: names, faces, habits, friends. Your records are the first page."
+      }
+    ]
+  },
+  {
+    "id": "ministry-of-truth",
+    "title": "The Ministry of Truth",
+    "axis": "cr",
+    "summary": "You neglected censorship resistance most. Your successor decides what is true.",
+    "people": [
+      {
+        "when": {
+          "noneOf": [
+            "brandt_arrested",
+            "brandt_exposed"
+          ]
+        },
+        "name": "Councillor Brandt",
+        "text": "Brandt finally gets the chair he always wanted. He keeps your licenses, your airwaves and your decrees, and the city hears only what Brandt says it should."
+      },
+      {
+        "name": "The Censor General",
+        "text": "The new ruler appoints a Censor General on the first day. Every post is checked and every broadcast approved. The city goes quiet."
+      }
+    ]
+  },
+  {
+    "id": "vendor-king",
+    "title": "The Vendor King",
+    "axis": "os",
+    "summary": "You neglected open source most. Your successor rules through code nobody can read.",
+    "people": [
+      {
+        "when": {
+          "flag": "vendor_lockin"
+        },
+        "name": "Castellan Systems",
+        "text": "The new ruler is a figurehead. Castellan's code runs the city, and Castellan's lawyers run the ruler. Nobody can read what the software does, so nobody can stop it."
+      },
+      {
+        "when": {
+          "flag": "opaque_laws"
+        },
+        "name": "The Readers",
+        "text": "Only a handful of people can read Brandt's law, and they rule through it. Every ruling is legal, because only they can say what legal means."
+      },
+      {
+        "name": "The Integrator",
+        "text": "The new ruler hires one contractor to run everything, and the contractor keeps the keys. The city works until the day the contractor's price goes up."
+      }
+    ]
+  },
+  {
+    "id": "strongman",
+    "title": "The Strongman",
+    "axis": "se",
+    "summary": "You neglected real security most. Your successor offers safety, and takes everything for it.",
+    "people": [
+      {
+        "when": {
+          "flag": "police_powers"
+        },
+        "name": "Sergeant Dace",
+        "text": "Dace doesn't seize power. He keeps using the powers you gave him, and one day there is nobody left to tell him to stop."
+      },
+      {
+        "name": "The General",
+        "text": "The new ruler promises security and delivers walls: checkpoints, permissions, gatekeepers. The walls keep the citizens in as well as the threats out."
+      }
+    ]
+  },
+  {
+    "id": "steward",
+    "title": "The Steward",
+    "summary": "You left no tools of control worth seizing. Your successor can't do much harm, whoever they are.",
+    "people": [
+      {
+        "when": {
+          "anyFlag": [
+            "teo_heard",
+            "teo_trusts_you"
+          ]
+        },
+        "name": "Teo",
+        "text": "Years later the city chooses Teo. He runs it the way you left it: open, readable and hard to abuse. Mostly, he fixes bugs."
+      },
+      {
+        "name": "A forgettable councillor",
+        "text": "Nobody remembers the next ruler's name. That's the point: in this city, no ruler can do much, for good or ill, without everyone else."
+      }
+    ]
+  },
+  {
+    "id": "opportunist",
+    "title": "The Opportunist",
+    "summary": "No single tyranny, but a few levers left within reach. Your successor pulls each one, to see what it does.",
+    "people": [
+      {
+        "when": {
+          "noneOf": [
+            "brandt_arrested",
+            "brandt_exposed"
+          ]
+        },
+        "name": "Councillor Brandt",
+        "text": "Brandt takes the chair. He is no tyrant, but he finds the few levers you left behind and pulls each of them once, to see what happens."
+      },
+      {
+        "name": "An ambitious minister",
+        "text": "An ambitious minister takes over, finds the few levers you left behind, and pulls each of them once, to see what happens."
+      }
+    ]
+  }
+]

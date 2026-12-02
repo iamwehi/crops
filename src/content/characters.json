@@ -1,0 +1,251 @@
+[
+  {
+    "id": "teo",
+    "name": "Teo",
+    "role": "a talented teenager",
+    "bio": "Sixteen. Writes code better than your engineers, and says so.",
+    "status": [
+      {
+        "when": {
+          "flag": "teo_punished"
+        },
+        "text": "Sent to juvenile court as a rebel"
+      },
+      {
+        "when": {
+          "flag": "teo_confessed"
+        },
+        "text": "Left the rebellion and told you everything"
+      },
+      {
+        "when": {
+          "flag": "teo_caught"
+        },
+        "text": "Caught at the rebels' warehouse, sent home"
+      },
+      {
+        "when": {
+          "flag": "teo_betrayed"
+        },
+        "text": "Knows you read his messages"
+      },
+      {
+        "when": {
+          "flag": "teo_followed"
+        },
+        "text": "Noticed the patrol car"
+      },
+      {
+        "when": {
+          "flag": "teo_trusts_you"
+        },
+        "text": "Trusts you"
+      },
+      {
+        "when": {
+          "flag": "teo_heard"
+        },
+        "text": "His free press law is on the books"
+      },
+      {
+        "when": {
+          "flag": "teo_questioned"
+        },
+        "text": "Has a police file"
+      },
+      {
+        "when": {
+          "flag": "teo_ignored"
+        },
+        "text": "Disappointed in you"
+      },
+      {
+        "text": "Out at odd hours"
+      }
+    ]
+  },
+  {
+    "id": "noor",
+    "name": "Noor",
+    "role": "a migrant mother of two",
+    "bio": "An engineer in her old country. Here, she sells bread so her children can eat.",
+    "status": [
+      {
+        "when": {
+          "flag": "noor_deported"
+        },
+        "text": "Deported with her children"
+      },
+      {
+        "when": {
+          "flag": "noor_hired"
+        },
+        "text": "Building the city's open software"
+      },
+      {
+        "when": {
+          "flag": "noor_whistleblower"
+        },
+        "text": "Exposed Castellan's backdoor"
+      },
+      {
+        "when": {
+          "flag": "noor_banked"
+        },
+        "text": "Has a bank account at last"
+      },
+      {
+        "when": {
+          "flag": "noor_unbanked"
+        },
+        "text": "Paid in cash, when she is paid"
+      },
+      {
+        "when": {
+          "flag": "noor_detained"
+        },
+        "text": "Released from your cells"
+      },
+      {
+        "text": "Selling bread at the market"
+      }
+    ]
+  },
+  {
+    "id": "brandt",
+    "name": "Councillor Brandt",
+    "role": "your political opponent",
+    "bio": "Loud, clever and patient. He has always believed the city should be his.",
+    "status": [
+      {
+        "when": {
+          "flag": "brandt_exposed"
+        },
+        "text": "Convicted in open court"
+      },
+      {
+        "when": {
+          "flag": "brandt_arrested"
+        },
+        "text": "In a cell, without trial"
+      },
+      {
+        "when": {
+          "flag": "brandt_deal"
+        },
+        "text": "A minister, by your deal"
+      },
+      {
+        "when": {
+          "flag": "opaque_laws"
+        },
+        "text": "His law is on the books"
+      },
+      {
+        "when": {
+          "flag": "elections"
+        },
+        "text": "Lost the election. Says it was stolen"
+      },
+      {
+        "text": "In opposition"
+      }
+    ]
+  },
+  {
+    "id": "hollis",
+    "name": "Hollis",
+    "role": "a brilliant, erratic engineer",
+    "bio": "The city's best engineer and its least predictable. Builds prototypes on his balcony.",
+    "status": [
+      {
+        "when": {
+          "flag": "hollis_arrested"
+        },
+        "text": "Arrested"
+      },
+      {
+        "when": {
+          "flag": "camera_grid"
+        },
+        "text": "Running the camera room"
+      },
+      {
+        "when": {
+          "flag": "cameras_refused"
+        },
+        "text": "Took his cameras down, sulking"
+      },
+      {
+        "when": {
+          "flag": "hollis_angry"
+        },
+        "text": "Furious with you"
+      },
+      {
+        "when": {
+          "flag": "hollis_trusted"
+        },
+        "text": "Trusts you"
+      },
+      {
+        "text": "Tinkering"
+      }
+    ]
+  },
+  {
+    "id": "ruth",
+    "name": "Ruth",
+    "role": "a bank manager",
+    "bio": "A regular, tired bank worker. She follows the rules because they're the rules, and because breaking them means more paperwork.",
+    "status": [
+      {
+        "when": {
+          "anyFlag": [
+            "bank_fixed",
+            "bug_bounty"
+          ]
+        },
+        "text": "Her vault is fixed"
+      },
+      {
+        "when": {
+          "flag": "vault_hole"
+        },
+        "text": "Police at every door. The probing goes on"
+      },
+      {
+        "when": {
+          "flag": "open_payments"
+        },
+        "text": "Losing customers to the open network"
+      },
+      {
+        "text": "Managing the city bank"
+      }
+    ]
+  },
+  {
+    "id": "dace",
+    "name": "Sergeant Dace",
+    "role": "a police officer",
+    "bio": "Honest, tired, and always asking for a little more power.",
+    "status": [
+      {
+        "when": {
+          "flag": "police_powers"
+        },
+        "text": "Holds warrantless powers"
+      },
+      {
+        "when": {
+          "flag": "audited_police"
+        },
+        "text": "Every search he makes is logged"
+      },
+      {
+        "text": "Walking his beat"
+      }
+    ]
+  }
+]

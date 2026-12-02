@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CROPS: the walkaway test</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>CROPS <span class="subtitle">six citizens, four acts, and a city that has to survive you</span></h1>
+      <nav id="meta" aria-label="Run"></nav>
+    </header>
+
+    <nav id="acts" class="acts-bar" aria-label="Acts"></nav>
+
+    <main class="layout">
+      <section id="act" class="panel act-panel" aria-live="polite"></section>
+
+      <aside class="side">
+        <section class="panel cast-panel" aria-label="Citizens">
+          <h3 class="panel-title">The people <span class="muted">(hover for their story)</span></h3>
+          <div id="cast"></div>
+        </section>
+
+        <section class="panel charts-panel" aria-label="Charts">
+          <figure>
+            <figcaption>CROPS alignment <span class="muted">(each axis −10 to +10)</span></figcaption>
+            <div id="radar"></div>
+          </figure>
+          <figure>
+            <figcaption>CROPS axes by decision <span class="muted">(A2–A5 mark the acts)</span></figcaption>
+            <div id="timeline"></div>
+          </figure>
+          <figure>
+            <figcaption>Prosperity and stability <span class="muted">(0 to 100)</span></figcaption>
+            <div id="stats"></div>
+          </figure>
+          <figure>
+            <figcaption>Your city <span class="muted">(what your choices have built)</span></figcaption>
+            <div id="institutions"></div>
+          </figure>
+          <figure id="fragility" hidden>
+            <figcaption>Fragility <span class="muted">(hidden during play)</span></figcaption>
+            <div id="fragility-chart"></div>
+          </figure>
+        </section>
+      </aside>
+
+      <section class="panel tree-panel" aria-label="Decision tree">
+        <h3 class="panel-title">Your path <span class="muted">(gray stubs are roads not taken, ✕ marks options that were impossible; hover for details)</span></h3>
+        <div id="tree" class="tree-scroll"></div>
+      </section>
+
+      <section id="designer" class="panel designer-panel" hidden>
+        <h3 class="panel-title">Designer tool <span class="muted">(debug only)</span></h3>
+        <button id="simulate" type="button">Simulate playthroughs</button>
+        <div id="designer-output"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

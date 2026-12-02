@@ -1,0 +1,51 @@
+import { cropsAverage } from './state';
+import type { GameState } from './types';
+
+/** CROPS average at or above which the city counts as genuinely open. */
+export const HIGH_CROPS_AVG = 1.5;
+/** CROPS average at or below which the city counts as captured. */
+export const LOW_CROPS_AVG = -1;
+/** Fragility at or below which there are few tools left to abuse. */
+export const LOW_FRAGILITY = 3;
+/** Fragility at or above which the successor inherits levers to abuse (brittle, or captured if CROPS is also low). */
+export const HIGH_FRAGILITY = 6;
+
+export type EndingId = 'open' | 'captured' | 'brittle' | 'contested';
+
+export interface Ending {
+  id: EndingId;
+  title: string;
+  text: string;
+}
+
+export const ENDINGS: Record<EndingId, Ending> = {
+  open: {
+    id: 'open',
+    title: 'The open city',
+    text: 'The new ruler finds no tools to oppress with. The networks route around them, the code is public, the registries hold nothing worth seizing. They govern the way you did, because there is no other way left.',
+  },
+  captured: {
+    id: 'captured',
+    title: 'The captured city',
+    text: 'The new ruler turns your cameras and decrees against your own people. Every shortcut you built for order becomes a leash. The city was efficient under you; under them it is efficiently afraid.',
+  },
+  brittle: {
+    id: 'brittle',
+    title: 'The brittle city',
+    text: 'Some of what you built resists the new ruler, but too much was left within reach: a registry here, an off switch there. They cannot rule as a tyrant, yet they do not need to. A few well-placed levers are enough.',
+  },
+  contested: {
+    id: 'contested',
+    title: 'The contested city',
+    text: 'The new ruler inherits a city of half-measures. Some doors are locked from the inside, others stand open to whoever holds the keys. What happens next depends less on your choices than on theirs.',
+  },
+};
+
+/** Succession test: pick the ending for a final state. */
+export function selectEnding(state: GameState): Ending {
+  const avg = cropsAverage(state);
+  if (avg >= HIGH_CROPS_AVG && state.fragility <= LOW_FRAGILITY) return ENDINGS.open;
+  if (avg <= LOW_CROPS_AVG && state.fragility >= HIGH_FRAGILITY) return ENDINGS.captured;
+  if (state.fragility >= HIGH_FRAGILITY) return ENDINGS.brittle;
+  return ENDINGS.contested;
+}

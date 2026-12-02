@@ -1,0 +1,420 @@
+import { describe, expect, it } from 'vitest';
+import { CONTENT, loadStory } from '../content';
+import { resolveImpact } from './catastrophe';
+import { lockReason, meets } from './conditions';
+import { hash, mulberry32, parseSeed, pickWeighted } from './rng';
+import { applyOption, cropsAverage, initialState } from './state';
+import { characterStatus, getArc, makeStory, resolveAct, type StoryContent } from './story';
+import {
+  choose,
+  countPaths,
+  createRoot,
+  getOrCreateChild,
+  lockStats,
+  nodeOptions,
+  plannedLength,
+  playChoices,
+  playGreedy,
+  samplePaths,
+  startRun,
+  type Run,
+} from './tree';
+import { AXES, type GameState, type Option } from './types';
+import { selectCatastrophe, selectSuccessor, verdictFor, walkaway } from './walkaway';
+
+const story = loadStory();
+
+/** Sum of an option's effects on the four CROPS axes. */
+const cropsScore = (o: Option) => AXES.reduce((t, a) => t + (o.effects[a] ?? 0), 0);
+
+const state = (over: Partial<GameState> = {}): GameState => ({ ...initialState(), ...over });
+
+const clone = (): StoryContent => structuredClone(CONTENT);
+
+// The two extremes, played deterministically.
+const CROPS_PATH = ['release', 'open-payments', 'sign', 'elections', 'audit', 'publish', 'comment', 'talk', 'sensors', 'trial', 'simplify', 'ask'];
+const CONTROL_PATH = ['detain', 'back-ruth', 'question', 'rigged', 'certificate', 'deport', 'pass', 'messages', 'build', 'punish', 'grant', 'arrest'];
+
+describe('rng', () => {
+  it('mulberry32 is deterministic and in [0, 1)', () => {
+    const a = mulberry32(42);
+    const b = mulberry32(42);
+    for (let i = 0; i < 100; i++) {
+      const x = a();
+      expect(x).toBe(b());
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x).toBeLessThan(1);
+    }
+  });
+
+  it('parseSeed keeps integers and hashes strings', () => {
+    expect(parseSeed('123')).toBe(123);
+    expect(parseSeed('hello')).toBe(parseSeed('hello'));
+    expect(parseSeed('hello')).not.toBe(parseSeed('world'));
+  });
+
+  it('pickWeighted respects weights', () => {
+    const rng = mulberry32(1);
+    const picks = Array.from({ length: 2000 }, () => pickWeighted(rng, ['a', 'b'], (x) => (x === 'a' ? 3 : 1)));
+    const a = picks.filter((x) => x === 'a').length / picks.length;
+    expect(a).toBeGreaterThan(0.68);
+    expect(a).toBeLessThan(0.82);
+  });
+});
+
+describe('content validation', () => {
+  it('the shipped story is valid', () => {
+    expect(() => loadStory()).not.toThrow();
+  });
+
+  it('rejects an unknown flag', () => {
+    const c = clone();
+    c.arcs[0]!.options[0]!.setsFlags = ['no_such_flag'];
+    expect(() => makeStory(c)).toThrow(/unknown flag/);
+  });
+
+  it('rejects an arc whose options could all be locked', () => {
+    const c = clone();
+    for (const o of c.arcs[0]!.options) o.requires = [{ flag: 'elections', reason: 'x' }];
+    expect(() => makeStory(c)).toThrow(/without requirements/);
+  });
+
+  it('rejects a gated option without a reason', () => {
+    const c = clone();
+    c.arcs[0]!.options[0]!.requires = [{ flag: 'elections' }];
+    expect(() => makeStory(c)).toThrow(/reason/);
+  });
+
+  it('rejects an arc that is in no act, and an unknown character', () => {
+    const c = clone();
+    c.acts[0]!.slots.pop();
+    expect(() => makeStory(c)).toThrow(/not in any act/);
+    const d = clone();
+    d.arcs[0]!.characters = ['nobody'];
+    expect(() => makeStory(d)).toThrow(/unknown character/);
+  });
+
+  it('rejects a missing successor and a character without a fallback epilogue', () => {
+    const c = clone();
+    c.successors = c.successors.filter((s) => s.id !== 'steward');
+    expect(() => makeStory(c)).toThrow(/Missing successor/);
+    const d = clone();
+    d.epilogues = d.epilogues.filter((e) => !(e.character === 'dace' && !e.when && !e.successor));
+    expect(() => makeStory(d)).toThrow(/fallback epilogue/);
+  });
+
+  it('requires a catastrophe that can always strike', () => {
+    const c = clone();
+    for (const x of c.catastrophes) x.requires = [{ flag: 'elections' }];
+    expect(() => makeStory(c)).toThrow(/always strike/);
+  });
+
+  it('every character appears in at least one arc', () => {
+    for (const ch of story.characters) expect(story.arcs.some((a) => a.characters.includes(ch.id))).toBe(true);
+  });
+});
+
+describe('story structure', () => {
+  it('has four playable acts, one per CROPS axis, with 12 decisions', () => {
+    expect(story.acts.map((a) => a.axis)).toEqual(['cr', 'os', 'pr', 'se']);
+    expect(plannedLength(story)).toBe(12);
+  });
+
+  it('every complete run makes exactly 12 decisions, through the acts in order', () => {
+    for (const run of samplePaths(3, story, 300)) {
+      expect(run.steps).toHaveLength(12);
+      const acts = run.steps.map((s) => s.node.act);
+      expect(acts).toEqual([0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3]);
+      expect(run.walkaway).not.toBeNull();
+    }
+  });
+
+  it('the whole act is known when it starts, so the player can preview every arc', () => {
+    const run = playChoices(1, story, ['release', 'open-payments', 'sign', 'elections']);
+    const node = run.current!;
+    expect(node.act).toBe(1);
+    expect(node.actArcs).toEqual(['railway-audit', 'noor-castellan', 'brandt-law']);
+    choose(run, 'audit');
+    expect(run.current!.actArcs).toEqual(node.actArcs);
+    expect(run.current!.arcId).toBe('noor-castellan');
+  });
+
+  it('arc variants react to earlier acts: detaining Noor brings Castellan to your door', () => {
+    expect(resolveAct(story, 1, state({ flags: ['noor_detained'] }))).toContain('castellan-favor');
+    expect(resolveAct(story, 1, state({ flags: ['noor_free'] }))).toContain('noor-castellan');
+  });
+
+  it('Teo only comes to you himself if you listened and never read his messages', () => {
+    expect(resolveAct(story, 3, state({ flags: ['teo_trusts_you'] }))[0]).toBe('teo-truth');
+    expect(resolveAct(story, 3, state({ flags: ['teo_heard'] }))[0]).toBe('teo-truth');
+    expect(resolveAct(story, 3, state({ flags: ['teo_heard', 'teo_betrayed'] }))[0]).toBe('teo-caught');
+    expect(resolveAct(story, 3, state({ flags: ['teo_ignored'] }))[0]).toBe('teo-caught');
+  });
+
+  it('character status lines follow the story', () => {
+    const noor = story.characterById.get('noor')!;
+    expect(characterStatus(noor, initialState())).toBe('Selling bread at the market');
+    expect(characterStatus(noor, state({ flags: ['noor_detained', 'noor_deported'] }))).toMatch(/Deported/);
+  });
+});
+
+describe('determinism', () => {
+  it('the same seed and choices give the same walkaway', () => {
+    const a = playChoices(99, story, CROPS_PATH);
+    const b = playChoices(99, story, CROPS_PATH);
+    expect(a.states).toEqual(b.states);
+    expect(a.walkaway!.catastrophe.id).toBe(b.walkaway!.catastrophe.id);
+    expect(a.walkaway!.death).toBe(b.walkaway!.death);
+  });
+
+  it('different seeds vary the catastrophe and death, not the story', () => {
+    const cats = new Set<string>();
+    const deaths = new Set<string>();
+    for (let seed = 1; seed <= 40; seed++) {
+      const r = playChoices(seed, story, CROPS_PATH);
+      cats.add(r.walkaway!.catastrophe.id);
+      deaths.add(r.walkaway!.death);
+      expect(r.steps.map((s) => s.arc.id)).toEqual(playChoices(1, story, CROPS_PATH).steps.map((s) => s.arc.id));
+    }
+    expect(cats.size).toBeGreaterThan(2);
+    expect(deaths.size).toBeGreaterThan(1);
+  });
+
+  it('samplePaths is deterministic', () => {
+    const ids = (rs: Run[]) => rs.map((r) => r.steps.map((s) => s.option.id).join(',') + r.walkaway!.catastrophe.id);
+    expect(ids(samplePaths(5, story, 50))).toEqual(ids(samplePaths(5, story, 50)));
+  });
+
+  it('the tree is built lazily and reused', () => {
+    const root = createRoot(story);
+    const a = getOrCreateChild(root, 'release', story);
+    expect(getOrCreateChild(root, 'release', story)).toBe(a);
+    expect(root.children.size).toBe(1);
+  });
+});
+
+describe('locks across acts', () => {
+  it('backing Ruth means the treasury cannot pay Noor later', () => {
+    const run = playChoices(1, story, ['release', 'back-ruth', 'sign', 'elections', 'audit']);
+    const arc = getArc(story, run.current!.arcId);
+    const hire = arc.options.find((o) => o.id === 'hire')!;
+    expect(lockReason(run.current!.state, hire)).toMatch(/no bank account/);
+    expect(() => choose(run, 'hire')).toThrow(/locked/);
+  });
+
+  it("you can't read Teo's messages in a city of open, encrypted software", () => {
+    const run = playChoices(1, story, CROPS_PATH.slice(0, 7));
+    expect(run.current!.arcId).toBe('teo-parents');
+    expect(nodeOptions(run.current!, story).map((o) => o.id)).not.toContain('messages');
+    const control = playChoices(1, story, CONTROL_PATH.slice(0, 7));
+    expect(nodeOptions(control.current!, story).map((o) => o.id)).toContain('messages');
+  });
+
+  it("Brandt's unreadable law makes an open trial impossible", () => {
+    const run = playChoices(1, story, CONTROL_PATH.slice(0, 9));
+    const trial = getArc(story, run.current!.arcId).options.find((o) => o.id === 'trial')!;
+    expect(lockReason(run.current!.state, trial)).toMatch(/classified/);
+  });
+
+  it('privacy-preserving sensors need code someone can check', () => {
+    const sensors = getArc(story, 'camera-grid').options.find((o) => o.id === 'sensors')!;
+    expect(lockReason(state(), sensors)).toMatch(/Nobody could check/);
+    expect(lockReason(state({ flags: ['audited_railway'] }), sensors)).toBeNull();
+  });
+
+  it('every gated option is sometimes open and sometimes locked', () => {
+    for (const s of lockStats(samplePaths(11, story, 2000))) {
+      expect(s.locked, `${s.arcId}/${s.optionId} never locks`).toBeGreaterThan(0);
+      expect(s.locked, `${s.arcId}/${s.optionId} always locks`).toBeLessThan(s.shown);
+    }
+  });
+
+  it('no run is ever stuck: every arc always has an open option', () => {
+    for (const run of samplePaths(13, story, 500)) {
+      for (const st of run.steps) expect(nodeOptions(st.node, story).length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('walkaway test', () => {
+  it('privacy neglected most gives Big Brother; with the camera grid, it is Hollis', () => {
+    const s = state({ pr: -6, cr: -3, flags: ['camera_grid'] });
+    expect(selectSuccessor(s, story)).toBe('big-brother');
+    const w = walkaway(s, story, 1);
+    expect(w.successor.title).toBe('Big Brother');
+    expect(w.successorName).toBe('Hollis');
+  });
+
+  it('each neglected value has its own tyrant', () => {
+    expect(selectSuccessor(state({ cr: -5 }), story)).toBe('ministry-of-truth');
+    expect(selectSuccessor(state({ os: -5 }), story)).toBe('vendor-king');
+    expect(selectSuccessor(state({ se: -5 }), story)).toBe('strongman');
+  });
+
+  it('ties go to privacy first', () => {
+    expect(selectSuccessor(state({ pr: -4, cr: -4, se: -4, os: -4 }), story)).toBe('big-brother');
+  });
+
+  it('a city high on every value with few tools gets a steward; tools spoil it', () => {
+    const good = state({ cr: 3, os: 3, pr: 3, se: 3 });
+    expect(selectSuccessor(good, story)).toBe('steward');
+    expect(selectSuccessor({ ...good, flags: ['camera_grid', 'police_powers', 'decree_power'] }, story)).toBe('opportunist');
+  });
+
+  it('the Iron Ward can only win an election that exists', () => {
+    for (let seed = 0; seed < 200; seed++) {
+      expect(selectCatastrophe(state({ flags: ['brandt_exposed'] }), story, seed).id).not.toBe('iron-ward');
+    }
+    const withVotes = new Set(Array.from({ length: 200 }, (_, seed) => selectCatastrophe(state({ flags: ['brandt_exposed', 'elections'] }), story, seed).id));
+    expect(withVotes.has('iron-ward')).toBe(true);
+  });
+
+  it('a rebellion nobody stopped always strikes; an open trial ends it for good', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      // CONTROL_PATH charges Teo and buries the logs.
+      expect(playChoices(seed, story, CONTROL_PATH).walkaway!.catastrophe.id).toBe('rebellion');
+      expect(playChoices(seed, story, CROPS_PATH).walkaway!.catastrophe.id).not.toBe('rebellion');
+    }
+    // Arrested without trial, or bought off: it may still come back.
+    const later = (flag: string) => new Set(Array.from({ length: 300 }, (_, seed) => selectCatastrophe(state({ flags: [flag] }), story, seed).id));
+    expect(later('brandt_arrested').has('rebellion')).toBe(true);
+    expect(later('brandt_deal').has('rebellion')).toBe(true);
+    expect(later('brandt_arrested').size).toBeGreaterThan(1);
+  });
+
+  it('the vault hole: left open, it is turned against the city; fixed, it protects', () => {
+    const run = (bank: string) => playChoices(1, story, [...CROPS_PATH.slice(0, 11), bank]);
+    expect(run('guard').walkaway!.before.flags).toContain('vault_hole');
+    expect(run('ask').walkaway!.before.flags).not.toContain('vault_hole');
+    const bankRun = story.catastrophes.find((c) => c.id === 'bank-run')!;
+    const open = resolveImpact(state({ flags: ['vault_hole'] }), bankRun);
+    const fixed = resolveImpact(state({ flags: ['bank_fixed'] }), bankRun);
+    expect(open.turned.map((f) => f.label)).toContain('The open vault hole');
+    expect(fixed.held.map((f) => f.label)).toContain('A fixed vault');
+    expect(open.multiplier).toBeGreaterThan(fixed.multiplier);
+  });
+
+  it('nobody rules from a cell: no convicted Brandt, no arrested Hollis', () => {
+    for (const run of samplePaths(23, story, 3000)) {
+      const w = run.walkaway!;
+      const f = w.before.flags;
+      if (f.includes('brandt_exposed') || f.includes('brandt_arrested')) expect(w.successorName).not.toBe('Councillor Brandt');
+      if (f.includes('hollis_arrested')) expect(w.successorName).not.toBe('Hollis');
+    }
+  });
+
+  it('the CROPS path passes and the control path fails, for every seed', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const good = playChoices(seed, story, CROPS_PATH).walkaway!;
+      const bad = playChoices(seed, story, CONTROL_PATH).walkaway!;
+      expect(good.successor.id).toBe('steward');
+      expect(good.successorName).toBe('Teo');
+      expect(good.verdict).toBe('passed');
+      expect(bad.verdict).toBe('failed');
+      expect(bad.impact.multiplier).toBeGreaterThan(good.impact.multiplier);
+    }
+  });
+
+  it('greedy CROPS play beats greedy control play', () => {
+    const good = playGreedy(1, story, cropsScore).walkaway!;
+    const bad = playGreedy(1, story, (o) => -cropsScore(o)).walkaway!;
+    expect(good.verdict).toBe('passed');
+    expect(bad.verdict).toBe('failed');
+  });
+
+  it('only CROPS softens a catastrophe: high-CROPS runs take less of the blow', () => {
+    const runs = samplePaths(21, story, 3000);
+    const avg = (rs: Run[]) => rs.reduce((t, r) => t + r.walkaway!.impact.multiplier, 0) / rs.length;
+    const crops = runs.filter((r) => cropsAverage(r.walkaway!.before) >= 1.5);
+    const control = runs.filter((r) => cropsAverage(r.walkaway!.before) <= -0.5);
+    expect(crops.length).toBeGreaterThan(100);
+    expect(control.length).toBeGreaterThan(100);
+    expect(avg(crops)).toBeLessThan(0.8);
+    expect(avg(control)).toBeGreaterThan(1.2);
+  });
+
+  it('control is tempting: it pays more prosperity and stability while you rule', () => {
+    const good = playChoices(1, story, CROPS_PATH).walkaway!.before;
+    const bad = playChoices(1, story, CONTROL_PATH).walkaway!.before;
+    expect(bad.prosperity + bad.stability).toBeGreaterThan(good.prosperity + good.stability);
+  });
+
+  it('epilogues follow the path: a decreed account can be closed, a confession is remembered', () => {
+    const decree = playChoices(1, story, ['release', 'order', 'sign', 'elections', ...CROPS_PATH.slice(4)]).walkaway!;
+    const noor = decree.epilogues.find((e) => e.character.id === 'noor')!.text;
+    expect(noor).not.toMatch(/nobody can|cut her off/);
+    const confessed = playChoices(1, story, CROPS_PATH).walkaway!;
+    expect(confessed.before.flags).toContain('teo_confessed');
+    expect(meets(state({ flags: ['a', 'b'] }), { allOf: ['a', 'b'] })).toBe(true);
+    expect(meets(state({ flags: ['a'] }), { allOf: ['a', 'b'] })).toBe(false);
+  });
+
+  it('every character gets an epilogue', () => {
+    for (const run of samplePaths(17, story, 200)) {
+      const w = run.walkaway!;
+      expect(w.epilogues).toHaveLength(story.characters.length);
+      for (const e of w.epilogues) expect(e.text.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('verdicts', () => {
+    const base = resolveImpact(initialState(), story.catastrophes[0]!);
+    const impact = (multiplier: number) => ({ ...base, multiplier });
+    expect(verdictFor('steward', impact(0.5))).toBe('passed');
+    expect(verdictFor('steward', impact(1))).toBe('shaken');
+    expect(verdictFor('opportunist', impact(0.5))).toBe('shaken');
+    expect(verdictFor('opportunist', impact(1.3))).toBe('failed');
+    expect(verdictFor('big-brother', impact(0.2))).toBe('failed');
+  });
+});
+
+describe('catastrophe impact', () => {
+  it('an empty city takes exactly the full blow', () => {
+    const x = story.catastrophes.find((c) => c.id === 'war')!;
+    const r = resolveImpact(initialState(), x);
+    expect(r.multiplier).toBe(1);
+    expect(r.damage).toEqual(x.impact.base);
+  });
+
+  it('shields reduce and amplifiers increase the blow, within bounds', () => {
+    const x = story.catastrophes.find((c) => c.id === 'great-breach')!;
+    const shielded = resolveImpact(state({ os: 5, flags: ['open_gov_software', 'bug_bounty', 'minimal_systems'] }), x);
+    const exposed = resolveImpact(state({ flags: ['secret_code', 'vendor_lockin', 'camera_grid', 'message_access', 'police_powers'] }), x);
+    expect(shielded.multiplier).toBeLessThan(0.5);
+    expect(exposed.multiplier).toBeGreaterThan(1.5);
+    expect(exposed.multiplier).toBeLessThanOrEqual(2);
+    expect(exposed.damage.pr).toBeLessThan(0);
+  });
+});
+
+describe('state', () => {
+  it('applyOption clamps, and sets and clears flags', () => {
+    const s = applyOption(state({ cr: 9, flags: ['speech_licensing'] }), {
+      id: 'x',
+      label: '',
+      description: '',
+      effects: { cr: 5 },
+      setsFlags: ['free_press_law'],
+      clearsFlags: ['speech_licensing'],
+    });
+    expect(s.cr).toBe(10);
+    expect(s.flags).toEqual(['free_press_law']);
+  });
+
+  it('hash is stable', () => {
+    expect(hash(1, 'death')).toBe(hash(1, 'death'));
+  });
+});
+
+describe('snapshot', () => {
+  it('number of distinct complete paths', () => {
+    // Changes whenever content changes; update deliberately.
+    expect(countPaths(story)).toBe(354153);
+  });
+
+  it('runs can always be completed from a fresh start', () => {
+    const run = startRun(1, story);
+    while (run.current) choose(run, nodeOptions(run.current, story)[0]!.id);
+    expect(run.walkaway).not.toBeNull();
+  });
+});

@@ -1,0 +1,843 @@
+[
+  {
+    "id": "papers-please",
+    "title": "Papers, please",
+    "characters": [
+      "dace",
+      "noor"
+    ],
+    "prompt": "Sergeant Dace has arrested Noor at the market. She has no papers, and she has been selling bread through an unlicensed message board to feed her two children. Dace wants her held and the board taken down. The licensing rule is clear.",
+    "options": [
+      {
+        "id": "detain",
+        "label": "Hold her and shut the board down",
+        "description": "The rule is enforced and Dace is pleased. Noor spends a week in a cell while a neighbor looks after her children.",
+        "effects": {
+          "stability": 4,
+          "cr": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "speech_licensing",
+          "noor_detained"
+        ]
+      },
+      {
+        "id": "release",
+        "label": "Let her go: licenses are for printers, not people",
+        "description": "Noor goes home to her children. Dace mutters that you've made his job impossible.",
+        "effects": {
+          "cr": 2,
+          "stability": -3,
+          "pr": 1
+        },
+        "setsFlags": [
+          "noor_free"
+        ]
+      },
+      {
+        "id": "register",
+        "label": "Let her go, but enter her in a migrant register",
+        "description": "She goes home, and her name, face and address go into a new register of newcomers.",
+        "effects": {
+          "stability": 2,
+          "pr": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "noor_free",
+          "migrant_registry"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bank-account",
+    "title": "An account of her own",
+    "characters": [
+      "noor",
+      "ruth"
+    ],
+    "prompt": "Noor needs a bank account so she can be paid for work. Ruth, who manages the city bank, says no: no papers, no history, and the forms don't have a box for her. \"It isn't personal,\" Ruth says, tired. \"It's the rules.\"",
+    "options": [
+      {
+        "id": "back-ruth",
+        "label": "Back Ruth: no papers, no account",
+        "description": "The rules hold. Noor stays paid in cash, when she's paid at all.",
+        "effects": {
+          "stability": 2,
+          "cr": -1
+        },
+        "setsFlags": [
+          "noor_unbanked"
+        ]
+      },
+      {
+        "id": "order",
+        "label": "Order the bank to open it",
+        "description": "Ruth sighs and opens it. One more form at the end of a long day. A ruler who can order an account opened can order one closed just as easily.",
+        "effects": {
+          "cr": 1,
+          "stability": -1,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "noor_banked",
+          "decree_power"
+        ]
+      },
+      {
+        "id": "open-payments",
+        "label": "Fund an open payment network anyone can join",
+        "description": "Expensive, and the bank hates it. Nobody needs anyone's permission to be paid, Noor included.",
+        "effects": {
+          "prosperity": -6,
+          "cr": 2,
+          "os": 1,
+          "pr": 1
+        },
+        "setsFlags": [
+          "open_payments",
+          "noor_banked"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teo-bill",
+    "title": "The boy's bill",
+    "characters": [
+      "teo"
+    ],
+    "prompt": "Teo is sixteen and writes code better than your engineers. He has also written a law: anyone may publish anything without a license, and only a court may take it down. He hands it to you in person, nervous and very sure of himself.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign it into law",
+        "description": "The licensing rules are gone. The forums fill with noise, criticism and some very good ideas.",
+        "effects": {
+          "cr": 3,
+          "stability": -3
+        },
+        "setsFlags": [
+          "free_press_law",
+          "teo_heard"
+        ],
+        "clearsFlags": [
+          "speech_licensing"
+        ]
+      },
+      {
+        "id": "file",
+        "label": "Thank him and file it away",
+        "description": "Teo leaves polite and disappointed. He'll remember how it felt.",
+        "effects": {
+          "stability": 1
+        },
+        "setsFlags": [
+          "teo_ignored"
+        ]
+      },
+      {
+        "id": "question",
+        "label": "Have him questioned about who put him up to it",
+        "description": "Dace's men question a sixteen-year-old for an afternoon. A file is opened in his name.",
+        "effects": {
+          "cr": -2,
+          "stability": 2,
+          "fragility": 2,
+          "pr": -1
+        },
+        "setsFlags": [
+          "teo_questioned",
+          "informant_files"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brandt-elections",
+    "title": "Brandt demands elections",
+    "characters": [
+      "brandt"
+    ],
+    "prompt": "Councillor Brandt, your loudest opponent, stands up in the old assembly hall and demands elections. He means it, and he expects to win. The crowd behind him is large, and growing.",
+    "options": [
+      {
+        "id": "elections",
+        "label": "Call elections",
+        "description": "You win, narrowly. Brandt calls the result stolen and never accepts it.",
+        "effects": {
+          "cr": 2,
+          "stability": -4
+        },
+        "setsFlags": [
+          "elections"
+        ]
+      },
+      {
+        "id": "refuse",
+        "label": "Refuse: the city needs a steady hand",
+        "description": "The crowd disperses. Brandt and his supporters don't forget.",
+        "effects": {
+          "stability": 3,
+          "cr": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "decree_power"
+        ]
+      },
+      {
+        "id": "rigged",
+        "label": "Call elections, but control the airwaves",
+        "description": "You win by a landslide nobody believes. Brandt's face is on no screen, and his supporters stop believing in votes.",
+        "effects": {
+          "stability": 1,
+          "cr": -3,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "elections",
+          "censor_office"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "railway-audit",
+    "title": "Hollis and the railway",
+    "characters": [
+      "hollis"
+    ],
+    "prompt": "The railway signals have failed three times this month. Hollis wants to audit the signaling software. It belongs to Castellan Systems, the vendor that runs most of the city's software, and its contract forbids anyone from reading the code.",
+    "options": [
+      {
+        "id": "audit",
+        "label": "Let Hollis audit it, contract or not",
+        "description": "Castellan sues. Hollis finds four bugs in a week and fixes them in public.",
+        "effects": {
+          "os": 3,
+          "se": 1,
+          "prosperity": -4
+        },
+        "setsFlags": [
+          "audited_railway",
+          "hollis_trusted"
+        ]
+      },
+      {
+        "id": "certificate",
+        "label": "Trust Castellan's safety certificate",
+        "description": "Castellan sends a certificate and an invoice. Hollis slams the door on his way out.",
+        "effects": {
+          "prosperity": 3,
+          "os": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "vendor_lockin",
+          "hollis_angry"
+        ]
+      },
+      {
+        "id": "secretly",
+        "label": "Have Hollis reverse-engineer it in secret",
+        "description": "Hollis is delighted. The fixes work, and nobody outside the room can check them.",
+        "effects": {
+          "os": 1,
+          "se": -1,
+          "fragility": 1
+        },
+        "setsFlags": [
+          "hollis_trusted",
+          "secret_code"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noor-castellan",
+    "title": "What Noor knows",
+    "characters": [
+      "noor"
+    ],
+    "requires": [
+      {
+        "noFlag": "noor_detained"
+      }
+    ],
+    "prompt": "Before she fled her country, Noor wrote code for Castellan Systems, including the software your city's government runs on. She comes to you with proof of a backdoor Castellan can open whenever it likes. Castellan has already offered her old job back, if she signs a silence agreement.",
+    "options": [
+      {
+        "id": "publish",
+        "label": "Publish her proof and open the code",
+        "description": "Castellan is furious and the contract collapses. The code becomes public, and so does Noor.",
+        "effects": {
+          "os": 3,
+          "se": 2,
+          "prosperity": -6
+        },
+        "setsFlags": [
+          "open_gov_software",
+          "noor_whistleblower"
+        ],
+        "clearsFlags": [
+          "vendor_lockin",
+          "secret_code"
+        ]
+      },
+      {
+        "id": "hire",
+        "label": "Hire Noor to build an open replacement",
+        "description": "Slower and cheaper, and done in public. Castellan's code is switched off piece by piece.",
+        "effects": {
+          "os": 2,
+          "se": 1,
+          "prosperity": -4
+        },
+        "setsFlags": [
+          "open_gov_software",
+          "noor_hired"
+        ],
+        "clearsFlags": [
+          "vendor_lockin"
+        ],
+        "requires": [
+          {
+            "noFlag": "noor_unbanked",
+            "reason": "Noor has no bank account. You backed Ruth, so the treasury has no way to pay her."
+          }
+        ]
+      },
+      {
+        "id": "pay-castellan",
+        "label": "Pay Castellan to close the backdoor quietly",
+        "description": "Castellan says it's fixed. Nobody can check, and Noor signs the silence agreement.",
+        "effects": {
+          "prosperity": -3,
+          "os": -2,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "vendor_lockin",
+          "secret_code"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "castellan-favor",
+    "title": "Castellan's request",
+    "characters": [
+      "noor"
+    ],
+    "requires": [
+      {
+        "flag": "noor_detained"
+      }
+    ],
+    "prompt": "Castellan's envoy has heard about the migrant you held in your cells. She once worked for them, he says, and she stole their code. Castellan would like her deported, and offers a generous discount on your software contract in return.",
+    "options": [
+      {
+        "id": "deport",
+        "label": "Deport her",
+        "description": "Noor and her children are on a boat by Friday. Castellan's discount arrives on Monday.",
+        "effects": {
+          "prosperity": 5,
+          "cr": -2,
+          "os": -1,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "noor_deported",
+          "vendor_lockin"
+        ]
+      },
+      {
+        "id": "hear",
+        "label": "Hear her side, and publish what she shows you",
+        "description": "Noor doesn't trust you, but she shows you the backdoor in Castellan's code anyway. You publish it, and the contract collapses.",
+        "effects": {
+          "os": 3,
+          "se": 1,
+          "prosperity": -4,
+          "stability": -1
+        },
+        "setsFlags": [
+          "open_gov_software",
+          "noor_whistleblower"
+        ],
+        "clearsFlags": [
+          "vendor_lockin",
+          "secret_code"
+        ]
+      },
+      {
+        "id": "decline",
+        "label": "Decline, and keep paying full price",
+        "description": "Castellan stops smiling. Nothing else changes.",
+        "effects": {
+          "prosperity": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "brandt-law",
+    "title": "Brandt's law",
+    "characters": [
+      "brandt"
+    ],
+    "prompt": "Brandt has written a four-hundred-page law on \"digital order\". Only two people in the city understand it: Brandt and, after a long night, you. He wants it passed this week, and hints that his supporters will be grateful.",
+    "options": [
+      {
+        "id": "pass",
+        "label": "Pass it as written",
+        "description": "His supporters are very grateful. The law means whatever the two of you say it means.",
+        "effects": {
+          "stability": 3,
+          "os": -2,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "opaque_laws"
+        ]
+      },
+      {
+        "id": "plain",
+        "label": "Refuse until any citizen can read it",
+        "description": "Brandt calls it sabotage. Eventually a twelve-page version passes, and everyone can read it.",
+        "effects": {
+          "os": 2,
+          "stability": -3
+        },
+        "setsFlags": [
+          "plain_laws"
+        ]
+      },
+      {
+        "id": "comment",
+        "label": "Publish it for a month of public comment",
+        "description": "Thousands of comments, most confused, some brilliant. The law that passes is shorter, and better.",
+        "effects": {
+          "os": 2,
+          "cr": 1,
+          "prosperity": -2,
+          "stability": -2
+        },
+        "setsFlags": [
+          "plain_laws"
+        ],
+        "requires": [
+          {
+            "noFlag": "censor_office",
+            "reason": "You control the airwaves. Nobody will believe a public comment period run by your own broadcasters."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teo-parents",
+    "title": "Teo's parents",
+    "characters": [
+      "teo"
+    ],
+    "prompt": "Teo's parents come to you, frightened. Their son is out at odd hours with new, older friends, and they're sure he's buying weed. They want to know where he goes and who he talks to, and they've heard you have ways of finding out.",
+    "options": [
+      {
+        "id": "talk",
+        "label": "Tell them to talk to him, not to you",
+        "description": "They leave unhappy. That night they ask him directly. It isn't weed, he says, and asks them to trust him. They don't sleep much.",
+        "effects": {
+          "pr": 2,
+          "stability": -1
+        },
+        "setsFlags": [
+          "teo_trusts_you"
+        ]
+      },
+      {
+        "id": "messages",
+        "label": "Show them his messages",
+        "description": "They read everything. There is no weed. There are long chats with Brandt's people about \"the day\", which nobody understands yet. Teo finds out within the week and never trusts you again.",
+        "effects": {
+          "pr": -3,
+          "stability": 2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "message_access",
+          "teo_betrayed"
+        ],
+        "requires": [
+          {
+            "anyFlag": [
+              "vendor_lockin",
+              "secret_code"
+            ],
+            "reason": "Nobody can read the city's messages. They don't pass through Castellan or any secret code, and they are encrypted end to end."
+          }
+        ]
+      },
+      {
+        "id": "follow",
+        "label": "Have Sergeant Dace follow him",
+        "description": "No weed: every night Teo goes to the same warehouse by the docks, the one Brandt's people use. He notices the patrol car on the third day.",
+        "effects": {
+          "pr": -2,
+          "stability": 1,
+          "fragility": 1
+        },
+        "setsFlags": [
+          "teo_followed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "camera-grid",
+    "title": "Hollis's cameras",
+    "characters": [
+      "hollis",
+      "teo"
+    ],
+    "prompt": "Hollis has a new obsession: a camera on every corner, with faces matched in real time. It would end petty crime and answer every worried parent, Teo's included. He has already built a prototype on his balcony.",
+    "options": [
+      {
+        "id": "build",
+        "label": "Build the grid",
+        "description": "Crime drops and the parents are reassured. Every citizen's movements are recorded, by default, forever.",
+        "effects": {
+          "stability": 8,
+          "pr": -4,
+          "fragility": 4
+        },
+        "setsFlags": [
+          "camera_grid"
+        ]
+      },
+      {
+        "id": "sensors",
+        "label": "Build sensors that count, not see",
+        "description": "Hollis grumbles, then builds it brilliantly: sensors that count crowds and spot fires but never store a face.",
+        "effects": {
+          "stability": 3,
+          "pr": 2,
+          "se": 1,
+          "prosperity": -4
+        },
+        "setsFlags": [
+          "privacy_sensors"
+        ],
+        "requires": [
+          {
+            "anyFlag": [
+              "open_gov_software",
+              "audited_railway"
+            ],
+            "reason": "Nobody could check that the sensors only count. The city has no open code and no habit of audits."
+          }
+        ]
+      },
+      {
+        "id": "refuse",
+        "label": "Refuse",
+        "description": "Hollis takes his prototype down, sulking. Petty crime goes on, and so does privacy.",
+        "effects": {
+          "pr": 3,
+          "stability": -4
+        },
+        "setsFlags": [
+          "cameras_refused"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teo-truth",
+    "title": "Teo tells the truth",
+    "characters": [
+      "teo",
+      "brandt"
+    ],
+    "requires": [
+      {
+        "anyFlag": [
+          "teo_trusts_you",
+          "teo_heard"
+        ]
+      },
+      {
+        "noFlag": "teo_betrayed"
+      }
+    ],
+    "prompt": "Teo knocks on your door at midnight. The odd hours and the new friends were Brandt's rebellion. He has been part of it for months. It started with leaflets. Now there are weapons, dates and names, and he wants out. \"I could have kept quiet,\" he says. \"But you listened to me.\"",
+    "options": [
+      {
+        "id": "arrest",
+        "label": "Arrest Brandt tonight",
+        "description": "Brandt and his lieutenants are in cells by dawn, without a trial. Teo is sent home. Brandt's supporters call it a coup, and some of them have a point.",
+        "effects": {
+          "stability": 4,
+          "cr": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "brandt_arrested",
+          "teo_confessed"
+        ]
+      },
+      {
+        "id": "trial",
+        "label": "Put the evidence before an open trial",
+        "description": "Every message is read out in court, and Teo testifies. Brandt's supporters hear it too, and most of them walk away.",
+        "effects": {
+          "cr": 2,
+          "se": 2,
+          "stability": -2
+        },
+        "setsFlags": [
+          "rule_of_law",
+          "brandt_exposed",
+          "teo_confessed"
+        ],
+        "requires": [
+          {
+            "noFlag": "opaque_laws",
+            "reason": "Under Brandt's own law, the evidence is classified. Only you and he are allowed to read it."
+          }
+        ]
+      },
+      {
+        "id": "deal",
+        "label": "Make a deal with Brandt",
+        "description": "Brandt stands the rebellion down, for a price: a ministry, and your silence. Nobody asks him to give up the weapons.",
+        "effects": {
+          "stability": 2,
+          "cr": -1,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "brandt_deal",
+          "teo_confessed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teo-caught",
+    "title": "Teo is caught",
+    "characters": [
+      "teo",
+      "dace",
+      "brandt"
+    ],
+    "prompt": "Sergeant Dace has caught Teo at three in the morning in Brandt's warehouse by the docks. That's where he was going at night: he is part of Brandt's rebellion. Teo won't say a word to you, but his laptop holds everything: weapons, dates, names.",
+    "options": [
+      {
+        "id": "arrest",
+        "label": "Arrest Brandt tonight",
+        "description": "Brandt and his lieutenants are in cells by dawn, without a trial. Teo is sent home. Brandt's supporters call it a coup, and some of them have a point.",
+        "effects": {
+          "stability": 4,
+          "cr": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "brandt_arrested",
+          "teo_caught"
+        ]
+      },
+      {
+        "id": "trial",
+        "label": "Put the evidence before an open trial",
+        "description": "Every message is read out in court, and Teo testifies. Brandt's supporters hear it too, and most of them walk away.",
+        "effects": {
+          "cr": 2,
+          "se": 2,
+          "stability": -2
+        },
+        "setsFlags": [
+          "rule_of_law",
+          "brandt_exposed",
+          "teo_caught"
+        ],
+        "requires": [
+          {
+            "noFlag": "opaque_laws",
+            "reason": "Under Brandt's own law, the evidence is classified. Only you and he are allowed to read it."
+          }
+        ]
+      },
+      {
+        "id": "deal",
+        "label": "Make a deal with Brandt",
+        "description": "Brandt stands the rebellion down, for a price: a ministry, and your silence. Nobody asks him to give up the weapons.",
+        "effects": {
+          "stability": 2,
+          "cr": -1,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "brandt_deal",
+          "teo_caught"
+        ]
+      },
+      {
+        "id": "punish",
+        "label": "Charge Teo and bury the logs",
+        "description": "Teo goes to juvenile court as a rebel, and the logs go in a drawer. Brandt loses his youngest member and nothing else. The rebellion goes on without him.",
+        "effects": {
+          "stability": -2,
+          "se": -2,
+          "cr": -1,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "teo_punished"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "police-powers",
+    "title": "Dace wants more powers",
+    "characters": [
+      "dace"
+    ],
+    "prompt": "After the last few months, Sergeant Dace wants what every police officer wants: warrantless searches, access to every camera and every account, and fewer questions. \"Security,\" he says, \"is not a debate.\"",
+    "options": [
+      {
+        "id": "grant",
+        "label": "Grant everything he asks",
+        "description": "The streets feel safer and the station feels powerful. Dace now holds keys to every system in the city.",
+        "effects": {
+          "stability": 6,
+          "pr": -2,
+          "cr": -1,
+          "se": -1,
+          "fragility": 4
+        },
+        "setsFlags": [
+          "police_powers"
+        ]
+      },
+      {
+        "id": "logged",
+        "label": "Grant narrow powers, with public logs",
+        "description": "Dace gets what he needs for real cases, and every search leaves a trace anyone can audit.",
+        "effects": {
+          "se": 2,
+          "stability": 2
+        },
+        "setsFlags": [
+          "audited_police"
+        ],
+        "requires": [
+          {
+            "anyFlag": [
+              "open_gov_software",
+              "audited_railway",
+              "plain_laws"
+            ],
+            "reason": "Public logs need software and laws anyone can check. The city has neither."
+          }
+        ]
+      },
+      {
+        "id": "simplify",
+        "label": "Refuse, and simplify instead",
+        "description": "Fewer systems, fewer keys, fewer doors to guard. Dace calls it naive. Burglars find less to steal.",
+        "effects": {
+          "se": 2,
+          "stability": -3,
+          "prosperity": -2,
+          "pr": 1
+        },
+        "setsFlags": [
+          "minimal_systems"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bank-suspicion",
+    "title": "Ruth's suspicion",
+    "characters": [
+      "ruth",
+      "hollis",
+      "dace"
+    ],
+    "prompt": "Ruth is certain Hollis is planning to rob her bank. He has been seen near the vault, and someone has been probing the bank's systems at night. She wants police at every door, and Hollis arrested before he tries anything.",
+    "options": [
+      {
+        "id": "guard",
+        "label": "Station police at the bank",
+        "description": "Uniforms at every door, and Ruth sleeps well. The probing at night goes on, and nobody looks for the hole it's aimed at.",
+        "effects": {
+          "stability": 3,
+          "fragility": 1
+        },
+        "setsFlags": [
+          "vault_hole"
+        ]
+      },
+      {
+        "id": "ask",
+        "label": "Ask Hollis directly",
+        "description": "Hollis is baffled, then delighted. He found a hole in the vault software weeks ago, saw someone else probing it at night, and has been trying to tell somebody. It's fixed by morning.",
+        "effects": {
+          "se": 3,
+          "stability": 1
+        },
+        "setsFlags": [
+          "bank_fixed"
+        ],
+        "requires": [
+          {
+            "flag": "hollis_trusted",
+            "reason": "Hollis hasn't trusted you since you took Castellan's word over his. He won't answer your questions."
+          }
+        ]
+      },
+      {
+        "id": "arrest",
+        "label": "Have Dace arrest Hollis",
+        "description": "Hollis is arrested at his workbench. The hole he found in the vault software stays open, and whoever is probing it keeps going.",
+        "effects": {
+          "stability": 2,
+          "se": -2,
+          "cr": -1,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "hollis_arrested",
+          "vault_hole"
+        ]
+      },
+      {
+        "id": "bounty",
+        "label": "Publish the bank's code with a bounty",
+        "description": "Ruth is horrified. A student finds the hole in two days and collects the reward, and the probing at night stops.",
+        "effects": {
+          "se": 2,
+          "os": 1,
+          "prosperity": -2
+        },
+        "setsFlags": [
+          "bug_bounty"
+        ],
+        "requires": [
+          {
+            "min": {
+              "os": 2
+            },
+            "reason": "The bank runs on closed code. There is nothing to publish, and nobody who could read it."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,1056 @@
+[
+  {
+    "id": "war",
+    "kind": "catastrophe",
+    "title": "The empire invades",
+    "advisor": "War",
+    "prompt": "The empire across the strait has landed troops at the harbor. Its ships blockade the grain routes and its agents are already inside the walls. Whatever you built in peacetime is what you fight with now.",
+    "impact": {
+      "base": {
+        "prosperity": -22,
+        "stability": -20
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "mesh_network"
+          },
+          "label": "Mesh network",
+          "strength": 0.45,
+          "text": "The mesh keeps the city talking. Neighborhoods coordinate faster than the occupiers can follow."
+        },
+        {
+          "when": {
+            "flag": "open_protocols"
+          },
+          "label": "Open protocols",
+          "strength": 0.3,
+          "text": "Nothing in the city can be switched off from abroad. Payments and messages keep flowing."
+        },
+        {
+          "when": {
+            "flag": "audited_systems"
+          },
+          "label": "Audited systems",
+          "strength": 0.3,
+          "text": "The empire's agents find no backdoors in code that anyone can read."
+        },
+        {
+          "when": {
+            "flag": "ward_patrols"
+          },
+          "label": "Ward patrols",
+          "strength": 0.22,
+          "text": "Neighbors who already trust each other organize the defense of every street."
+        },
+        {
+          "when": {
+            "flag": "private_credentials"
+          },
+          "label": "Private credentials",
+          "strength": 0.22,
+          "text": "The occupiers can't tell who fought and who didn't. Credentials prove only what they must."
+        },
+        {
+          "when": {
+            "min": {
+              "se": 2
+            }
+          },
+          "label": "Security +2 or more",
+          "strength": 0.3,
+          "text": "Simple, well-understood defenses hold where clever ones fail."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "megacorp_platform"
+          },
+          "label": "Megacorp platform",
+          "strength": 0.52,
+          "text": "The megacorp's servers sit in the empire. It freezes the city's payments on the first day."
+        },
+        {
+          "when": {
+            "flag": "secret_code"
+          },
+          "label": "Secret code",
+          "strength": 0.39,
+          "text": "The vendor who keeps your code secret takes the empire's money. The backdoors open."
+        },
+        {
+          "when": {
+            "flag": "biometric_registry"
+          },
+          "label": "Biometric registry",
+          "strength": 0.39,
+          "effects": {
+            "pr": -2
+          },
+          "text": "The occupiers seize the registry and use it to round up the resistance."
+        },
+        {
+          "when": {
+            "flag": "network_killswitch"
+          },
+          "label": "Network off switch",
+          "strength": 0.39,
+          "text": "Imperial agents seize the off switch. The city goes dark at the worst possible moment."
+        },
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.26,
+          "text": "The camera grid becomes the occupiers' eyes. Every resistance meeting is recorded."
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "resist",
+        "label": "Call on the city to resist",
+        "description": "Every ward organizes its own defense, and they talk to each other in ways the occupiers can't intercept.",
+        "effects": {
+          "stability": 12,
+          "prosperity": 6,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "anyFlag": [
+              "mesh_network",
+              "ward_patrols"
+            ],
+            "reason": "You have nothing to call the city with and no trust to call on. You never built either."
+          }
+        ]
+      },
+      {
+        "id": "rebuild",
+        "label": "Rebuild the defenses from open blueprints",
+        "description": "Your engineers and hundreds of volunteers rebuild what the saboteurs broke, because everyone can read how it works.",
+        "effects": {
+          "prosperity": 9,
+          "stability": 4,
+          "se": 1
+        },
+        "requires": [
+          {
+            "anyFlag": [
+              "open_protocols",
+              "audited_systems"
+            ],
+            "reason": "Every system you have is a black box. Nobody can rebuild what nobody understands."
+          }
+        ]
+      },
+      {
+        "id": "martial-law",
+        "label": "Declare martial law",
+        "description": "Soldiers on every corner and your word as law. It steadies the streets for now, and it leaves an emergency nobody will ever repeal.",
+        "effects": {
+          "stability": 2,
+          "cr": -2,
+          "pr": -2,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "decree_power"
+        ]
+      },
+      {
+        "id": "sue-for-peace",
+        "label": "Sue for peace on their terms",
+        "description": "The war ends. The empire's censors move into your printing houses and its ships stay in your harbor.",
+        "effects": {
+          "prosperity": 1,
+          "cr": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "censor_office"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "great-breach",
+    "kind": "catastrophe",
+    "title": "The great breach",
+    "advisor": "Cyberattack",
+    "prompt": "Overnight, every system in the city is breached at once. Payment ledgers are scrambled, the floodgates open and close at random, and someone is selling the city's data in the empire's markets.",
+    "impact": {
+      "base": {
+        "prosperity": -20,
+        "stability": -17
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "audited_systems"
+          },
+          "label": "Audited systems",
+          "strength": 0.45,
+          "text": "There was little to break into. What's left is simple enough that the flaw is found in an afternoon."
+        },
+        {
+          "when": {
+            "flag": "open_protocols"
+          },
+          "label": "Open protocols",
+          "strength": 0.3,
+          "text": "No single company to breach. Every part can be swapped out by someone else."
+        },
+        {
+          "when": {
+            "flag": "bug_bounty"
+          },
+          "label": "Public bug bounty",
+          "strength": 0.3,
+          "text": "Hackers who know reporting pays have been finding and fixing flaws for years."
+        },
+        {
+          "when": {
+            "flag": "private_credentials"
+          },
+          "label": "Private credentials",
+          "strength": 0.22,
+          "text": "There was no central database of citizens to steal."
+        },
+        {
+          "when": {
+            "min": {
+              "os": 2
+            }
+          },
+          "label": "Open source +2 or more",
+          "strength": 0.22,
+          "text": "Hundreds of people can read the code, and they help fix it."
+        },
+        {
+          "when": {
+            "min": {
+              "se": 2
+            }
+          },
+          "label": "Security +2 or more",
+          "strength": 0.3,
+          "text": "Fewer features, fewer doors. The attackers find most of them already locked."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "secret_code"
+          },
+          "label": "Secret code",
+          "strength": 0.52,
+          "text": "The flaw sat for years in code nobody was allowed to read."
+        },
+        {
+          "when": {
+            "flag": "megacorp_platform"
+          },
+          "label": "Megacorp platform",
+          "strength": 0.39,
+          "text": "One platform, one breach: everything goes down at once."
+        },
+        {
+          "when": {
+            "flag": "biometric_registry"
+          },
+          "label": "Biometric registry",
+          "strength": 0.39,
+          "effects": {
+            "pr": -3
+          },
+          "text": "Fingerprints leak. A password can be changed. A fingerprint can't."
+        },
+        {
+          "when": {
+            "flag": "gatekeepers"
+          },
+          "label": "Gatekeepers",
+          "strength": 0.26,
+          "text": "One stolen gatekeeper key opens every door in the city."
+        },
+        {
+          "when": {
+            "flag": "informant_files"
+          },
+          "label": "Informant files",
+          "strength": 0.26,
+          "effects": {
+            "stability": -2
+          },
+          "text": "The informant files leak. Neighbors read what neighbors said about them."
+        },
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.2,
+          "effects": {
+            "pr": -1
+          },
+          "text": "The camera feeds are streamed to anyone who wants to watch."
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "rebuild-open",
+        "label": "Rebuild in the open",
+        "description": "Publish what happened and rebuild on code anyone can check. Embarrassing for a week, and much safer for good.",
+        "effects": {
+          "prosperity": 10,
+          "stability": 6,
+          "se": 1,
+          "os": 1
+        },
+        "requires": [
+          {
+            "anyFlag": [
+              "audited_systems",
+              "open_protocols"
+            ],
+            "reason": "There is no open code to rebuild from. The vendors own everything, and the vendors were breached."
+          }
+        ]
+      },
+      {
+        "id": "hackers",
+        "label": "Ask the city's hackers for help",
+        "description": "Students, tinkerers and old engineers work through the night on code they can read.",
+        "effects": {
+          "prosperity": 6,
+          "stability": 4,
+          "se": 1
+        },
+        "requires": [
+          {
+            "min": {
+              "os": 2
+            },
+            "reason": "The city's hackers have no code to read and no reason to trust you."
+          }
+        ]
+      },
+      {
+        "id": "vendor-patch",
+        "label": "Pay the vendor for an emergency patch",
+        "description": "The vendor patches the hole in secret, for a fortune. Nobody can check whether it's really fixed.",
+        "effects": {
+          "prosperity": -4,
+          "se": -1,
+          "fragility": 2
+        }
+      },
+      {
+        "id": "disconnect",
+        "label": "Disconnect the city",
+        "description": "Pull every plug. Safe, silent, and poor.",
+        "effects": {
+          "stability": 1,
+          "prosperity": -4,
+          "cr": -1,
+          "fragility": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "red-river",
+    "kind": "catastrophe",
+    "title": "The river turns red",
+    "advisor": "Ecological disaster",
+    "prompt": "A tannery upstream has burst its settling ponds, and the river runs red through the poor quarter. Children are already sick. The tannery belongs to one of the richest families in the city.",
+    "impact": {
+      "base": {
+        "prosperity": -11,
+        "stability": -22
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "open_ledgers"
+          },
+          "label": "Open ledgers",
+          "strength": 0.38,
+          "text": "The water readings are public. Nobody can claim the river is fine."
+        },
+        {
+          "when": {
+            "flag": "independent_courts"
+          },
+          "label": "Independent courts",
+          "strength": 0.38,
+          "text": "Independent judges shut the tannery the same day, rich family or not."
+        },
+        {
+          "when": {
+            "flag": "mesh_network"
+          },
+          "label": "Mesh network",
+          "strength": 0.3,
+          "text": "Citizens share their own water readings faster than any rumor spreads."
+        },
+        {
+          "when": {
+            "flag": "ward_patrols"
+          },
+          "label": "Ward patrols",
+          "strength": 0.22,
+          "text": "The wards organize clean water runs before the palace has even met."
+        },
+        {
+          "when": {
+            "min": {
+              "cr": 2
+            }
+          },
+          "label": "Censorship resistance +2 or more",
+          "strength": 0.3,
+          "text": "Journalists publish the first photos within the hour, and help arrives with them."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "censor_office"
+          },
+          "label": "Censorship office",
+          "strength": 0.52,
+          "text": "The censorship office sits on the reports for a week. The children keep drinking the water."
+        },
+        {
+          "when": {
+            "flag": "crown_courts"
+          },
+          "label": "Courts under the crown",
+          "strength": 0.39,
+          "text": "The crown's judges find the tannery owner innocent. Nobody believes them."
+        },
+        {
+          "when": {
+            "flag": "network_killswitch"
+          },
+          "label": "Network off switch",
+          "strength": 0.26,
+          "text": "The networks go dark \"to prevent panic\". The panic comes anyway, without information."
+        },
+        {
+          "when": {
+            "flag": "secret_code"
+          },
+          "label": "Secret code",
+          "strength": 0.2,
+          "text": "The river sensors run on secret code. Their data can't be checked, so nobody trusts it."
+        },
+        {
+          "when": {
+            "flag": "decree_power"
+          },
+          "label": "Rule by decree",
+          "strength": 0.2,
+          "text": "A decree declares the water safe. It isn't."
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "publish",
+        "label": "Publish every reading, every hour",
+        "description": "Families know which wells are safe before the officials do. Trust holds because nothing is hidden.",
+        "effects": {
+          "stability": 12,
+          "prosperity": 3,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "anyFlag": [
+              "open_ledgers",
+              "mesh_network"
+            ],
+            "reason": "You have no public channel people trust. Anything you publish will look like a cover-up."
+          }
+        ]
+      },
+      {
+        "id": "courts-pay",
+        "label": "Let the courts make the tannery pay",
+        "description": "The family pays for the cleanup and the doctors, by order of judges you can't overrule either.",
+        "effects": {
+          "prosperity": 9,
+          "stability": 6,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "flag": "independent_courts",
+            "reason": "Your judges answer to the crown, and the tannery family dines at the palace."
+          }
+        ]
+      },
+      {
+        "id": "hush",
+        "label": "Hush it up and pay the families",
+        "description": "Quiet money and a quiet river. Everyone who took the money knows what it was for.",
+        "effects": {
+          "prosperity": -4,
+          "stability": 1,
+          "cr": -2,
+          "fragility": 2
+        }
+      },
+      {
+        "id": "emergency",
+        "label": "Declare an emergency",
+        "description": "Soldiers guard the wells and the river banks. The emergency powers stay long after the water clears.",
+        "effects": {
+          "stability": 2,
+          "cr": -1,
+          "pr": -1,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "decree_power"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bank-run",
+    "kind": "catastrophe",
+    "title": "The bank run",
+    "advisor": "Economic crisis",
+    "prompt": "A rumor that the treasury is empty spreads faster than any denial. By noon, queues stretch around every counting house. The megacorp and the guild banks are both whispering about frozen accounts.",
+    "impact": {
+      "base": {
+        "prosperity": -25,
+        "stability": -14
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "open_ledgers"
+          },
+          "label": "Open ledgers",
+          "strength": 0.45,
+          "text": "Anyone can read the treasury's books. The rumor dies when people check for themselves."
+        },
+        {
+          "when": {
+            "flag": "open_protocols"
+          },
+          "label": "Open protocols",
+          "strength": 0.38,
+          "text": "Payments run on open protocols, so no single bank can freeze them."
+        },
+        {
+          "when": {
+            "flag": "independent_courts"
+          },
+          "label": "Independent courts",
+          "strength": 0.22,
+          "text": "Courts that can't be bought keep contracts honored, even in a panic."
+        },
+        {
+          "when": {
+            "flag": "ward_councils"
+          },
+          "label": "Ward councils",
+          "strength": 0.22,
+          "text": "The wards share out the hardship, and people accept a burden they voted for."
+        },
+        {
+          "when": {
+            "min": {
+              "cr": 2
+            }
+          },
+          "label": "Censorship resistance +2 or more",
+          "strength": 0.22,
+          "text": "A free press reports the real numbers, and people believe it because it also reports bad news."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "megacorp_platform"
+          },
+          "label": "Megacorp platform",
+          "strength": 0.52,
+          "text": "The megacorp freezes accounts to protect itself first. Citizens queue for money they can't touch."
+        },
+        {
+          "when": {
+            "flag": "censor_office"
+          },
+          "label": "Censorship office",
+          "strength": 0.39,
+          "text": "The censors deny everything, and everyone assumes the worst."
+        },
+        {
+          "when": {
+            "flag": "decree_power"
+          },
+          "label": "Rule by decree",
+          "strength": 0.26,
+          "text": "Everyone knows you can seize savings by decree. They empty their accounts before you can."
+        },
+        {
+          "when": {
+            "flag": "secret_code"
+          },
+          "label": "Secret code",
+          "strength": 0.2,
+          "text": "Nobody can verify the vendor's ledgers, so nobody believes them."
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "open-books",
+        "label": "Open the treasury books",
+        "description": "Every coin, every debt, published. The queues shorten as people check the numbers themselves.",
+        "effects": {
+          "stability": 9,
+          "prosperity": 9,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "anyFlag": [
+              "open_ledgers",
+              "open_protocols"
+            ],
+            "reason": "There is nothing people can check for themselves. They have only your word, and they don't trust it."
+          }
+        ]
+      },
+      {
+        "id": "wards-ration",
+        "label": "Let the wards decide the rationing",
+        "description": "Each ward votes on how to share the hardship. Slow and fractious, and fair enough to hold.",
+        "effects": {
+          "stability": 9,
+          "prosperity": 3,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "flag": "ward_councils",
+            "reason": "There are no ward councils to share the decision with. The hardship is yours alone to impose."
+          }
+        ]
+      },
+      {
+        "id": "freeze",
+        "label": "Freeze withdrawals by decree",
+        "description": "The queues end because the counting houses close. Trust in the city's money doesn't come back.",
+        "effects": {
+          "stability": 1,
+          "prosperity": -2,
+          "cr": -2,
+          "fragility": 2
+        },
+        "setsFlags": [
+          "decree_power"
+        ]
+      },
+      {
+        "id": "empire-loan",
+        "label": "Borrow from the empire",
+        "description": "The empire lends generously. The terms come later.",
+        "effects": {
+          "prosperity": 3,
+          "cr": -1,
+          "fragility": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "iron-ward",
+    "kind": "catastrophe",
+    "title": "The Iron Ward wins the vote",
+    "advisor": "Democracy's failure",
+    "prompt": "The ward elections go to the Iron Ward, a movement that calls citizens \"inputs\" and promises order through machines. For one season the councils are theirs. Whatever tools exist in the city, they will use, and democracy alone will not stop them.",
+    "requires": [
+      {
+        "flag": "ward_councils"
+      }
+    ],
+    "weight": 4,
+    "impact": {
+      "base": {
+        "stability": -11,
+        "prosperity": -6,
+        "cr": -2,
+        "pr": -2
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "independent_courts"
+          },
+          "label": "Independent courts",
+          "strength": 0.45,
+          "text": "The independent courts strike down their decrees, one by one."
+        },
+        {
+          "when": {
+            "flag": "private_credentials"
+          },
+          "label": "Private credentials",
+          "strength": 0.3,
+          "text": "There is no database of citizens for them to sort."
+        },
+        {
+          "when": {
+            "flag": "mesh_network"
+          },
+          "label": "Mesh network",
+          "strength": 0.3,
+          "text": "They can't silence a network with no center."
+        },
+        {
+          "when": {
+            "flag": "open_protocols"
+          },
+          "label": "Open protocols",
+          "strength": 0.22,
+          "text": "They can't rewrite protocols that belong to everyone."
+        },
+        {
+          "when": {
+            "min": {
+              "pr": 2
+            }
+          },
+          "label": "Privacy +2 or more",
+          "strength": 0.22,
+          "text": "Privacy is a habit now. People simply don't hand over their data."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.39,
+          "effects": {
+            "pr": -1
+          },
+          "text": "The camera grid gives them a census of every face."
+        },
+        {
+          "when": {
+            "flag": "biometric_registry"
+          },
+          "label": "Biometric registry",
+          "strength": 0.39,
+          "effects": {
+            "pr": -1
+          },
+          "text": "They sort the registry into the useful and the useless."
+        },
+        {
+          "when": {
+            "flag": "network_killswitch"
+          },
+          "label": "Network off switch",
+          "strength": 0.33,
+          "effects": {
+            "cr": -1
+          },
+          "text": "They switch the networks off whenever a vote goes badly."
+        },
+        {
+          "when": {
+            "flag": "censor_office"
+          },
+          "label": "Censorship office",
+          "strength": 0.33,
+          "effects": {
+            "cr": -1
+          },
+          "text": "The censorship office gets a new list on their first morning."
+        },
+        {
+          "when": {
+            "flag": "informant_files"
+          },
+          "label": "Informant files",
+          "strength": 0.26,
+          "text": "The informant files tell them exactly who to watch."
+        },
+        {
+          "when": {
+            "flag": "megacorp_platform"
+          },
+          "label": "Megacorp platform",
+          "strength": 0.26,
+          "text": "The megacorp is happy to serve its new clients."
+        },
+        {
+          "when": {
+            "flag": "gatekeepers"
+          },
+          "label": "Gatekeepers",
+          "strength": 0.2,
+          "text": "The gatekeepers take orders from whoever holds the council."
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "courts",
+        "label": "Take them to court",
+        "description": "Case after case, the judges strike down what the Iron Ward decrees. Slow, but nothing they do survives.",
+        "effects": {
+          "stability": 8,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "flag": "independent_courts",
+            "reason": "The courts are no check on them. You never made the judges independent."
+          }
+        ]
+      },
+      {
+        "id": "organize",
+        "label": "Organize the wards against them",
+        "description": "Neighbors organize in ways the Iron Ward can neither see nor switch off. Next season, they lose.",
+        "effects": {
+          "stability": 8,
+          "cr": 1,
+          "pr": 1
+        },
+        "requires": [
+          {
+            "anyFlag": [
+              "mesh_network",
+              "ward_patrols"
+            ],
+            "reason": "The neighborhoods have no way to organize that the Iron Ward can't see or switch off."
+          }
+        ]
+      },
+      {
+        "id": "suspend",
+        "label": "Suspend the councils",
+        "description": "You save the city from them by becoming what they promised. The councils are gone.",
+        "effects": {
+          "stability": 3,
+          "cr": -3,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "decree_power"
+        ],
+        "clearsFlags": [
+          "ward_councils"
+        ]
+      },
+      {
+        "id": "wait",
+        "label": "Wait out their term",
+        "description": "One season of the Iron Ward, with every tool you left them.",
+        "effects": {
+          "stability": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "crown-passes",
+    "kind": "catastrophe",
+    "title": "The crown passes",
+    "advisor": "Death of the ruler",
+    "prompt": "The ruler you have been is dead, poisoned at the harvest feast. You rule on as the heir, but for three days a pretender sat in the palace and pulled every lever your predecessor left behind.",
+    "requires": [
+      {
+        "noFlag": "ward_councils"
+      }
+    ],
+    "weight": 2,
+    "impact": {
+      "base": {
+        "stability": -22,
+        "prosperity": -6
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "independent_courts"
+          },
+          "label": "Independent courts",
+          "strength": 0.45,
+          "text": "The judges refuse to swear to the pretender. The law outlives the ruler."
+        },
+        {
+          "when": {
+            "flag": "open_ledgers"
+          },
+          "label": "Open ledgers",
+          "strength": 0.3,
+          "text": "The treasury's books are public, so the pretender can't empty it quietly."
+        },
+        {
+          "when": {
+            "flag": "mesh_network"
+          },
+          "label": "Mesh network",
+          "strength": 0.3,
+          "text": "The city learns the truth within hours and refuses the pretender."
+        },
+        {
+          "when": {
+            "flag": "ward_patrols"
+          },
+          "label": "Ward patrols",
+          "strength": 0.22,
+          "text": "The wards guard their own streets until the rightful heir arrives."
+        },
+        {
+          "when": {
+            "min": {
+              "cr": 2
+            }
+          },
+          "label": "Censorship resistance +2 or more",
+          "strength": 0.22,
+          "text": "A free press names the poisoner before the pretender can silence it."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "decree_power"
+          },
+          "label": "Rule by decree",
+          "strength": 0.45,
+          "text": "The pretender rules with your decree power. Three days, forty decrees."
+        },
+        {
+          "when": {
+            "flag": "crown_courts"
+          },
+          "label": "Courts under the crown",
+          "strength": 0.39,
+          "text": "The crown's judges swear to whoever wears the crown."
+        },
+        {
+          "when": {
+            "flag": "network_killswitch"
+          },
+          "label": "Network off switch",
+          "strength": 0.33,
+          "effects": {
+            "cr": -1
+          },
+          "text": "The pretender switches the networks off, and nobody learns the truth for days."
+        },
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.26,
+          "text": "Your loyalists are found on camera and arrested."
+        },
+        {
+          "when": {
+            "flag": "informant_files"
+          },
+          "label": "Informant files",
+          "strength": 0.26,
+          "text": "The informant files give the pretender a list of everyone to fear."
+        },
+        {
+          "when": {
+            "flag": "gatekeepers"
+          },
+          "label": "Gatekeepers",
+          "strength": 0.26,
+          "text": "The gatekeepers open the palace to whoever holds the keys."
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "restore-law",
+        "label": "Restore the law first",
+        "description": "The courts void everything the pretender signed. Order returns through rules, not through you.",
+        "effects": {
+          "stability": 10,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "flag": "independent_courts",
+            "reason": "There is no law above the crown to restore. Whoever sits on the throne is the law."
+          }
+        ]
+      },
+      {
+        "id": "publish-all",
+        "label": "Publish everything the pretender did",
+        "description": "Every decree, every arrest, every coin, in public. The pretender's supporters melt away.",
+        "effects": {
+          "stability": 9,
+          "cr": 1
+        },
+        "requires": [
+          {
+            "anyFlag": [
+              "open_ledgers",
+              "mesh_network"
+            ],
+            "reason": "There is no channel the city would believe. The pretender's decrees and your denials look the same."
+          }
+        ]
+      },
+      {
+        "id": "purge",
+        "label": "Purge the pretender's supporters",
+        "description": "Arrests by the hundred, made with your predecessor's tools. You are now the ruler they feared.",
+        "effects": {
+          "stability": 2,
+          "cr": -2,
+          "pr": -2,
+          "fragility": 3
+        },
+        "setsFlags": [
+          "informant_files"
+        ]
+      },
+      {
+        "id": "bind-hands",
+        "label": "Bind your own hands",
+        "description": "Make the judges independent and burn the decree book. Painful now, and the next pretender will find nothing to pull.",
+        "effects": {
+          "stability": -3,
+          "prosperity": -2,
+          "cr": 2
+        },
+        "setsFlags": [
+          "independent_courts"
+        ],
+        "clearsFlags": [
+          "decree_power",
+          "crown_courts"
+        ]
+      }
+    ]
+  }
+]

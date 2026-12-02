@@ -1,0 +1,22 @@
+{
+  "decree_power": { "label": "Rule by decree", "kind": "tool" },
+  "crown_courts": { "label": "Courts under the crown", "kind": "tool" },
+  "megacorp_platform": { "label": "Megacorp platform", "kind": "tool" },
+  "camera_grid": { "label": "Camera grid", "kind": "tool" },
+  "secret_code": { "label": "Secret code", "kind": "tool" },
+  "gatekeepers": { "label": "Gatekeepers", "kind": "tool" },
+  "censor_office": { "label": "Censorship office", "kind": "tool" },
+  "biometric_registry": { "label": "Biometric registry", "kind": "tool" },
+  "network_killswitch": { "label": "Network off switch", "kind": "tool" },
+  "informant_files": { "label": "Informant files", "kind": "tool" },
+
+  "ward_councils": { "label": "Ward councils", "kind": "safeguard" },
+  "independent_courts": { "label": "Independent courts", "kind": "safeguard" },
+  "open_protocols": { "label": "Open protocols", "kind": "safeguard" },
+  "ward_patrols": { "label": "Ward patrols", "kind": "safeguard" },
+  "audited_systems": { "label": "Audited systems", "kind": "safeguard" },
+  "mesh_network": { "label": "Mesh network", "kind": "safeguard" },
+  "private_credentials": { "label": "Private credentials", "kind": "safeguard" },
+  "open_ledgers": { "label": "Open ledgers", "kind": "safeguard" },
+  "bug_bounty": { "label": "Public bug bounty", "kind": "safeguard" }
+}

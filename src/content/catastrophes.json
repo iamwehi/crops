@@ -1,0 +1,798 @@
+[
+  {
+    "id": "rebellion",
+    "title": "Brandt's rebellion",
+    "category": "Rebellion",
+    "prompt": "Years after your death, Brandt's rebellion finally comes out of the warehouses. In a single night his people take the harbor, the radio tower and the treasury. The city has to decide who it believes, and who it will fight for.",
+    "requires": [
+      {
+        "noFlag": "brandt_exposed"
+      }
+    ],
+    "certainIf": [
+      {
+        "noneOf": [
+          "brandt_arrested",
+          "brandt_deal"
+        ]
+      }
+    ],
+    "impact": {
+      "base": {
+        "prosperity": -12,
+        "stability": -26
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "elections",
+            "noFlag": "censor_office"
+          },
+          "label": "Fair elections",
+          "strength": 0.25,
+          "text": "Brandt lost a vote. Few people will fight for a man the city has already said no to."
+        },
+        {
+          "when": {
+            "flag": "free_press_law"
+          },
+          "label": "Free press law",
+          "strength": 0.25,
+          "text": "Every rebel broadcast is answered in public within the hour."
+        },
+        {
+          "when": {
+            "flag": "plain_laws"
+          },
+          "label": "Plain-language laws",
+          "strength": 0.2,
+          "text": "Everyone can read what the rebels want to tear up, and most of them like it."
+        },
+        {
+          "when": {
+            "flag": "audited_police"
+          },
+          "label": "Logged police powers",
+          "strength": 0.2,
+          "text": "People trust police whose every search is public. The station holds."
+        },
+        {
+          "when": {
+            "flag": "minimal_systems"
+          },
+          "label": "Minimal systems",
+          "strength": 0.15,
+          "text": "There are few control rooms to seize, and nothing in them is worth much."
+        },
+        {
+          "when": {
+            "min": {
+              "cr": 2
+            }
+          },
+          "label": "Censorship resistance +2 or more",
+          "strength": 0.15,
+          "text": "A city used to arguing in public argues the rebels down."
+        },
+        {
+          "when": {
+            "anyFlag": [
+              "bank_fixed",
+              "bug_bounty"
+            ]
+          },
+          "label": "A fixed vault",
+          "strength": 0.1,
+          "text": "Brandt's people spent months probing the bank for money for weapons. The hole they found was fixed long ago, and they come away with nothing."
+        },
+        {
+          "when": {
+            "flag": "cameras_refused"
+          },
+          "label": "No cameras on the streets",
+          "strength": 0.1,
+          "text": "You refused Hollis's grid, so there is no camera room to seize and nobody to hunt down with it."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "vault_hole"
+          },
+          "label": "The open vault hole",
+          "strength": 0.2,
+          "effects": {
+            "prosperity": -4
+          },
+          "text": "The night-time probing at the bank was Brandt's people all along, looking for money for weapons. The hole was never fixed. On the first night, they empty the vault."
+        },
+        {
+          "when": {
+            "flag": "police_powers"
+          },
+          "label": "Warrantless police",
+          "strength": 0.3,
+          "text": "Half of Dace's station goes over to Brandt, and takes every warrantless key with it."
+        },
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.3,
+          "effects": {
+            "pr": -1
+          },
+          "text": "The rebels take the camera room first and use it to hunt down loyalists."
+        },
+        {
+          "when": {
+            "flag": "decree_power"
+          },
+          "label": "Rule by decree",
+          "strength": 0.2,
+          "text": "A city ruled by decree has no law to defend, only a chair to take."
+        },
+        {
+          "when": {
+            "flag": "censor_office"
+          },
+          "label": "Control of the airwaves",
+          "strength": 0.2,
+          "text": "Nobody believes the broadcasters, so everyone believes the rumors."
+        },
+        {
+          "when": {
+            "flag": "opaque_laws"
+          },
+          "label": "Laws nobody can read",
+          "strength": 0.2,
+          "text": "Brandt wrote the law, and he knows every door it leaves open."
+        },
+        {
+          "when": {
+            "flag": "informant_files"
+          },
+          "label": "Files on citizens",
+          "strength": 0.15,
+          "text": "The rebels seize the files and know exactly whom to round up."
+        }
+      ]
+    }
+  },
+  {
+    "id": "war",
+    "title": "The empire invades",
+    "category": "War",
+    "prompt": "Years after your death, the empire across the strait lands troops at the harbor. Its ships blockade the grain routes and its agents are already inside the walls. The city fights with whatever you built.",
+    "impact": {
+      "base": {
+        "prosperity": -22,
+        "stability": -20
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "open_payments"
+          },
+          "label": "Open payment network",
+          "strength": 0.3,
+          "text": "Nobody abroad can freeze the city's money. Payments keep flowing through the blockade."
+        },
+        {
+          "when": {
+            "flag": "open_gov_software"
+          },
+          "label": "Open government software",
+          "strength": 0.3,
+          "text": "The empire's agents find no backdoors in code that anyone can read."
+        },
+        {
+          "when": {
+            "flag": "free_press_law"
+          },
+          "label": "Free press law",
+          "strength": 0.2,
+          "text": "The resistance publishes freely. Every ward knows what is happening within the hour."
+        },
+        {
+          "when": {
+            "flag": "minimal_systems"
+          },
+          "label": "Minimal systems",
+          "strength": 0.2,
+          "text": "There is little for saboteurs to break, and what is left is simple to repair."
+        },
+        {
+          "when": {
+            "flag": "audited_railway"
+          },
+          "label": "Audited railway",
+          "strength": 0.15,
+          "text": "The trains keep running on code the city understands. Supplies get through."
+        },
+        {
+          "when": {
+            "min": {
+              "se": 2
+            }
+          },
+          "label": "Security +2 or more",
+          "strength": 0.25,
+          "text": "Simple, well-understood defenses hold where clever ones would fail."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "vendor_lockin"
+          },
+          "label": "Castellan lock-in",
+          "strength": 0.4,
+          "text": "Castellan sells the empire the keys to its own backdoor. The city's systems open on the first night."
+        },
+        {
+          "when": {
+            "flag": "secret_code"
+          },
+          "label": "Secret code",
+          "strength": 0.3,
+          "text": "Nobody can inspect the city's software to find what the saboteurs planted."
+        },
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.3,
+          "text": "The camera grid becomes the occupiers' eyes. Every resistance meeting is recorded."
+        },
+        {
+          "when": {
+            "flag": "migrant_registry"
+          },
+          "label": "Migrant register",
+          "strength": 0.2,
+          "effects": {
+            "pr": -1
+          },
+          "text": "The occupiers use the register to round up newcomers as suspected spies."
+        },
+        {
+          "when": {
+            "flag": "police_powers"
+          },
+          "label": "Warrantless police",
+          "strength": 0.25,
+          "text": "The police and their warrantless powers simply change masters."
+        }
+      ]
+    }
+  },
+  {
+    "id": "great-breach",
+    "title": "The great breach",
+    "category": "Cyberattack",
+    "prompt": "Years after your death, every system in the city is breached in a single night. The ledgers are scrambled, the floodgates open and close at random, and someone is selling the city's data in the empire's markets.",
+    "impact": {
+      "base": {
+        "prosperity": -20,
+        "stability": -16
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "open_gov_software"
+          },
+          "label": "Open government software",
+          "strength": 0.3,
+          "text": "Hundreds of people can read the code. The flaw is found and fixed in public within a day."
+        },
+        {
+          "when": {
+            "flag": "bug_bounty"
+          },
+          "label": "Public bug bounty",
+          "strength": 0.25,
+          "text": "Hackers who know reporting pays have been finding and fixing holes for years."
+        },
+        {
+          "when": {
+            "flag": "minimal_systems"
+          },
+          "label": "Minimal systems",
+          "strength": 0.25,
+          "text": "Fewer systems, fewer doors. Most of them were never there to break into."
+        },
+        {
+          "when": {
+            "flag": "audited_railway"
+          },
+          "label": "Audited railway",
+          "strength": 0.15,
+          "text": "The audited railway code holds. The trains run while everything else is restored."
+        },
+        {
+          "when": {
+            "flag": "privacy_sensors"
+          },
+          "label": "Privacy-preserving sensors",
+          "strength": 0.1,
+          "text": "The sensors never stored a face. There is nothing in them to steal."
+        },
+        {
+          "when": {
+            "min": {
+              "os": 2
+            }
+          },
+          "label": "Open source +2 or more",
+          "strength": 0.2,
+          "text": "The city's habit of open code means many hands to help."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "secret_code"
+          },
+          "label": "Secret code",
+          "strength": 0.4,
+          "text": "The flaw sat for years in code nobody was allowed to read."
+        },
+        {
+          "when": {
+            "flag": "vendor_lockin"
+          },
+          "label": "Castellan lock-in",
+          "strength": 0.3,
+          "text": "One vendor, one breach: everything goes down at once, and only Castellan can fix it."
+        },
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.2,
+          "effects": {
+            "pr": -2
+          },
+          "text": "The camera archive leaks. Years of every citizen's movements are for sale."
+        },
+        {
+          "when": {
+            "flag": "message_access"
+          },
+          "label": "Access to messages",
+          "strength": 0.2,
+          "effects": {
+            "pr": -2
+          },
+          "text": "The back door into the city's messages was the attackers' front door."
+        },
+        {
+          "when": {
+            "flag": "migrant_registry"
+          },
+          "label": "Migrant register",
+          "strength": 0.15,
+          "effects": {
+            "pr": -1
+          },
+          "text": "The register leaks. Every newcomer's face and address is now public."
+        },
+        {
+          "when": {
+            "flag": "police_powers"
+          },
+          "label": "Warrantless police",
+          "strength": 0.2,
+          "text": "One stolen police key opens every system in the city."
+        },
+        {
+          "when": {
+            "flag": "informant_files"
+          },
+          "label": "Files on citizens",
+          "strength": 0.15,
+          "effects": {
+            "stability": -2
+          },
+          "text": "The files on citizens leak. Neighbors read what was written about them."
+        },
+        {
+          "when": {
+            "flag": "vault_hole"
+          },
+          "label": "The open vault hole",
+          "strength": 0.15,
+          "effects": {
+            "prosperity": -3
+          },
+          "text": "The attackers come in through the hole in the bank's vault software, the one Brandt's people found and nobody ever fixed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "red-river",
+    "title": "The river turns red",
+    "category": "Ecological disaster",
+    "prompt": "Years after your death, a tannery upstream bursts its settling ponds, and the river runs red through the poor quarter. Children are already sick. The tannery belongs to one of the richest families in the city.",
+    "impact": {
+      "base": {
+        "prosperity": -12,
+        "stability": -22
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "free_press_law"
+          },
+          "label": "Free press law",
+          "strength": 0.3,
+          "text": "Photos of the river are published within the hour. Nobody needs a license to raise the alarm."
+        },
+        {
+          "when": {
+            "flag": "rule_of_law"
+          },
+          "label": "Open trials",
+          "strength": 0.25,
+          "text": "The tannery family is tried in open court, rich or not."
+        },
+        {
+          "when": {
+            "flag": "plain_laws"
+          },
+          "label": "Plain-language laws",
+          "strength": 0.2,
+          "text": "Anyone can read the tannery's permits and see exactly which rule it broke."
+        },
+        {
+          "when": {
+            "flag": "privacy_sensors"
+          },
+          "label": "Privacy-preserving sensors",
+          "strength": 0.2,
+          "text": "The city's sensors flag the spill within minutes."
+        },
+        {
+          "when": {
+            "flag": "elections"
+          },
+          "label": "Elections",
+          "strength": 0.15,
+          "text": "Rulers who covered it up would lose the next vote, and they know it."
+        },
+        {
+          "when": {
+            "min": {
+              "cr": 2
+            }
+          },
+          "label": "Censorship resistance +2 or more",
+          "strength": 0.2,
+          "text": "Nobody can keep a red river quiet in a city that is used to speaking freely."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "censor_office"
+          },
+          "label": "Control of the airwaves",
+          "strength": 0.4,
+          "text": "The broadcasters say nothing for a week. The children keep drinking the water."
+        },
+        {
+          "when": {
+            "flag": "speech_licensing"
+          },
+          "label": "Speech licensing",
+          "strength": 0.3,
+          "text": "Posting the photos without a license is a crime. Most people don't dare."
+        },
+        {
+          "when": {
+            "flag": "opaque_laws"
+          },
+          "label": "Laws nobody can read",
+          "strength": 0.25,
+          "text": "The tannery's permit hides inside Brandt's law. Nobody can prove it broke anything."
+        },
+        {
+          "when": {
+            "flag": "decree_power"
+          },
+          "label": "Rule by decree",
+          "strength": 0.2,
+          "text": "A decree declares the water safe. It isn't."
+        },
+        {
+          "when": {
+            "flag": "secret_code"
+          },
+          "label": "Secret code",
+          "strength": 0.15,
+          "text": "The water sensors run on secret code. Their readings can't be checked, so nobody trusts them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bank-run",
+    "title": "The bank run",
+    "category": "Economic crisis",
+    "prompt": "Years after your death, a rumor that the treasury is empty spreads faster than any denial. By noon there are queues around every bank, and the bank boards are whispering about freezing accounts.",
+    "impact": {
+      "base": {
+        "prosperity": -24,
+        "stability": -14
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "open_payments"
+          },
+          "label": "Open payment network",
+          "strength": 0.3,
+          "text": "Payments run on an open network, so no single bank can freeze them."
+        },
+        {
+          "when": {
+            "flag": "open_gov_software"
+          },
+          "label": "Open government software",
+          "strength": 0.25,
+          "text": "The treasury's ledgers run on open software. Anyone can check the balance for themselves."
+        },
+        {
+          "when": {
+            "flag": "plain_laws"
+          },
+          "label": "Plain-language laws",
+          "strength": 0.15,
+          "text": "Everyone can read the deposit rules. The rumor dies against the text."
+        },
+        {
+          "when": {
+            "flag": "rule_of_law"
+          },
+          "label": "Open trials",
+          "strength": 0.15,
+          "text": "Courts that work in public keep contracts honored, even in a panic."
+        },
+        {
+          "when": {
+            "flag": "elections"
+          },
+          "label": "Elections",
+          "strength": 0.1,
+          "text": "People accept a hardship they voted on."
+        },
+        {
+          "when": {
+            "min": {
+              "cr": 2
+            }
+          },
+          "label": "Censorship resistance +2 or more",
+          "strength": 0.15,
+          "text": "A free press reports the real numbers, and people believe it, because it also reports bad news."
+        },
+        {
+          "when": {
+            "anyFlag": [
+              "bank_fixed",
+              "bug_bounty"
+            ]
+          },
+          "label": "A fixed vault",
+          "strength": 0.15,
+          "text": "The vault software was fixed years ago. Whatever the rumor says, the money is still there, and anyone can check."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "vault_hole"
+          },
+          "label": "The open vault hole",
+          "strength": 0.3,
+          "text": "Someone finally uses the hole Brandt's people found in the vault software years ago. The vault empties overnight, and the panic turns into a stampede."
+        },
+        {
+          "when": {
+            "flag": "vendor_lockin"
+          },
+          "label": "Castellan lock-in",
+          "strength": 0.35,
+          "text": "Castellan freezes the banking system to protect itself first. Citizens queue for money they can't touch."
+        },
+        {
+          "when": {
+            "flag": "censor_office"
+          },
+          "label": "Control of the airwaves",
+          "strength": 0.3,
+          "text": "The broadcasters deny everything, and everyone assumes the worst."
+        },
+        {
+          "when": {
+            "flag": "decree_power"
+          },
+          "label": "Rule by decree",
+          "strength": 0.25,
+          "text": "Everyone knows the ruler can seize savings by decree. They empty their accounts before that can happen."
+        },
+        {
+          "when": {
+            "flag": "opaque_laws"
+          },
+          "label": "Laws nobody can read",
+          "strength": 0.2,
+          "text": "Nobody can tell what Brandt's law allows the treasury to do with their money."
+        },
+        {
+          "when": {
+            "flag": "police_powers"
+          },
+          "label": "Warrantless police",
+          "strength": 0.15,
+          "text": "Police guard the bank doors, and the queues turn into crowds."
+        }
+      ]
+    }
+  },
+  {
+    "id": "iron-ward",
+    "title": "The Iron Ward wins the vote",
+    "category": "Anti-human government",
+    "prompt": "Years after your death, the elections go to the Iron Ward, a movement that calls citizens \"inputs\" and promises order through machines. Democracy put them in power, and democracy alone will not stop them. Whatever tools exist in the city, they will use.",
+    "requires": [
+      {
+        "flag": "elections"
+      }
+    ],
+    "weight": 2,
+    "impact": {
+      "base": {
+        "stability": -14,
+        "prosperity": -6,
+        "cr": -2,
+        "pr": -2
+      },
+      "shields": [
+        {
+          "when": {
+            "flag": "rule_of_law"
+          },
+          "label": "Open trials",
+          "strength": 0.3,
+          "text": "The courts strike down their decrees one by one, in public."
+        },
+        {
+          "when": {
+            "flag": "free_press_law"
+          },
+          "label": "Free press law",
+          "strength": 0.25,
+          "text": "They can't license away their critics. Every abuse is published the same day."
+        },
+        {
+          "when": {
+            "flag": "plain_laws"
+          },
+          "label": "Plain-language laws",
+          "strength": 0.2,
+          "text": "Every citizen can read exactly what the Iron Ward is not allowed to do."
+        },
+        {
+          "when": {
+            "flag": "audited_police"
+          },
+          "label": "Logged police powers",
+          "strength": 0.2,
+          "text": "Every search they order is logged in public."
+        },
+        {
+          "when": {
+            "flag": "open_payments"
+          },
+          "label": "Open payment network",
+          "strength": 0.15,
+          "text": "They can't cut off their opponents' money."
+        },
+        {
+          "when": {
+            "min": {
+              "pr": 2
+            }
+          },
+          "label": "Privacy +2 or more",
+          "strength": 0.2,
+          "text": "Privacy is a habit now. People simply don't hand over their data."
+        },
+        {
+          "when": {
+            "flag": "cameras_refused"
+          },
+          "label": "No cameras on the streets",
+          "strength": 0.15,
+          "text": "You refused Hollis's grid. They want a census of every face, and there is nothing to take it with."
+        }
+      ],
+      "amplifiers": [
+        {
+          "when": {
+            "flag": "camera_grid"
+          },
+          "label": "Camera grid",
+          "strength": 0.3,
+          "effects": {
+            "pr": -1
+          },
+          "text": "The camera grid gives them a census of every face."
+        },
+        {
+          "when": {
+            "flag": "message_access"
+          },
+          "label": "Access to messages",
+          "strength": 0.25,
+          "effects": {
+            "pr": -1
+          },
+          "text": "They read everyone's messages, as you once read Teo's."
+        },
+        {
+          "when": {
+            "flag": "migrant_registry"
+          },
+          "label": "Migrant register",
+          "strength": 0.2,
+          "text": "They sort the register into the useful and the useless."
+        },
+        {
+          "when": {
+            "flag": "police_powers"
+          },
+          "label": "Warrantless police",
+          "strength": 0.25,
+          "text": "Dace's warrantless powers take orders from whoever holds the council."
+        },
+        {
+          "when": {
+            "flag": "censor_office"
+          },
+          "label": "Control of the airwaves",
+          "strength": 0.25,
+          "effects": {
+            "cr": -1
+          },
+          "text": "The airwaves are theirs on the first morning."
+        },
+        {
+          "when": {
+            "flag": "speech_licensing"
+          },
+          "label": "Speech licensing",
+          "strength": 0.2,
+          "effects": {
+            "cr": -1
+          },
+          "text": "They stop issuing licenses to anyone who disagrees."
+        },
+        {
+          "when": {
+            "flag": "informant_files"
+          },
+          "label": "Files on citizens",
+          "strength": 0.15,
+          "text": "The files tell them exactly who to watch."
+        }
+      ]
+    }
+  }
+]

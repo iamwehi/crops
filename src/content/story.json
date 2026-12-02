@@ -1,0 +1,42 @@
+{
+  "acts": [
+    {
+      "id": "act-cr",
+      "number": 1,
+      "title": "Censorship resistance",
+      "axis": "cr",
+      "intro": "Who may speak, publish and be paid without asking anyone's permission. In your first season, four people come to you, and each of them wants to decide who gets heard.",
+      "slots": [["papers-please"], ["bank-account"], ["teo-bill"], ["brandt-elections"]]
+    },
+    {
+      "id": "act-os",
+      "number": 2,
+      "title": "Open source",
+      "axis": "os",
+      "intro": "The code and the laws that run the city. Can anyone read them, check them and fix them, or only the people who wrote them?",
+      "slots": [["railway-audit"], ["noor-castellan", "castellan-favor"], ["brandt-law"]]
+    },
+    {
+      "id": "act-pr",
+      "number": 3,
+      "title": "Privacy",
+      "axis": "pr",
+      "intro": "What the city is allowed to know about the people in it. A frightened family and an engineer with a plan come to you with the same request.",
+      "slots": [["teo-parents"], ["camera-grid"]]
+    },
+    {
+      "id": "act-se",
+      "number": 4,
+      "title": "Security",
+      "axis": "se",
+      "intro": "Safety from rebels, from thieves, and from the people who guard you. Do you get it from simplicity, or from walls and secrets?",
+      "slots": [["teo-truth", "teo-caught"], ["police-powers"], ["bank-suspicion"]]
+    }
+  ],
+  "deaths": [
+    "Your heart gives out one winter morning, at your desk, halfway through a letter.",
+    "A fever takes you in a week. The physicians argue to the end about what it was.",
+    "You are thrown from a carriage on the harbor road. You do not wake up.",
+    "You die in your sleep, old and stubborn, with the window open on the city."
+  ]
+}

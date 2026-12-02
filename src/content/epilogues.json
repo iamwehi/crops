@@ -1,0 +1,342 @@
+[
+  {
+    "character": "teo",
+    "successor": [
+      "steward"
+    ],
+    "when": {
+      "anyFlag": [
+        "teo_heard",
+        "teo_trusts_you"
+      ]
+    },
+    "text": "Teo, who joined a rebellion at sixteen, became the ruler after you. He still writes code at night, mostly to make his own job smaller."
+  },
+  {
+    "character": "teo",
+    "when": {
+      "flag": "teo_punished"
+    },
+    "text": "Teo never got over juvenile court. He left the city at eighteen and took his talent with him. The rebellion he left did not need him."
+  },
+  {
+    "character": "teo",
+    "successor": [
+      "big-brother"
+    ],
+    "when": {
+      "anyFlag": [
+        "teo_followed",
+        "teo_betrayed"
+      ]
+    },
+    "text": "Teo's file was the first one Big Brother opened: rebel, aged sixteen. It has never been closed."
+  },
+  {
+    "character": "teo",
+    "when": {
+      "allOf": [
+        "teo_questioned",
+        "teo_confessed"
+      ]
+    },
+    "text": "You had Teo questioned at sixteen, and he still came to you the night he left the rebellion. His police file and his confession sit in the same drawer. He has never asked which one you believed."
+  },
+  {
+    "character": "teo",
+    "when": {
+      "flag": "teo_confessed"
+    },
+    "text": "Teo left the rebellion the night he knocked on your door and told you everything. He still argues with every ruler, but now he does it in public."
+  },
+  {
+    "character": "teo",
+    "when": {
+      "allOf": [
+        "teo_ignored",
+        "teo_caught"
+      ]
+    },
+    "text": "You filed his law away, so Teo went to the only people who would listen: the rebels. Dace caught him there and sent him home. He never wrote another law."
+  },
+  {
+    "character": "teo",
+    "when": {
+      "allOf": [
+        "teo_questioned",
+        "teo_caught"
+      ]
+    },
+    "text": "Teo had a police file at sixteen. Getting caught at the rebels' warehouse filled the rest of it. Every ruler after you could read it, and some did."
+  },
+  {
+    "character": "teo",
+    "when": {
+      "flag": "teo_caught"
+    },
+    "text": "Teo was caught at the rebels' warehouse and sent home. He never told you why he joined, and you never asked."
+  },
+  {
+    "character": "teo",
+    "text": "Teo grew up careful. He doesn't write laws anymore."
+  },
+  {
+    "character": "noor",
+    "when": {
+      "flag": "noor_deported"
+    },
+    "text": "Noor and her children were deported. Nobody in the city knows what became of them."
+  },
+  {
+    "character": "noor",
+    "successor": [
+      "big-brother",
+      "strongman"
+    ],
+    "when": {
+      "flag": "migrant_registry"
+    },
+    "text": "The migrant register you started is the first list your successor uses. Noor's family is on page one."
+  },
+  {
+    "character": "noor",
+    "when": {
+      "flag": "noor_hired"
+    },
+    "text": "Noor's open government software outlives you and your successor. Her children learn to code on it."
+  },
+  {
+    "character": "noor",
+    "when": {
+      "allOf": [
+        "noor_detained",
+        "noor_whistleblower"
+      ]
+    },
+    "text": "Noor came out of your cells and broke Castellan's hold on the city anyway. She never thanked you, and she was right not to."
+  },
+  {
+    "character": "noor",
+    "when": {
+      "flag": "noor_whistleblower"
+    },
+    "text": "Noor's proof broke Castellan's hold on the city. She never got her old job back, and she never wanted it."
+  },
+  {
+    "character": "noor",
+    "when": {
+      "flag": "noor_detained"
+    },
+    "text": "Noor never forgot the week in your cells, or that you refused to sell her to Castellan. She carries her papers everywhere now, though nobody has asked for them since."
+  },
+  {
+    "character": "noor",
+    "when": {
+      "flag": "open_payments"
+    },
+    "text": "Noor runs a bakery with three employees, and is paid over a network nobody can cut her off from."
+  },
+  {
+    "character": "noor",
+    "when": {
+      "flag": "noor_banked"
+    },
+    "text": "Noor runs a bakery with three employees. Her bank account exists because you ordered it, and the next ruler's order could close it."
+  },
+  {
+    "character": "noor",
+    "text": "Noor gets by, paid in cash, always one rule away from losing everything."
+  },
+  {
+    "character": "brandt",
+    "when": {
+      "flag": "brandt_exposed"
+    },
+    "text": "Brandt was convicted in open court and served his time. He now writes long, angry and perfectly readable books."
+  },
+  {
+    "character": "brandt",
+    "when": {
+      "flag": "brandt_arrested"
+    },
+    "text": "Brandt spent years in a cell without a public trial. His supporters still call him a martyr, and your successor finds that useful."
+  },
+  {
+    "character": "brandt",
+    "when": {
+      "noneOf": [
+        "brandt_arrested",
+        "brandt_exposed",
+        "brandt_deal"
+      ]
+    },
+    "text": "Brandt led the rebellion you never stopped, against whoever held the chair after you. Win or lose, the city paid for it."
+  },
+  {
+    "character": "brandt",
+    "successor": [
+      "ministry-of-truth",
+      "opportunist"
+    ],
+    "text": "Brandt got what he always wanted: the chair, and every tool you left in it."
+  },
+  {
+    "character": "brandt",
+    "when": {
+      "flag": "brandt_deal"
+    },
+    "text": "Brandt kept his ministry and his silence. Nobody ever asked him to give up the weapons."
+  },
+  {
+    "character": "brandt",
+    "text": "Brandt stays in opposition, loud and harmless, which is how it should be."
+  },
+  {
+    "character": "hollis",
+    "when": {
+      "flag": "hollis_arrested"
+    },
+    "text": "Hollis was released after a year. By then Brandt's people had used the hole he had been trying to report."
+  },
+  {
+    "character": "hollis",
+    "successor": [
+      "big-brother"
+    ],
+    "when": {
+      "flag": "camera_grid"
+    },
+    "text": "Hollis watches the city from the camera room. He is no longer sure whether he built it or it built him."
+  },
+  {
+    "character": "hollis",
+    "when": {
+      "flag": "bank_fixed"
+    },
+    "text": "Hollis keeps finding holes in the city's systems, and keeps getting thanked for it."
+  },
+  {
+    "character": "hollis",
+    "when": {
+      "flag": "vault_hole"
+    },
+    "text": "Hollis never got to report the hole in the vault. Nobody asked him, and he stopped offering."
+  },
+  {
+    "character": "hollis",
+    "when": {
+      "flag": "camera_grid"
+    },
+    "text": "Hollis runs the camera room for whoever rules. He stopped asking what it is for."
+  },
+  {
+    "character": "hollis",
+    "when": {
+      "flag": "cameras_refused"
+    },
+    "text": "Hollis took his camera prototype down and never built another. Years later he admits you were right, but only in private."
+  },
+  {
+    "character": "hollis",
+    "when": {
+      "flag": "hollis_angry"
+    },
+    "text": "Hollis left for a city that lets engineers read the code they maintain."
+  },
+  {
+    "character": "hollis",
+    "text": "Hollis goes on building strange machines in his garage."
+  },
+  {
+    "character": "ruth",
+    "when": {
+      "allOf": [
+        "vault_hole",
+        "open_payments"
+      ]
+    },
+    "text": "Ruth was right that someone was robbing her bank, and wrong about who: it was Brandt's people, through a hole Hollis had tried to report. Her customers moved their money to the open payment network and never came back."
+  },
+  {
+    "character": "ruth",
+    "when": {
+      "flag": "vault_hole"
+    },
+    "text": "Ruth was right that someone was robbing her bank, and wrong about who. It was Brandt's people, through a hole Hollis had tried to report. It was never fixed."
+  },
+  {
+    "character": "ruth",
+    "when": {
+      "flag": "bug_bounty"
+    },
+    "text": "Ruth now runs the city's bug bounty. She is still suspicious of everyone, but now it's her job."
+  },
+  {
+    "character": "ruth",
+    "successor": [
+      "big-brother",
+      "strongman"
+    ],
+    "when": {
+      "flag": "police_powers"
+    },
+    "text": "Ruth's bank became a police branch office. Every account is open to Dace's men, including hers."
+  },
+  {
+    "character": "ruth",
+    "when": {
+      "allOf": [
+        "bank_fixed",
+        "open_payments"
+      ]
+    },
+    "text": "Ruth apologized to Hollis, eventually. The probing at night had been Brandt's people. Her bank lost half its customers to the open payment network, then learned to compete for them."
+  },
+  {
+    "character": "ruth",
+    "when": {
+      "flag": "bank_fixed"
+    },
+    "text": "Ruth apologized to Hollis, eventually. The probing at night turned out to be Brandt's people, looking for money for weapons."
+  },
+  {
+    "character": "ruth",
+    "text": "Ruth manages the bank as carefully as ever. The rules she follows are now someone else's."
+  },
+  {
+    "character": "dace",
+    "successor": [
+      "strongman"
+    ],
+    "when": {
+      "flag": "police_powers"
+    },
+    "text": "Sergeant Dace is the most powerful man in the city. He still says he is just doing his job."
+  },
+  {
+    "character": "dace",
+    "when": {
+      "flag": "audited_police"
+    },
+    "text": "Every search Dace makes is logged and public. He hates it, and he is a better officer for it."
+  },
+  {
+    "character": "dace",
+    "when": {
+      "flag": "police_powers"
+    },
+    "text": "Dace keeps every power you gave him. Your successor gives him more."
+  },
+  {
+    "character": "dace",
+    "when": {
+      "flag": "noor_free",
+      "noFlag": "migrant_registry"
+    },
+    "text": "Dace never stopped grumbling about the woman you made him let go. He buys his bread from her every morning."
+  },
+  {
+    "character": "dace",
+    "text": "Dace walks the same beat he always did."
+  }
+]
