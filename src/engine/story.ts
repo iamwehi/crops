@@ -13,6 +13,11 @@ import {
   type Requirement,
   type Successor,
   type SuccessorId,
+  type Place,
+  type Report,
+  type Scene,
+  type Walk,
+  HOME,
 } from './types';
 
 export const MIN_OPTIONS = 2;
@@ -29,12 +34,17 @@ export interface StoryContent {
   epilogues: Epilogue[];
   /** Ways the ruler dies at the start of the walkaway test; one is picked by seed. */
   deaths: string[];
+  /** Evening walks between acts (optional: an act without one goes straight to the next). */
+  walks: Walk[];
 }
 
 export interface Story extends StoryContent {
   arcById: ReadonlyMap<string, Arc>;
   characterById: ReadonlyMap<string, Character>;
   successorById: ReadonlyMap<SuccessorId, Successor>;
+  walkById: ReadonlyMap<string, Walk>;
+  /** Act id -> the walk that follows it. */
+  walkAfter: ReadonlyMap<string, Walk>;
 }
 
 class ContentError extends Error {}
@@ -147,7 +157,59 @@ export function makeStory(c: StoryContent): Story {
   }
   if (c.deaths.length === 0) fail('Need at least one death text');
 
-  return { ...c, arcById, characterById, successorById };
+  const walkById = new Map<string, Walk>();
+  const walkAfter = new Map<string, Walk>();
+  const lastAct = c.acts[c.acts.length - 1]?.id;
+  for (const w of c.walks) {
+    const where = `Walk "${w.id}"`;
+    if (walkById.has(w.id)) fail(`Duplicate walk id "${w.id}"`);
+    walkById.set(w.id, w);
+    if (!c.acts.some((a) => a.id === w.after)) fail(`${where}: unknown act "${w.after}"`);
+    if (w.after === lastAct) fail(`${where}: no walk after the last act, the walkaway test follows it`);
+    if (walkAfter.has(w.after)) fail(`${where}: act "${w.after}" already has a walk`);
+    walkAfter.set(w.after, w);
+    if (!Number.isInteger(w.visits) || w.visits < 1 || w.visits > w.places.length) fail(`${where}: visits must be 1 to ${w.places.length}`);
+    const placeIds = new Set<string>();
+    for (const p of w.places) {
+      const at = `${where} place "${p.id}"`;
+      if (p.id === HOME) fail(`${at}: "${HOME}" is reserved for going home`);
+      if (placeIds.has(p.id)) fail(`${where}: duplicate place id "${p.id}"`);
+      placeIds.add(p.id);
+      for (const id of p.characters) if (!characterById.has(id)) fail(`${at}: unknown character "${id}"`);
+      if (p.at.length !== 2 || p.at.some((v) => !(v >= 0 && v <= 1))) fail(`${at}: "at" must be two fractions between 0 and 1`);
+      if (!p.scenes.length || p.scenes[p.scenes.length - 1]?.when) fail(`${at}: needs a final scene without "when"`);
+      for (const sc of p.scenes) {
+        checkReqs(at, sc.when ? [sc.when] : [], flags, false);
+        for (const f of sc.setsFlags ?? []) {
+          if (!(f in flags)) fail(`${at}: unknown flag "${f}"`);
+          if (flags[f]?.kind !== 'story') fail(`${at}: a visit can only set story flags, not "${f}"`);
+        }
+        for (const id of sc.clue?.arcs ?? []) if (!arcById.has(id)) fail(`${at}: clue for unknown arc "${id}"`);
+      }
+    }
+    for (const r of w.reports ?? []) {
+      checkReqs(`${where} report "${r.from}"`, [r.when], flags, false);
+      for (const id of r.clue?.arcs ?? []) if (!arcById.has(id)) fail(`${where} report "${r.from}": clue for unknown arc "${id}"`);
+    }
+  }
+
+  return { ...c, arcById, characterById, successorById, walkById, walkAfter };
+}
+
+export function getWalk(story: Story, id: string): Walk {
+  const w = story.walkById.get(id);
+  if (!w) throw new Error(`Unknown walk "${id}"`);
+  return w;
+}
+
+/** The scene that plays when visiting a place in this state. */
+export function sceneAt(place: Place, state: GameState): Scene {
+  return place.scenes.find((s) => !s.when || meetsAll(state, [s.when])) as Scene;
+}
+
+/** Reports that reach the ruler's desk at the start of a walk, given the state then. */
+export function walkReports(walk: Walk, state: GameState): Report[] {
+  return (walk.reports ?? []).filter((r) => meetsAll(state, [r.when]));
 }
 
 export function getArc(story: Story, id: string): Arc {

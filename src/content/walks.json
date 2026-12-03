@@ -1,0 +1,787 @@
+[
+  {
+    "id": "walk-1",
+    "after": "act-cr",
+    "title": "The first evening",
+    "intro": "The first season is over. Before the next one begins you have one evening to walk the city unannounced, with no guards and no appointments. You have time for two visits before the lamps go out.",
+    "visits": 2,
+    "reports": [
+      {
+        "when": { "flag": "informant_files" },
+        "from": "Sergeant Dace's file on Teo",
+        "text": "The file you opened arrives with the evening post. \"Subject seen twice on Dock Street, outside a warehouse used by Councillor Brandt's people.\" It says where he was. It doesn't say why, and nobody asked him.",
+        "clue": {
+          "arcs": ["teo-parents"],
+          "text": "Dace's file put Teo outside Brandt's warehouse on Dock Street, back in your first season. It never said why."
+        }
+      },
+      {
+        "when": { "flag": "migrant_registry" },
+        "from": "The migrant register",
+        "text": "Noor's entry is on top of the pile: name, address, two children, and \"former employer: Castellan Systems, payments division.\" A fact without a reason. Nobody in the office thought to ask why she left.",
+        "clue": {
+          "arcs": ["noor-castellan", "castellan-favor"],
+          "text": "The register says Noor once worked in Castellan's payments division. It doesn't say why she left."
+        }
+      }
+    ],
+    "places": [
+      {
+        "id": "teo-roof",
+        "name": "The rooftops on Antenna Hill",
+        "characters": ["teo"],
+        "at": [0.86, 0.8],
+        "scenes": [
+          {
+            "when": { "flag": "teo_questioned" },
+            "text": "Teo is on a roof with a laptop and a tangle of cable. He sees you on the stairs, shuts the laptop and goes inside without a word. The door locks behind him. A boy with a police file has nothing to say to the ruler who opened it."
+          },
+          {
+            "when": { "flag": "teo_heard" },
+            "text": "Teo is rewiring an antenna so the whole street can reach the free forums. He shows you a post that calls you a fool, and grins: \"See? It works.\" Someone has chalked his law on the wall below. When you ask what he does with his evenings, he says \"meetings about the city\", and changes the subject.",
+            "clue": {
+              "arcs": ["teo-parents"],
+              "text": "On the roof, Teo said he spends his evenings at \"meetings about the city\", and wouldn't say whose."
+            }
+          },
+          {
+            "text": "Teo is on the roof with his law printed out, covered in red ink. He's surprised you came. You ask him to walk you through it, clause by clause, and he does, for an hour. When you leave he says, \"Nobody's ever read the whole thing before.\" He mentions he's been taking it to \"other people who listen\". He doesn't say who.",
+            "setsFlags": ["teo_listened"],
+            "clue": {
+              "arcs": ["teo-parents"],
+              "text": "Teo said he'd been taking his law to \"other people who listen\". He didn't say who. You did listen, and he noticed."
+            }
+          }
+        ]
+      },
+      {
+        "id": "noor-street",
+        "name": "Noor's street, above the market",
+        "characters": ["noor"],
+        "at": [0.8, 0.6],
+        "scenes": [
+          {
+            "when": { "flag": "noor_detained" },
+            "text": "Noor's flat is dark. Next door, a neighbour is feeding her two children at the kitchen table. \"Thursday, they say. And the bread board is gone, so who knows what they'll eat after.\" She adds, lower: \"She used to write the payment software for Castellan, back home. She says they sent her away for what she found in it.\"",
+            "clue": {
+              "arcs": ["noor-castellan", "castellan-favor"],
+              "text": "Noor's neighbour said Noor used to write Castellan's payment software, and was sent away for what she found in it."
+            }
+          },
+          {
+            "when": { "flag": "migrant_registry" },
+            "text": "Noor opens the door a hand's width. She knows your face: your office took hers for the register last week. She is polite. She is fine, everything is fine, thank you for coming. She doesn't ask you in."
+          },
+          {
+            "when": { "flag": "noor_unbanked" },
+            "text": "Noor is counting coins into jars on the kitchen table: rent, food, school. The docks offered her work, but they only pay into accounts. While the kettle boils she tells you she used to write payment code for Castellan Systems. \"There's a door in it,\" she says. \"For the people who bought it. I told them. They told me to leave.\"",
+            "clue": {
+              "arcs": ["noor-castellan", "castellan-favor"],
+              "text": "At her kitchen table, Noor told you there's a door in Castellan's payment code, and that she was sent away for saying so."
+            }
+          },
+          {
+            "text": "Noor's kitchen smells of bread. A job offer from the harbour is pinned to the wall, now that she can be paid. While the kettle boils she tells you she used to write payment code for Castellan Systems. \"There's a door in it,\" she says. \"For the people who bought it. I told them. They told me to leave.\"",
+            "clue": {
+              "arcs": ["noor-castellan", "castellan-favor"],
+              "text": "At her kitchen table, Noor told you there's a door in Castellan's payment code, and that she was sent away for saying so."
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "name": "The bank, after midnight",
+        "characters": ["ruth"],
+        "at": [0.47, 0.13],
+        "scenes": [
+          {
+            "when": { "flag": "open_payments" },
+            "text": "Ruth is still at her desk, working out how much the open payment network will cost her. \"Half my fees,\" she says, \"and none of my sleep.\" On your way out you notice a thin light moving in the basement, where the vault is. The guard swears the vault has been locked since six.",
+            "clue": {
+              "arcs": ["bank-suspicion"],
+              "text": "In your first season, long before Hollis went near the bank, you saw a light moving in the vault after midnight."
+            }
+          },
+          {
+            "text": "Ruth is still at her desk, alone on the third floor, filling in forms. She says she hasn't seen anyone all evening. On your way out you notice a thin light moving in the basement, where the vault is. The guard swears the vault has been locked since six.",
+            "clue": {
+              "arcs": ["bank-suspicion"],
+              "text": "In your first season, long before Hollis went near the bank, you saw a light moving in the vault after midnight."
+            }
+          }
+        ]
+      },
+      {
+        "id": "freight-yard",
+        "name": "The freight yard by the harbour",
+        "characters": ["hollis"],
+        "at": [0.1, 0.17],
+        "scenes": [
+          {
+            "text": "A stranger is lying under a signal box with a stethoscope pressed to the relay. \"Hollis,\" he says, without coming out. \"It clicks wrong every ninth train. The code behind it belongs to Castellan, and the contract says I'm not allowed to read it. So I'm listening to it instead.\"",
+            "clue": {
+              "arcs": ["railway-audit"],
+              "text": "You found Hollis under a signal box in the freight yard, listening to a relay that clicks wrong every ninth train."
+            }
+          }
+        ]
+      },
+      {
+        "id": "police",
+        "name": "The old fort, now the police station",
+        "characters": ["dace"],
+        "at": [0.29, 0.38],
+        "scenes": [
+          {
+            "when": { "flag": "noor_detained" },
+            "text": "Dace gives you the tour himself. Noor is in the third cell, sitting very straight. \"One week,\" he says. \"Then she'll know the rules.\" On his desk is a list of other unlicensed boards he means to close. It's long.",
+            "clue": {
+              "arcs": ["police-powers"],
+              "text": "After Noor's arrest, Dace showed you a long list of boards he wanted closed next."
+            }
+          },
+          {
+            "when": { "flag": "migrant_registry" },
+            "text": "Dace is reading the new register with real pleasure. \"Names, faces, addresses,\" he says. \"Now give me the right to knock on the doors.\"",
+            "clue": {
+              "arcs": ["police-powers"],
+              "text": "As soon as the migrant register existed, Dace asked for the right to knock on its doors."
+            }
+          },
+          {
+            "text": "Dace is writing a report about you, and doesn't hide it. \"I let a woman with no papers walk out of my market because you said so. Next time something happens, I want the powers to stop it, not a speech.\"",
+            "clue": {
+              "arcs": ["police-powers"],
+              "text": "After you let Noor go, Dace told you he'd want more powers \"next time something happens\"."
+            }
+          }
+        ]
+      },
+      {
+        "id": "dock-street",
+        "name": "A warehouse on Dock Street",
+        "characters": ["brandt", "teo"],
+        "at": [0.08, 0.6],
+        "scenes": [
+          {
+            "when": { "noFlag": "elections" },
+            "text": "There's a meeting in a warehouse on Dock Street, and you stand at the back with your collar up. Brandt has stopped asking for elections. Now he's asking who has a truck. In the second row, handing out leaflets, is Teo.",
+            "clue": {
+              "arcs": ["teo-parents"],
+              "text": "You saw Teo handing out leaflets at Brandt's warehouse meeting on Dock Street, the night Brandt stopped asking for elections."
+            }
+          },
+          {
+            "when": { "flag": "censor_office" },
+            "text": "Brandt's posters were pasted over by morning, so his people meet in a warehouse on Dock Street instead. Nobody talks about votes any more. \"They don't count them,\" Brandt says, \"so why should we?\" Teo is in the second row, writing it all down.",
+            "clue": {
+              "arcs": ["teo-parents"],
+              "text": "You saw Teo in the second row at Brandt's warehouse meeting on Dock Street, writing down every word."
+            }
+          },
+          {
+            "text": "Brandt's campaign has taken a warehouse on Dock Street, and they are counting the votes again. He lost by four hundred. \"Stolen,\" he tells anyone who will listen, and fewer people listen than last week. At the back, a teenager is fixing their printer: Teo.",
+            "clue": {
+              "arcs": ["teo-parents"],
+              "text": "Teo was fixing the printer at Brandt's campaign warehouse on Dock Street, the week after the election."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "walk-2",
+    "after": "act-os",
+    "title": "The second evening",
+    "intro": "The code and the laws are settled, for now. Somewhere tonight people are living with what you decided about who may read them. You have time for two visits.",
+    "visits": 2,
+    "reports": [
+      {
+        "when": {
+          "flag": "vendor_lockin"
+        },
+        "from": "Castellan's monthly summary",
+        "text": "Delivered under the contract, on good paper: \"All systems secure. No anomalies.\" The bank, the railway and the city offices all run on Castellan, and every line on the page is green. There is nothing you could check it against.",
+        "clue": {
+          "arcs": [
+            "bank-suspicion"
+          ],
+          "text": "Every month, Castellan's summary said the bank's systems were secure. Nobody could check."
+        }
+      },
+      {
+        "when": {
+          "flag": "informant_files"
+        },
+        "from": "Sergeant Dace's file on Teo, updated",
+        "text": "\"Subject now visits Dock Street most nights. Seen carrying boxes into the warehouse.\" Dace has underlined \"boxes\" twice. Nobody has asked Teo what was in them.",
+        "clue": {
+          "arcs": [
+            "teo-parents"
+          ],
+          "text": "By your second season, Dace's file had Teo carrying boxes into the Dock Street warehouse most nights."
+        }
+      }
+    ],
+    "places": [
+      {
+        "id": "freight-yard",
+        "name": "The freight yard by the harbour",
+        "characters": [
+          "hollis"
+        ],
+        "at": [
+          0.1,
+          0.17
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "hollis_angry"
+            },
+            "text": "Hollis sees you coming and doesn't stop working. \"Castellan's certificate,\" he says. \"Framed, I hope.\" You don't argue. You ask him to show you what he would have found, and after a long silence he does: a relay log, a timing fault, a fix he isn't allowed to make. \"It isn't only the railway,\" he says. \"Half the city runs on the same libraries. I've been looking at a few.\"",
+            "setsFlags": [
+              "hollis_heard"
+            ],
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "Hollis, still angry about the railway, told you half the city runs on the same Castellan code, and that he'd \"been looking at a few\" systems."
+            }
+          },
+          {
+            "when": {
+              "flag": "secret_code"
+            },
+            "text": "Hollis is in a locked room under the station with the railway code he took apart, lit up on three screens. \"Nobody else will ever see this,\" he says, and sounds sorry about it. \"The bank runs the same libraries, you know. I've been poking at those too.\"",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "In his locked room, Hollis said the bank runs the same libraries as the railway, and that he'd been poking at them."
+            }
+          },
+          {
+            "text": "The trains run on time. Hollis is giving a talk on the platform with the four bugs he found projected on a sheet, and a crowd of students is taking notes. Afterwards he says, \"Reading code is a habit. I've started on the bank's. Don't tell Ruth.\"",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "After the railway audit, Hollis told you he'd started reading the bank's code, out of habit. \"Don't tell Ruth.\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "noor-street",
+        "name": "Noor's street, above the market",
+        "characters": [
+          "noor"
+        ],
+        "at": [
+          0.8,
+          0.6
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "noor_deported"
+            },
+            "text": "Noor's flat is empty. The neighbour is sweeping the stairs. \"Friday,\" she says. \"A boat. The little one left a drawing on the door.\" It's still there: a house, two children, a woman, and a very large sun."
+          },
+          {
+            "when": {
+              "flag": "noor_hired"
+            },
+            "text": "Noor is still at her desk in the city offices at ten at night, her children asleep under it. On the screen is the open replacement for Castellan's code, and a list of strangers who've sent fixes. \"In my country,\" she says, without looking up, \"it started with cameras on every corner. Then whoever ran the cameras ran everything.\"",
+            "clue": {
+              "arcs": [
+                "camera-grid"
+              ],
+              "text": "Noor told you that in her country it started with cameras on every corner, and then whoever ran the cameras ran everything."
+            }
+          },
+          {
+            "when": {
+              "flag": "noor_whistleblower"
+            },
+            "text": "There are reporters on Noor's stairs and a letter from Castellan's lawyers on her table. She looks tired, and not sorry. \"In my country,\" she says, \"it started with cameras on every corner. Then whoever ran the cameras ran everything. Code is the same. Somebody always holds the keys.\"",
+            "clue": {
+              "arcs": [
+                "camera-grid"
+              ],
+              "text": "Noor told you that in her country it started with cameras on every corner, and then whoever ran the cameras ran everything."
+            }
+          },
+          {
+            "when": {
+              "flag": "noor_detained"
+            },
+            "text": "Noor opens the door, sees who it is, and shuts it again. Through the wood you hear her tell the children it's nobody."
+          },
+          {
+            "text": "Noor is back at Castellan, in a new suit with a new badge. She signed their silence agreement. She talks to you about the weather, and the price of bread, and nothing else at all."
+          }
+        ]
+      },
+      {
+        "id": "dock-street",
+        "name": "A warehouse on Dock Street",
+        "characters": [
+          "brandt",
+          "teo"
+        ],
+        "at": [
+          0.08,
+          0.6
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "opaque_laws"
+            },
+            "text": "Brandt is celebrating his law with a room full of lawyers. He raises a glass to you across the warehouse: \"To the only other reader!\" Behind him, two men carry a crate marked PRINTING SUPPLIES, and it takes both of them. Teo holds the door.",
+            "clue": {
+              "arcs": [
+                "teo-parents",
+                "teo-truth",
+                "teo-caught"
+              ],
+              "text": "Brandt toasted you as \"the only other reader\" of his law, while two men carried a crate of \"printing supplies\" that took both of them to lift. Teo held the door."
+            }
+          },
+          {
+            "text": "Brandt is rewriting his law down to twelve pages, furious, with a red pen. He doesn't look up. Behind him, two men carry a crate marked PRINTING SUPPLIES, and it takes both of them. Teo holds the door.",
+            "clue": {
+              "arcs": [
+                "teo-parents",
+                "teo-truth",
+                "teo-caught"
+              ],
+              "text": "On Dock Street you saw two men carry a crate of \"printing supplies\" that took both of them to lift. Teo held the door."
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "name": "The bank, after midnight",
+        "characters": [
+          "ruth"
+        ],
+        "at": [
+          0.47,
+          0.13
+        ],
+        "scenes": [
+          {
+            "text": "Ruth is at her desk with the night logs. \"Someone's been trying the doors of our systems,\" she says. \"Passwords, at three in the morning. It goes back months.\" She lowers her voice. \"And that engineer, Hollis, has started hanging around the vault.\"",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "Ruth's night logs showed someone trying the bank's systems at three in the morning, going back months. Hollis only started hanging around later."
+            }
+          }
+        ]
+      },
+      {
+        "id": "teo-roof",
+        "name": "The rooftops on Antenna Hill",
+        "characters": [
+          "teo"
+        ],
+        "at": [
+          0.86,
+          0.8
+        ],
+        "scenes": [
+          {
+            "when": {
+              "anyFlag": [
+                "teo_heard",
+                "teo_listened"
+              ]
+            },
+            "text": "Teo is on the roof, half asleep over a laptop. He shows you a messenger he's built: encrypted end to end, running on nobody's servers. \"Not even you could read it,\" he says, pleased. You ask who he's built it for. He says \"friends\", and yawns, and doesn't look at you.",
+            "clue": {
+              "arcs": [
+                "teo-parents"
+              ],
+              "text": "Teo showed you the encrypted messenger he'd built \"for friends\". \"Not even you could read it,\" he said."
+            }
+          },
+          {
+            "text": "The roof is empty. Teo's mother answers the door downstairs, in her coat. \"He's out,\" she says. \"Every night now. He won't say where.\"",
+            "clue": {
+              "arcs": [
+                "teo-parents"
+              ],
+              "text": "In your second season, Teo's mother told you he was out every night, and wouldn't say where."
+            }
+          }
+        ]
+      },
+      {
+        "id": "castellan-tower",
+        "name": "Castellan Systems, the glass tower",
+        "characters": [],
+        "at": [
+          0.65,
+          0.07
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "vendor_lockin"
+            },
+            "text": "The night manager recognises you and takes you up to the operations floor. A wall of dashboards, all green. \"The bank, the trains, your offices. If anything moved, we'd know.\" You ask to see the code behind the dashboards. He smiles and offers you a drink instead.",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "At Castellan's tower, every dashboard was green, including the bank's. They offered you a drink instead of the code."
+            }
+          },
+          {
+            "text": "Half of Castellan's tower is dark. On the lit floors, lawyers are working late on the lawsuit against you. A guard asks if you have an appointment. You don't, and he doesn't let you in."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "walk-3",
+    "after": "act-pr",
+    "title": "The third evening",
+    "intro": "The city knows more about its people tonight, or less, depending on you. Walk it anyway. Two visits, and the lamps are already lit.",
+    "visits": 2,
+    "reports": [
+      {
+        "when": {
+          "flag": "camera_grid"
+        },
+        "from": "The camera room, overnight summary",
+        "text": "Camera 214, the bank's service door: Hollis, three nights this week, between one and three in the morning. Face matched with 99% confidence. The cameras don't say what he was doing there.",
+        "clue": {
+          "arcs": [
+            "bank-suspicion"
+          ],
+          "text": "The cameras showed Hollis at the bank's service door three nights running. They didn't show what he was doing there."
+        }
+      },
+      {
+        "when": {
+          "flag": "camera_grid"
+        },
+        "from": "The camera room, Dock Street",
+        "text": "Dock Street: no movement for nine days. The warehouse Brandt's people used appears to be abandoned. The camera room counts this as a success.",
+        "clue": {
+          "arcs": [
+            "teo-truth",
+            "teo-caught"
+          ],
+          "text": "The camera room reported that Dock Street had gone quiet, nine days with no movement."
+        }
+      },
+      {
+        "when": {
+          "flag": "message_access"
+        },
+        "from": "Teo's messages",
+        "text": "Most of it is homework and jokes. One line from someone called B.'s driver: \"Thursday. Dock Street. Bring the van.\" Then the thread goes silent, because Teo has found out.",
+        "clue": {
+          "arcs": [
+            "teo-caught"
+          ],
+          "text": "Teo's messages said: \"Thursday. Dock Street. Bring the van.\" Then they stopped."
+        }
+      },
+      {
+        "when": {
+          "flag": "teo_followed"
+        },
+        "from": "Sergeant Dace's tail on Teo",
+        "text": "\"Subject went to the warehouse on Dock Street on three consecutive nights, 23:00 to 02:30. Subject noticed the vehicle on the third night and looked straight at it.\"",
+        "clue": {
+          "arcs": [
+            "teo-truth",
+            "teo-caught"
+          ],
+          "text": "Dace's men tailed Teo to the Dock Street warehouse three nights running, until he looked straight at their car."
+        }
+      }
+    ],
+    "places": [
+      {
+        "id": "teo-roof",
+        "name": "The rooftops on Antenna Hill",
+        "characters": [
+          "teo"
+        ],
+        "at": [
+          0.86,
+          0.8
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "teo_betrayed"
+            },
+            "text": "Teo is on the roof. He has taken the laptop apart and is wiping every drive, one by one. He sees you, and keeps going. \"You read them,\" he says. \"My parents read them. Who else?\" You don't have an answer he'd believe."
+          },
+          {
+            "when": {
+              "flag": "teo_followed",
+              "noFlag": "teo_questioned"
+            },
+            "text": "Teo is waiting for you on the stairs, as if he knew you'd come. \"The patrol car,\" he says. \"Was it yours?\" You could say no. You tell him yes: you were worried, his parents were frightened, and you should have asked him instead. He's quiet for a long time. \"Thanks for not lying,\" he says at last. \"Most people would have.\"",
+            "setsFlags": [
+              "teo_owned_up"
+            ],
+            "clue": {
+              "arcs": [
+                "teo-truth"
+              ],
+              "text": "You told Teo the patrol car was yours. \"Thanks for not lying,\" he said."
+            }
+          },
+          {
+            "when": {
+              "flag": "teo_followed"
+            },
+            "text": "Teo sees you from the roof and doesn't come down. A police file, and now a patrol car: he has made up his mind about you, and you can't blame him."
+          },
+          {
+            "text": "Teo is sitting on the edge of the roof, not working for once. \"Can I ask you something?\" he says. \"If someone was part of something, and it got bigger than they meant, and they wanted out. Would you help them, or punish them?\" Before you can answer he says, \"Never mind. Not yet.\"",
+            "clue": {
+              "arcs": [
+                "teo-truth"
+              ],
+              "text": "On the roof, Teo asked whether you would help or punish someone who wanted out of \"something bigger than they meant\". He said, \"Not yet.\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank-roof",
+        "name": "The roof of the bank",
+        "characters": [
+          "hollis"
+        ],
+        "at": [
+          0.47,
+          0.13
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "hollis_angry",
+              "noFlag": "hollis_heard"
+            },
+            "text": "Hollis is on the bank roof with a laptop, at one in the morning. He sees you and closes it. \"Ask Castellan,\" he says. \"They have a certificate for everything.\" He won't say what he's doing there."
+          },
+          {
+            "when": {
+              "flag": "camera_grid"
+            },
+            "text": "Hollis takes you to the camera room first, proud as a parent: a wall of faces, matched in real time. Then he walks you to the bank roof with a laptop. \"Funny thing,\" he says. \"The cameras catch me here every night. I'm the only one they catch. Whoever's knocking on the vault software isn't standing in front of a camera. They're coming in down the wire.\"",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "Hollis said his own cameras catch him at the bank every night, and miss whoever is really probing the vault software, because they come in down the wire."
+            }
+          },
+          {
+            "text": "Hollis is on the bank roof with a laptop, at one in the morning. \"Someone's knocking on the vault software,\" he says. \"Every night, from outside the bank. I found the hole they're aiming at weeks ago. I've been writing it up, for whoever will read it. Nobody's asked.\"",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "Hollis told you someone outside the bank was probing a hole in the vault software every night. He'd found it weeks earlier and was writing it up. Nobody had asked."
+            }
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "name": "Ruth's office at the bank",
+        "characters": [
+          "ruth"
+        ],
+        "at": [
+          0.52,
+          0.2
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "camera_grid"
+            },
+            "text": "Ruth has the footage on her screen before you sit down: Hollis at the service door, three nights in a row. \"There,\" she says. \"Proof.\" You ask how long the night probing has gone on. She checks. It started in your first season, months before Hollis ever came near.",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "Ruth's own logs showed the night probing started in your first season, months before Hollis ever came near the bank."
+            }
+          },
+          {
+            "text": "Ruth is certain now. \"He's been seen near the vault. He reads our code, he says. Why would anyone read a bank's code, unless?\" You ask how long the night probing has gone on. She checks. It started in your first season, months before Hollis ever came near.",
+            "clue": {
+              "arcs": [
+                "bank-suspicion"
+              ],
+              "text": "Ruth's own logs showed the night probing started in your first season, months before Hollis ever came near the bank."
+            }
+          }
+        ]
+      },
+      {
+        "id": "dock-street",
+        "name": "A warehouse on Dock Street",
+        "characters": [
+          "brandt"
+        ],
+        "at": [
+          0.08,
+          0.6
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "camera_grid"
+            },
+            "text": "The warehouse is dark, just as the camera room said. But two streets over there's a light in the back of a laundry, and a sheet hung over the camera on its corner. Inside, Brandt is going through a map of the city by torchlight. They know where every camera is. That's why they moved.",
+            "clue": {
+              "arcs": [
+                "teo-truth",
+                "teo-caught"
+              ],
+              "text": "Dock Street wasn't quiet. Brandt's people had moved to a laundry two streets over and hung a sheet over its camera. They know where every camera is."
+            }
+          },
+          {
+            "when": {
+              "flag": "message_access"
+            },
+            "text": "The meeting in the warehouse is silent. Brandt's people pass notes on paper, read them, and burn them in a bucket. Nobody has a phone. Nothing they say tonight will go down a wire you can open.",
+            "clue": {
+              "arcs": [
+                "teo-truth",
+                "teo-caught"
+              ],
+              "text": "Once you could read messages, Brandt's people stopped sending them. They pass notes on paper on Dock Street now, and burn them."
+            }
+          },
+          {
+            "text": "Someone has left a crate of \"printing supplies\" open in the warehouse. It's full of rifles, wrapped in oilcloth. On the wall, in chalk, is a date three weeks away. Brandt isn't here tonight.",
+            "clue": {
+              "arcs": [
+                "teo-truth",
+                "teo-caught"
+              ],
+              "text": "In the Dock Street warehouse you saw a crate of rifles marked \"printing supplies\", and a date chalked on the wall."
+            }
+          }
+        ]
+      },
+      {
+        "id": "police",
+        "name": "The old fort, now the police station",
+        "characters": [
+          "dace"
+        ],
+        "at": [
+          0.29,
+          0.38
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "camera_grid"
+            },
+            "text": "Dace is in the station's copy of the camera room, watching the screens. \"I can see everything,\" he says, \"and I can't touch any of it. Give me the keys: every camera, every account, no forms.\"",
+            "clue": {
+              "arcs": [
+                "police-powers"
+              ],
+              "text": "Watching the camera screens, Dace said he could see everything and touch nothing, and asked for the keys to every camera and account."
+            }
+          },
+          {
+            "when": {
+              "flag": "teo_followed"
+            },
+            "text": "Dace is pleased with the tail and annoyed that a sixteen-year-old spotted it. \"With proper powers,\" he says, \"I wouldn't need a car. I'd just look.\"",
+            "clue": {
+              "arcs": [
+                "police-powers"
+              ],
+              "text": "After Teo spotted his patrol car, Dace said that with proper powers he wouldn't need a car: he'd just look."
+            }
+          },
+          {
+            "text": "Dace has a map on the wall with pins on Dock Street. \"Someone is arming,\" he says. \"I know it, and I can't prove it, not with what you let me do.\"",
+            "clue": {
+              "arcs": [
+                "police-powers"
+              ],
+              "text": "Dace told you someone was arming, and that he couldn't prove it with the powers he had."
+            }
+          }
+        ]
+      },
+      {
+        "id": "noor-street",
+        "name": "Noor's street, above the market",
+        "characters": [
+          "noor"
+        ],
+        "at": [
+          0.8,
+          0.6
+        ],
+        "scenes": [
+          {
+            "when": {
+              "flag": "noor_deported"
+            },
+            "text": "Someone else lives in Noor's flat now. The drawing on the door has been painted over."
+          },
+          {
+            "when": {
+              "flag": "camera_grid"
+            },
+            "text": "There's a new camera on the corner of Noor's street. She stands at her window looking at it, and doesn't turn round when you come in. \"In my country,\" she says, \"this is how it started.\""
+          },
+          {
+            "when": {
+              "flag": "migrant_registry"
+            },
+            "text": "The register van has been down Noor's street twice this month, checking addresses. Noor has packed a bag and left it by the door. She doesn't explain, and you don't need her to."
+          },
+          {
+            "when": {
+              "flag": "noor_detained"
+            },
+            "text": "Noor talks to you through the chained door this time, which is more than last season. \"Here, nobody knows where I sleep,\" she says. \"Except you. You had me in a cell.\""
+          },
+          {
+            "text": "Noor's children are doing homework at the kitchen table. She watches them for a while and says, \"Here, nobody knows where I sleep unless I tell them. You have no idea what that's worth.\"",
+            "clue": {
+              "arcs": [
+                "police-powers"
+              ],
+              "text": "Noor told you that here, nobody knows where she sleeps unless she tells them, and that you have no idea what that's worth."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

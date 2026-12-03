@@ -5,8 +5,8 @@ A playable story prototype about **C**ensorship resistance, **O**pen source,
 you with problems. Then you die, and the city has to survive whoever comes after
 you, plus a catastrophe.
 
-Static site: Vite + TypeScript (strict), d3 for charts and the tree, no UI
-framework, no network calls.
+Static site: Vite + TypeScript (strict), d3 for charts and the tree, three.js
+for the 3D stage, no UI framework, no network calls.
 
 ## The story
 
@@ -39,6 +39,38 @@ upcoming arc to read it and its options ahead of time. You must decide each arc
 before the next one opens. Which variant an act plays (e.g. *Teo tells the
 truth* or *Teo is caught*) is fixed when the act begins, based on everything
 before it.
+
+### Evening walks
+
+After each of acts 1–3 the ruler gets an evening to walk the city unannounced
+(`src/content/walks.json`). A map of the city painting shows six places; you
+have time for two visits, then you go home and the next act begins. Visits are
+not decisions about the city: they never change stats, and the timeline and
+the step numbers ignore them.
+
+- **You see what your choices did.** Each place plays the first scene whose
+  `when` holds: Noor counting coins into jars if you backed Ruth, Dace showing
+  off his list of boards to close if you detained her.
+- **You learn things.** A scene can leave a clue that comes back as *You
+  remember* when a later arc comes up: the light in the bank vault, months
+  before anyone suspects Hollis; Teo handing out leaflets at Brandt's meeting.
+- **You earn trust back.** Each walk can repair one relationship, if you
+  spend a visit on it:
+  - after act 1, hear Teo out after filing his law away (`teo_listened`);
+  - after act 2, hear Hollis out after taking Castellan's word over his
+    (`hollis_heard`), which reopens *Ask Hollis directly* in act 4;
+  - after act 3, tell Teo the patrol car was yours (`teo_owned_up`), unless
+    he already has a police file.
+
+  Either of the Teo repairs means he confesses in act 4 instead of being caught.
+- **Surveillance does the walk for you, and costs you the people.** Tools of
+  control put reports on your desk before you set out (Dace's file on Teo, the
+  migrant register, Castellan's all-green summary, the camera room, Teo's
+  messages). They give the fact without the reason, and sometimes the wrong
+  one: the cameras catch Hollis at the bank every night and miss whoever is
+  really probing it, and report Dock Street quiet after Brandt's people move
+  to where there are no cameras. The people the reports are about won't talk:
+  Teo wipes his drives, Noor packs a bag.
 
 ### Choices that become impossible
 
@@ -159,7 +191,8 @@ Keys `1`–`4` pick options in the arc being decided.
 
 **Simulate playthroughs** plays 3000 random runs, seeded by the current seed and
 choosing uniformly among open options. It also counts every distinct path
-through the story exactly: there are 354,153. It shows:
+through the story exactly: there are 766,233. A walk counts once per distinct
+outcome (the flags it leaves), not once per order of visits. It shows:
 
 - who inherits the city (runs per successor) and the verdicts;
 - a scatter of CROPS average at death against the share of the blow taken, with
@@ -171,6 +204,33 @@ through the story exactly: there are 354,153. It shows:
   group;
 - locked options: how often each gated option is impossible, and the most
   common reason.
+
+## The 3D stage and assets
+
+Above the act panel, a three.js diorama of the city follows the run:
+
+- the time of day moves from dawn (act 1) to dusk (act 4), and it is night
+  for the walkaway test;
+- the people in the current arc are spotlit, people in custody are shown behind
+  bars, and people who were deported are gone;
+- each institution rises in the square once it is built;
+- the colour grade follows CROPS and how much control the city has;
+- each catastrophe has its own look: fire, glitch, blackout, searchlights or a
+  red river;
+- fragility shows as cracks, once it is revealed.
+
+Hover a figure to see who it is. The stage loads after the page as its own
+chunk. It pauses when it is off screen, uses single frames under
+`prefers-reduced-motion`, and hides itself without WebGL.
+
+**Assets.** Everything on the stage, plus the portraits in the cast panel and on
+the walkaway screen, is an *asset slot* with a procedural placeholder. Drop a
+file at `src/assets/<slot>` to use it, for example `characters/teo.webp`,
+`characters/teo.glb`, `catastrophes/war.webp`, `props/camera_grid.glb`,
+`city/city.glb` or `env/default.hdr`. File names, sizes, orientation and the
+`city.glb` anchor conventions are in [`src/assets/ASSETS.md`](src/assets/ASSETS.md).
+With `?debug=1`, the designer panel lists every slot, which ones are filled,
+and any file that fills no slot.
 
 ## Editing the story
 
@@ -187,6 +247,7 @@ the offending arc, option or flag.
 | `successors.json` | the six successor archetypes and who embodies each (first `people` entry whose `when` holds) |
 | `catastrophes.json` | catastrophes: base blow, shields, amplifiers, optional `requires`, `weight` and `certainIf` |
 | `epilogues.json` | per character, the first entry whose `successor` and `when` match |
+| `walks.json` | evening walks: `after` (act id), `visits`, `places` (each with `at` on the painting and `scenes`, the last without `when`; a scene may set story flags and leave a `clue` for later arcs), and `reports` that tools of control deliver |
 
 **Slots and variants.** An act is a list of slots. Each slot is a list of arc
 ids, and the first arc whose `requires` hold when the act begins is played. The
@@ -219,12 +280,22 @@ src/
     walkaway.ts        act 5: death, successor, catastrophe, epilogues, verdict
     engine.test.ts
   content/             the story as JSON + index.ts (loadStory)
+  stage/               the three.js stage (lazy-loaded)
+    model.ts           pure: run -> StageView (time of day, mood, catastrophe look); tested
+    assets.ts          asset slots, discovered at build time with import.meta.glob
+    city.ts            procedural placeholder city and the anchors everything stands on
+    stage.ts           renderer, lights, post-processing, asset loading
+    shaders/           GLSL: sky, water, portrait cards, fire, light beams, colour grade
+  assets/              your images, models and HDRs (see ASSETS.md)
   ui/
     main.ts            URL handling, wiring, render loop
     actView.ts         act strip, act panel with arc cards, walkaway screen
     castView.ts        the six people
     institutionsView.ts  tools and safeguards
     radarChart.ts, timelineChart.ts, treeView.ts, designerView.ts
+    portrait.ts        portrait / banner from an asset slot, or a placeholder
+    assetsView.ts      debug asset checklist
+    walkView.ts        the evening walk: map, reports, scenes; "You remember" clues
     tooltip.ts, dom.ts, style.css
 archive/v2-random-dilemmas/   the previous random-draw content, for reference
 ```

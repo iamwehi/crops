@@ -31,6 +31,12 @@
       },
       {
         "when": {
+          "flag": "teo_owned_up"
+        },
+        "text": "Knows the patrol car was yours, because you told him"
+      },
+      {
+        "when": {
           "flag": "teo_followed"
         },
         "text": "Noticed the patrol car"
@@ -52,6 +58,12 @@
           "flag": "teo_questioned"
         },
         "text": "Has a police file"
+      },
+      {
+        "when": {
+          "flag": "teo_listened"
+        },
+        "text": "Walked you through his law, clause by clause"
       },
       {
         "when": {
@@ -175,6 +187,12 @@
           "flag": "cameras_refused"
         },
         "text": "Took his cameras down, sulking"
+      },
+      {
+        "when": {
+          "flag": "hollis_heard"
+        },
+        "text": "Still angry, but talking to you"
       },
       {
         "when": {

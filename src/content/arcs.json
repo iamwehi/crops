@@ -566,7 +566,9 @@
       {
         "anyFlag": [
           "teo_trusts_you",
-          "teo_heard"
+          "teo_heard",
+          "teo_listened",
+          "teo_owned_up"
         ]
       },
       {
@@ -797,8 +799,11 @@
         ],
         "requires": [
           {
-            "flag": "hollis_trusted",
-            "reason": "Hollis hasn't trusted you since you took Castellan's word over his. He won't answer your questions."
+            "anyFlag": [
+              "hollis_trusted",
+              "hollis_heard"
+            ],
+            "reason": "Hollis hasn't trusted you since you took Castellan's word over his, and you never went to hear him out. He won't answer your questions."
           }
         ]
       },

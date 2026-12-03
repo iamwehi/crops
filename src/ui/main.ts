@@ -2,7 +2,10 @@ import { loadStory } from '../content';
 import { parseSeed } from '../engine/rng';
 import { choose, finalState, isFinished, plannedLength, startRun, type Run } from '../engine/tree';
 import type { GameState } from '../engine/types';
+import { stageView } from '../stage/model';
+import type { StageHandle } from '../stage/stage';
 import { renderAct, renderActStrip, renderWalkaway } from './actView';
+import { renderAssetChecklist } from './assetsView';
 import { renderCast } from './castView';
 import { renderDesigner } from './designerView';
 import { el } from './dom';
@@ -11,6 +14,7 @@ import { renderRadar } from './radarChart';
 import { renderTimeline, type Series, type TimelineOptions } from './timelineChart';
 import { hideTooltip } from './tooltip';
 import { renderTree } from './treeView';
+import { renderWalk } from './walkView';
 import './style.css';
 
 const story = loadStory();
@@ -104,8 +108,35 @@ function renderHeader(): void {
   $('meta').replaceChildren(seedLink, newSeed, debugLink);
 }
 
+// The 3D stage loads after the page (three.js is a separate chunk) and is
+// skipped when WebGL isn't available. The game never waits for it.
+let stage: StageHandle | null = null;
+let stageState: 'idle' | 'loading' | 'ready' | 'off' = 'idle';
+
+function renderStage(): void {
+  const host = $('stage');
+  const view = stageView(run);
+  host.setAttribute('aria-label', view.description);
+  if (stageState === 'ready') return stage?.update(view);
+  if (stageState !== 'idle') return;
+  stageState = 'loading';
+  import('../stage/stage')
+    .then(({ mountStage }) => {
+      stage = mountStage(host, story);
+      stageState = stage ? 'ready' : 'off';
+      host.classList.toggle('stage-off', !stage);
+      stage?.update(stageView(run));
+    })
+    .catch((err: unknown) => {
+      stageState = 'off';
+      host.classList.add('stage-off');
+      console.warn('[stage] failed to load', err);
+    });
+}
+
 function render(): void {
   hideTooltip();
+  renderStage();
   const done = isFinished(run);
   const states = chartStates(run);
   const state = run.walkaway ? run.walkaway.after : finalState(run);
@@ -113,18 +144,22 @@ function render(): void {
 
   renderHeader();
   renderActStrip($('acts'), run);
+  const onChoose = (choiceId: string) => {
+    const wasWalk = run.current?.walk != null;
+    choose(run, choiceId);
+    render();
+    const act = $('act');
+    // A new walk or act starts at the top; within one, keep the newest part in view.
+    const target = isFinished(run) || wasWalk !== (run.current?.walk != null) ? act : act.querySelector<HTMLElement>('.arc.current, .walk-scene.latest');
+    target?.scrollIntoView({ block: target === act ? 'start' : 'nearest', behavior: 'smooth' });
+    act.querySelector<HTMLElement>('.arc.current button:not([disabled]), .walk-choices button:not([disabled]), .actions button')?.focus({ preventScroll: true });
+  };
   if (done) {
     renderWalkaway($('act'), run, debug, { onReplay: replay, onNewSeed: newRun });
+  } else if (run.current?.walk) {
+    renderWalk($('act'), run, debug, { onChoose });
   } else {
-    renderAct($('act'), run, debug, {
-      onChoose: (optionId) => {
-        choose(run, optionId);
-        render();
-        const target = isFinished(run) ? $('act') : $('act').querySelector<HTMLElement>('.arc.current');
-        target?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        $('act').querySelector<HTMLElement>('.arc.current button:not([disabled]), .actions button')?.focus({ preventScroll: true });
-      },
-    });
+    renderAct($('act'), run, debug, { onChoose });
   }
 
   renderCast($('cast'), run, finalState(run));
@@ -185,6 +220,7 @@ function setupDesigner(): void {
   const section = $('designer');
   section.hidden = !debug;
   if (!debug) return;
+  renderAssetChecklist($('asset-checklist'), story);
   $('simulate').addEventListener('click', () => renderDesigner($('designer-output'), run.seed, story));
 }
 
@@ -192,7 +228,7 @@ function setupDesigner(): void {
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || isFinished(run)) return;
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
-  document.querySelector<HTMLButtonElement>(`#act .arc.current button[data-key="${e.key}"]`)?.click();
+  document.querySelector<HTMLButtonElement>(`#act .arc.current button[data-key="${e.key}"], #act .walk-choices button[data-key="${e.key}"]`)?.click();
 });
 
 window.addEventListener('popstate', () => {

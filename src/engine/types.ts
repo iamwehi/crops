@@ -178,22 +178,90 @@ export interface Epilogue {
   text: string;
 }
 
+// ---------------------------------------------------------------------------
+// Evening walks: between acts, the ruler visits a few places unannounced.
+// ---------------------------------------------------------------------------
+
+/** Something the ruler learned, shown again when a later arc comes up. */
+export interface Clue {
+  /** Arc ids where it is recalled (variants of one slot can share a clue). */
+  arcs: string[];
+  text: string;
+}
+
+/** What happens at a place. The first scene whose `when` holds plays. */
+export interface Scene {
+  when?: Requirement;
+  text: string;
+  /** Story flags the visit sets (trust earned, things learned). Never stats. */
+  setsFlags?: string[];
+  clue?: Clue;
+}
+
+export interface Place {
+  /** Unique within the walk; never "home". */
+  id: string;
+  name: string;
+  /** Who you find there. */
+  characters: string[];
+  /** Position of the hotspot on the city painting, as fractions [x, y] of its width and height. */
+  at: [number, number];
+  /** The last scene must have no `when`, so a visit always plays something. */
+  scenes: Scene[];
+}
+
+/**
+ * A report that reaches the ruler's desk without a walk, because a tool of
+ * control collected it. It gives facts without context, and costs trust.
+ */
+export interface Report {
+  when: Requirement;
+  /** Who sent it, e.g. "Sergeant Dace's file on Teo". */
+  from: string;
+  text: string;
+  clue?: Clue;
+}
+
+export interface Walk {
+  id: string;
+  /** The act this walk follows. Never the last act: the walkaway test follows that one. */
+  after: string;
+  title: string;
+  intro: string;
+  /** How many places can be visited before the ruler has to go home. */
+  visits: number;
+  places: Place[];
+  reports?: Report[];
+}
+
+/** Where a walk node is: which walk, and the places already visited, in order. */
+export interface WalkPosition {
+  id: string;
+  visited: readonly string[];
+}
+
+/** The choice id that ends a walk. */
+export const HOME = 'home';
+
 export type Stats = Record<Stat, number>;
 
 /** Stats plus the sorted list of flags currently set. */
 export type GameState = Stats & { flags: readonly string[] };
 
 export interface TreeNode {
-  /** Path-based id, e.g. "root/1/0" (option indices from the root). */
+  /** Path-based id, e.g. "root/1/0" (option indices from the root; "w2" a walk visit, "h" going home). */
   id: string;
+  /** The arc decided here. Empty for walk nodes. */
   arcId: string;
+  /** Set on walk nodes: the player picks a place to visit, or goes home. */
+  walk: WalkPosition | null;
   /** Number of decisions made before this one. */
   depth: number;
   /** Index into story.acts. */
   act: number;
   /** The arcs this act resolved to when it began (all previewable). */
   actArcs: readonly string[];
-  /** Position of this arc within actArcs. */
+  /** Position of this arc within actArcs (actArcs.length on walk nodes: the act is over). */
   slot: number;
   /** State when this node is reached, before its choice. Decides which options are open. */
   state: GameState;

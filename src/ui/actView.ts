@@ -5,6 +5,8 @@ import { finalState, type Run } from '../engine/tree';
 import { AXES, AXIS_NAMES, type Arc, type Effects, type GameState, type ImpactResult, type Option, type Stat } from '../engine/types';
 import { VERDICTS } from '../engine/walkaway';
 import { el, signed } from './dom';
+import { banner, portrait } from './portrait';
+import { clueBox } from './walkView';
 
 const EFFECT_ORDER: Stat[] = ['cr', 'os', 'pr', 'se', 'prosperity', 'stability', 'fragility'];
 
@@ -103,6 +105,11 @@ function arcHead(run: Run, arc: Arc, n: number, total: number, status: string): 
     'span',
     { class: 'arc-head' },
     el('span', { class: 'arc-index', text: `${n}/${total}` }),
+    el(
+      'span',
+      { class: 'arc-faces', 'aria-hidden': 'true' },
+      ...arc.characters.map((id) => portrait(`characters/${id}`, run.story.characterById.get(id)?.name ?? id, 'sm')),
+    ),
     el('span', { class: 'arc-title' }, el('strong', { text: arc.title }), el('span', { class: 'arc-people', text: names(run, arc) })),
     el('span', { class: `arc-status ${status}`, text: status }),
   );
@@ -137,6 +144,7 @@ export function renderAct(container: HTMLElement, run: Run, debug: boolean, hand
         { class: 'arc current', 'aria-label': `Decide: ${arc.title}` },
         arcHead(run, arc, n, total, 'decide now'),
         el('p', { class: 'prompt', text: arc.prompt }),
+        ...[clueBox(run, arc.id)].filter((c): c is HTMLElement => c !== null),
         options,
       );
     }
@@ -146,6 +154,7 @@ export function renderAct(container: HTMLElement, run: Run, debug: boolean, hand
       { class: 'arc upcoming' },
       el('summary', {}, arcHead(run, arc, n, total, 'preview')),
       el('p', { class: 'arc-prompt', text: arc.prompt }),
+      ...[clueBox(run, arc.id)].filter((c): c is HTMLElement => c !== null),
       el('p', { class: 'preview-note', text: 'Decide the arcs above first. Locks are shown as things stand now, and your next decisions can still change them.' }),
       el('div', { class: 'options' }, ...arc.options.map((o, i) => optionButton(o, i, node.state, debug))),
     );
@@ -158,6 +167,15 @@ export function renderAct(container: HTMLElement, run: Run, debug: boolean, hand
     el('p', { class: 'muted small', text: `${total} arcs in this act. Open any of them to read ahead; each must be decided before the next one starts.` }),
     el('div', { class: 'arcs' }, ...cards),
   );
+}
+
+/** "Evening walk: X, Y" under an act in the decision list, if you walked after it. */
+function walkLine(run: Run, actIndex: number): HTMLElement[] {
+  const visits = run.visits.filter((v) => v.node.act === actIndex);
+  const walk = run.story.walkAfter.get(run.story.acts[actIndex]?.id ?? '');
+  if (!walk) return [];
+  const where = visits.length ? visits.map((v) => v.place.name).join(', ') : 'you went straight home';
+  return [el('p', { class: 'muted small walk-line', text: `${walk.title}: ${where}` })];
 }
 
 // ---------------------------------------------------------------------------
@@ -278,6 +296,7 @@ export function renderWalkaway(container: HTMLElement, run: Run, debug: boolean,
           .filter((st) => st.node.act === act.number - 1)
           .map((st) => el('li', {}, el('span', { class: 'muted', text: `${st.arc.title} · ` }), st.option.label)),
       ),
+      ...walkLine(run, act.number - 1),
     ),
   );
 
@@ -289,6 +308,7 @@ export function renderWalkaway(container: HTMLElement, run: Run, debug: boolean,
     el(
       'section',
       { class: `successor ${tyrant ? 'tyrant' : w.successor.id}` },
+      portrait(`successors/${w.successor.id}`, w.successor.title, 'lg'),
       el('p', { class: 'small muted', text: takes }),
       el('h3', { class: 'successor-title' }, w.successor.title, el('span', { class: 'successor-name', text: ` · ${w.successorName}` })),
       el('p', { class: 'successor-summary', text: w.successor.summary }),
@@ -305,6 +325,7 @@ export function renderWalkaway(container: HTMLElement, run: Run, debug: boolean,
     ),
 
     el('h3', { class: 'section-title', text: `Years later: ${w.catastrophe.title}` }),
+    ...[banner(`catastrophes/${w.catastrophe.id}`)].filter((b): b is HTMLElement => b !== null),
     el('p', { class: 'eyebrow catastrophe-eyebrow', text: w.catastrophe.category }),
     el('p', { class: 'prompt', text: w.catastrophe.prompt }),
     ...(w.certain ? [el('p', { class: 'certain-note', text: 'This was not bad luck. You left it unfinished, so it was always coming.' })] : []),

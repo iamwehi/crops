@@ -1,15 +1,16 @@
 import { hierarchy, tree, type HierarchyPointNode } from 'd3-hierarchy';
 import { linkHorizontal } from 'd3-shape';
 import { lockReason } from '../engine/conditions';
-import { getArc } from '../engine/story';
+import { getArc, getWalk } from '../engine/story';
 import type { Run } from '../engine/tree';
-import type { Arc, Option, TreeNode } from '../engine/types';
+import { HOME, type Arc, type Option, type TreeNode } from '../engine/types';
 import { svg, svgText } from './dom';
 import { hideTooltip, showTooltip } from './tooltip';
 
-/** A drawable node: an arc on the played path, or an option stub. */
+/** A drawable node: an arc or a walk step on the played path, or an option stub. */
 type VNode =
-  | { kind: 'arc'; node: TreeNode; arc: Arc; via?: Option; step: number; current: boolean; children: VNode[] }
+  | { kind: 'arc'; node: TreeNode; arc: Arc; via?: string; step: number; current: boolean; children: VNode[] }
+  | { kind: 'walk'; node: TreeNode; title: string; via?: string; step: number; current: boolean; children: VNode[] }
   | { kind: 'stub'; option: Option; status: 'unchosen' | 'pending' | 'final' | 'locked'; reason?: string; children: VNode[] };
 
 type P = HierarchyPointNode<VNode>;
@@ -20,11 +21,21 @@ const GAP = 34;
 const LABEL_DX = 11;
 const MARGIN = { top: 30, right: 16, bottom: 22, left: 14 };
 
-function build(run: Run, node: TreeNode, via: Option | undefined, step: number): VNode {
+function build(run: Run, node: TreeNode, via: string | undefined, step: number): VNode {
+  if (node.walk) {
+    // Walk steps: only the path taken (places are not decisions about the city).
+    const walk = getWalk(run.story, node.walk.id);
+    const chosen = node.chosenOptionId;
+    const child = chosen ? node.children.get(chosen) : undefined;
+    const label = chosen === HOME ? 'Home' : walk.places.find((p) => p.id === chosen)?.name;
+    // `step` is already the next arc's number: a visit is not a decision.
+    const children = child ? [build(run, child, label, step)] : [];
+    return { kind: 'walk', node, title: walk.title, via, step, current: run.current === node, children };
+  }
   const arc = getArc(run.story, node.arcId);
   const children: VNode[] = arc.options.map((option) => {
     const child = node.children.get(option.id);
-    if (child && node.chosenOptionId === option.id) return build(run, child, option, step + 1);
+    if (child && node.chosenOptionId === option.id) return build(run, child, option.label, step + 1);
     if (node.chosenOptionId === option.id) return { kind: 'stub', option, status: 'final', children: [] };
     const reason = lockReason(node.state, option);
     if (reason) return { kind: 'stub', option, status: 'locked', reason, children: [] };
@@ -34,7 +45,7 @@ function build(run: Run, node: TreeNode, via: Option | undefined, step: number):
 }
 
 function onPath(d: P): boolean {
-  return d.data.kind === 'arc' || d.data.status === 'final';
+  return d.data.kind !== 'stub' || d.data.status === 'final';
 }
 
 /**
@@ -72,7 +83,7 @@ export function renderTree(container: HTMLElement, run: Run): void {
       const act = run.story.acts[v.node.act];
       svg('circle', { r: 8, class: v.current ? 'node current' : 'node past' }, ng);
       svgText(ng, String(v.step), { y: 3.5, 'text-anchor': 'middle', class: 'node-num' });
-      if (v.via) label = svgText(ng, v.via.label, { x: LABEL_DX, y: 4, class: 'path-label' });
+      if (v.via) label = svgText(ng, v.via, { x: LABEL_DX, y: 4, class: 'path-label' });
       const chosen = v.node.chosenOptionId ? v.arc.options.find((o) => o.id === v.node.chosenOptionId) : undefined;
       const hit = svg('circle', { r: 14, class: 'hit' }, ng);
       svg('title', {}, ng).textContent = v.arc.title;
@@ -84,6 +95,10 @@ export function renderTree(container: HTMLElement, run: Run): void {
         ]),
       );
       hit.addEventListener('pointerleave', hideTooltip);
+    } else if (v.kind === 'walk') {
+      svg('rect', { x: -5, y: -5, width: 10, height: 10, transform: 'rotate(45)', class: v.current ? 'node walk current' : 'node walk past' }, ng);
+      if (v.via) label = svgText(ng, v.via, { x: LABEL_DX, y: 4, class: 'path-label walk-label' });
+      svg('title', {}, ng).textContent = `${v.title}: a walk, not a decision`;
     } else {
       if (v.status === 'locked') svgText(ng, '✕', { y: 4, 'text-anchor': 'middle', class: 'stub-x' });
       else svg('circle', { r: 4, class: `stub ${v.status}` }, ng);
@@ -129,7 +144,7 @@ export function renderTree(container: HTMLElement, run: Run): void {
           ? 'link locked'
           : 'link stub';
     const sx = px(l.source) + (labelEnd.get(l.source) ?? 0) + 6;
-    const tx = px(l.target) - (t.kind === 'arc' ? 9 : 5);
+    const tx = px(l.target) - (t.kind === 'arc' ? 9 : t.kind === 'walk' ? 8 : 5);
     svg('path', { d: link({ source: [sx, l.source.x], target: [tx, l.target.x] }) ?? '', class: cls }, linkLayer);
   }
 

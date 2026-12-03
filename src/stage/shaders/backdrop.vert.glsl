@@ -1,0 +1,7 @@
+// Full-screen quad behind everything (a 2x2 plane in clip space).
+varying vec2 vUv;
+
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position.xy, 0.9999, 1.0);
+}

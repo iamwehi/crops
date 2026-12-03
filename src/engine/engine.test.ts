@@ -7,10 +7,12 @@ import { applyOption, cropsAverage, initialState } from './state';
 import { characterStatus, getArc, makeStory, resolveAct, type StoryContent } from './story';
 import {
   choose,
+  cluesFor,
   countPaths,
   createRoot,
   getOrCreateChild,
   lockStats,
+  nodeChoices,
   nodeOptions,
   plannedLength,
   playChoices,
@@ -19,7 +21,7 @@ import {
   startRun,
   type Run,
 } from './tree';
-import { AXES, type GameState, type Option } from './types';
+import { AXES, HOME, type GameState, type Option } from './types';
 import { selectCatastrophe, selectSuccessor, verdictFor, walkaway } from './walkaway';
 
 const story = loadStory();
@@ -409,12 +411,131 @@ describe('state', () => {
 describe('snapshot', () => {
   it('number of distinct complete paths', () => {
     // Changes whenever content changes; update deliberately.
-    expect(countPaths(story)).toBe(354153);
+    expect(countPaths(story)).toBe(766233);
   });
 
   it('runs can always be completed from a fresh start', () => {
     const run = startRun(1, story);
-    while (run.current) choose(run, nodeOptions(run.current, story)[0]!.id);
+    while (run.current) choose(run, nodeChoices(run.current, story)[0]!);
     expect(run.walkaway).not.toBeNull();
+  });
+});
+
+describe('evening walks', () => {
+  const ACT_1 = ['release', 'open-payments', 'file', 'elections'];
+  const atWalk = (choices = ACT_1) => {
+    const run = startRun(1, story);
+    for (const id of choices) choose(run, id);
+    return run;
+  };
+
+  it('the first act ends in a walk, not the next act', () => {
+    const run = atWalk();
+    expect(run.current!.walk).toEqual({ id: 'walk-1', visited: [] });
+    expect(run.current!.act).toBe(0);
+    expect(nodeChoices(run.current!, story)).toContain(HOME);
+  });
+
+  it('visits change flags but never stats, and add no decision', () => {
+    const run = atWalk();
+    const before = run.states.at(-1)!;
+    choose(run, 'teo-roof');
+    const after = run.states.at(-1)!;
+    expect(run.states).toHaveLength(5);
+    expect(run.steps).toHaveLength(4);
+    expect({ ...after, flags: [] }).toEqual({ ...before, flags: [] });
+    expect(after.flags).toContain('teo_listened');
+    expect(run.visits.map((v) => v.place.id)).toEqual(['teo-roof']);
+  });
+
+  it('allows the set number of visits, no repeats, and ends only by going home', () => {
+    const run = atWalk();
+    choose(run, 'bank');
+    expect(nodeChoices(run.current!, story)).not.toContain('bank');
+    expect(() => choose(run, 'bank')).toThrow(/can't be visited/);
+    choose(run, 'police');
+    expect(nodeChoices(run.current!, story)).toEqual([HOME]);
+    expect(run.current!.walk).not.toBeNull();
+    choose(run, HOME);
+    expect(run.current!.walk).toBeNull();
+    expect(run.current!.arcId).toBe('railway-audit');
+  });
+
+  it('hearing Teo out after filing his law lets him confess in act 4', () => {
+    const rest = ['audit', 'publish', 'plain', 'follow', 'refuse'];
+    const listened = playChoices(1, story, [...ACT_1, 'teo-roof', HOME, ...rest]);
+    const skipped = playChoices(1, story, [...ACT_1, ...rest]);
+    expect(listened.current!.actArcs[0]).toBe('teo-truth');
+    expect(skipped.current!.actArcs[0]).toBe('teo-caught');
+  });
+
+  it('a police file on Teo arrives as a report, and he will not talk', () => {
+    const run = atWalk(['release', 'open-payments', 'question', 'elections']);
+    expect(run.reports.map((r) => r.report.from)).toEqual(["Sergeant Dace's file on Teo"]);
+    choose(run, 'teo-roof');
+    expect(run.states.at(-1)!.flags).not.toContain('teo_listened');
+    expect(run.visits[0]!.scene.clue).toBeUndefined();
+  });
+
+  it('what you learned is recalled when the arc comes up', () => {
+    const run = atWalk();
+    choose(run, 'bank');
+    choose(run, 'freight-yard');
+    expect(cluesFor(run, 'bank-suspicion').map((c) => c.text)).toEqual([expect.stringMatching(/light moving in the vault/)]);
+    expect(cluesFor(run, 'railway-audit')).toHaveLength(1);
+    expect(cluesFor(run, 'teo-parents')).toHaveLength(0);
+  });
+
+  it('there is a walk after every act but the last', () => {
+    expect(story.walks.map((w) => w.after)).toEqual(story.acts.slice(0, -1).map((a) => a.id));
+  });
+
+  // Act 2 siding with Castellan, so Hollis is angry and "Ask Hollis" is locked in act 4.
+  const CASTELLAN = ['release', 'open-payments', 'sign', 'elections'];
+  const ACT_2 = ['certificate', 'publish', 'plain'];
+  const askOpen = (r: ReturnType<typeof playChoices>) => {
+    while (r.current && r.current.arcId !== 'bank-suspicion') choose(r, nodeChoices(r.current, story).at(-1)!);
+    return nodeOptions(r.current!, story).some((o) => o.id === 'ask');
+  };
+
+  it('hearing out an angry Hollis after act 2 lets you ask him about the bank', () => {
+    const heard = playChoices(1, story, [...CASTELLAN, ...ACT_2, 'freight-yard', HOME]);
+    expect(heard.states.at(-1)!.flags).toEqual(expect.arrayContaining(['hollis_angry', 'hollis_heard']));
+    expect(askOpen(heard)).toBe(true);
+    expect(askOpen(playChoices(1, story, [...CASTELLAN, ...ACT_2]))).toBe(false);
+  });
+
+  it('owning up to having Teo followed lets him confess', () => {
+    const act3 = ['audit', 'publish', 'plain', 'follow', 'refuse'];
+    // Teo's law filed away and never heard out: only owning up can earn his trust.
+    const owned = playChoices(1, story, [...ACT_1, ...act3, 'teo-roof', HOME]);
+    const silent = playChoices(1, story, [...ACT_1, ...act3]);
+    expect(owned.current!.actArcs[0]).toBe('teo-truth');
+    expect(silent.current!.actArcs[0]).toBe('teo-caught');
+    // With a police file from act 1 as well, he won't come down.
+    const filed = playChoices(1, story, ['release', 'open-payments', 'question', 'elections', ...act3, 'teo-roof', HOME]);
+    expect(filed.current!.actArcs[0]).toBe('teo-caught');
+  });
+
+  it('the camera grid reports Hollis at the bank, and walking shows the probing is older', () => {
+    const run = playChoices(1, story, [...ACT_1, 'audit', 'publish', 'plain', 'talk', 'build', 'bank']);
+    expect(run.reports.filter((r) => r.walk.id === 'walk-3').map((r) => r.report.from)).toContain('The camera room, overnight summary');
+    const clues = cluesFor(run, 'bank-suspicion').map((c) => c.text);
+    expect(clues).toEqual([expect.stringMatching(/didn't show what he was doing/), expect.stringMatching(/months before Hollis/)]);
+  });
+
+  it('rejects malformed walks', () => {
+    const bad = (edit: (c: StoryContent) => void, msg: RegExp) => {
+      const c = clone();
+      edit(c);
+      expect(() => makeStory(c)).toThrow(msg);
+    };
+    bad((c) => (c.walks[0]!.after = 'act-se'), /last act/);
+    bad((c) => (c.walks[0]!.after = 'nope'), /unknown act/);
+    bad((c) => (c.walks[0]!.visits = 99), /visits must be/);
+    bad((c) => c.walks[0]!.places[0]!.scenes.pop(), /final scene/);
+    bad((c) => (c.walks[0]!.places[0]!.scenes.at(-1)!.setsFlags = ['camera_grid']), /only set story flags/);
+    bad((c) => (c.walks[0]!.places[0]!.id = HOME), /reserved/);
+    bad((c) => (c.walks[0]!.places[0]!.scenes.at(-1)!.clue!.arcs = ['nope']), /unknown arc/);
   });
 });
