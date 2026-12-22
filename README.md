@@ -66,7 +66,7 @@ it up, so changing an English line means changing its key and its four translati
 `Pick {0} more`; the scenes' own words are listed in `i18n/ui.ts`. `i18n.test.ts` fails on a missing or stale text, a letter
 that is not drawn, and anything that does not fit 480x270 (`fit.ts`); `VITE_LANG_ONLY=ja bunx vitest run src/pixel/i18n` checks one.
 Latin and Cyrillic letters are drawn by hand in `letters.ts`; Japanese and Chinese ones are cut by `tools/glyphs.py` from
-[Fusion Pixel 12px](https://github.com/TakWolf/fusion-pixel-font) (OFL 1.1, `public/fusion-pixel-OFL.txt`). Run it again after changing
+[Noto Sans Bold](https://github.com/google/fonts/tree/main/ofl/notosansjp) (OFL 1.1, `public/noto-sans-OFL.txt`), two dots to a game pixel so that they are as bold as the others and still open. Run it again after changing
 those two files. v1, v2 and the tiny signs painted on buildings are in English only.
 
 ## v2: the city on foot

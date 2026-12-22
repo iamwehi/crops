@@ -5,6 +5,7 @@
  */
 import { onLang, tr, type Glyphs } from '../i18n';
 import { LETTERS } from './letters';
+import { makeCanvas } from './screen';
 
 /** A proportional 5x7 bitmap font. Each glyph is five column bytes, lowest bit at the top. */
 const HEX =
@@ -98,31 +99,54 @@ for (const [ch, [top, rows]] of Object.entries(LETTERS)) {
   TYPE.set(ch, { w: Math.max(...rows.map((r) => r.length)), boxes });
 }
 TYPE.set(' ', { w: SPACE - GAP, boxes: [] });
-/** The letters of a language that has too many to draw by hand (tools/glyphs.py). Twelve high, so they start above the capitals. */
-let more = new Map<string, Type>();
+/**
+ * The letters of a language that has too many to draw by hand (tools/glyphs.py). Han needs more than twelve dots to be bold
+ * and still open, so these have two dots to a game pixel: 24 by 24, in a square of 12 that starts above the capitals.
+ */
+const DOTS = 24;
 const MORE_TOP = -2;
-function boxesOf(hex: string): Type {
-  const boxes: Type['boxes'] = [];
-  for (let y = 0; y < 12; y++) {
-    const bits = parseInt(hex.slice(y * 3, y * 3 + 3), 16);
-    for (let a = 0; a < 12; a++) {
-      if (!(bits & (0x800 >> a))) continue;
-      let e = a + 1;
-      while (e < 12 && bits & (0x800 >> e)) e++;
-      const above = boxes.find((b) => b[0] === a && b[2] === e - a && b[1] + b[3] === MORE_TOP + y);
-      if (above) above[3]++;
-      else boxes.push([a, MORE_TOP + y, e - a, 1]);
-      a = e;
+const MORE: Type = { w: DOTS / 2 - GAP, boxes: [] };
+let more: Glyphs = {};
+/** Where each stands on the sheet, `ACROSS` to a row. */
+let places = new Map<string, number>();
+const ACROSS = 40;
+/** All of them on one sheet for each ink, made when it is first wanted: far quicker to show than dots one by one. */
+const sheets = new Map<string, HTMLCanvasElement>();
+const MOST_SHEETS = 24;
+function sheet(color: string): HTMLCanvasElement {
+  let s = sheets.get(color);
+  if (s) return s;
+  const made = makeCanvas(ACROSS * DOTS, Math.ceil(places.size / ACROSS) * DOTS);
+  s = made.canvas;
+  const plain = color === '' ? null : sheet('');
+  if (plain) {
+    made.ctx.drawImage(plain, 0, 0);
+    made.ctx.globalCompositeOperation = 'source-in';
+    made.ctx.fillStyle = color;
+    made.ctx.fillRect(0, 0, s.width, s.height);
+  } else {
+    const img = made.ctx.createImageData(s.width, s.height);
+    for (const [ch, i] of places) {
+      for (let y = 0; y < DOTS; y++) {
+        const bits = parseInt(more[ch]!.slice(y * 6, y * 6 + 6), 16);
+        const from = (Math.floor(i / ACROSS) * DOTS + y) * s.width + (i % ACROSS) * DOTS;
+        for (let x = 0; x < DOTS; x++) if (bits & (0x800000 >> x)) img.data[(from + x) * 4 + 3] = 255;
+      }
     }
+    made.ctx.putImageData(img, 0, 0);
   }
-  return { w: 11, boxes };
+  if (sheets.size >= MOST_SHEETS) sheets.delete([...sheets.keys()].find((k) => k !== '')!);
+  sheets.set(color, s);
+  return s;
 }
 onLang((glyphs: Glyphs) => {
-  more = new Map(Object.entries(glyphs).map(([ch, hex]) => [ch, boxesOf(hex)]));
+  more = glyphs;
+  places = new Map(Object.keys(glyphs).map((ch, i) => [ch, i]));
+  sheets.clear();
   widths.clear();
 });
-const type = (ch: string): Type => TYPE.get(ch) ?? more.get(ch) ?? TYPE.get('?')!;
-export const hasGlyph = (ch: string): boolean => TYPE.has(ch) || more.has(ch);
+const type = (ch: string): Type => TYPE.get(ch) ?? (places.has(ch) ? MORE : undefined) ?? TYPE.get('?')!;
+export const hasGlyph = (ch: string): boolean => TYPE.has(ch) || places.has(ch);
 
 const widths = new Map<string, number>();
 export const measure = (text: string): number => width(tr(text));
@@ -190,15 +214,22 @@ export function drawText(ctx: CanvasRenderingContext2D, english: string, x: numb
   const w = width(text) * s;
   const x0 = Math.round(opts.align === 'center' ? x - w / 2 : opts.align === 'right' ? x - w : x);
   const y0 = Math.round(y);
+  // A window so small that a dot is less than one of its pixels: blend them, or strokes would go missing.
+  const smooth = ctx.imageSmoothingEnabled;
+  ctx.imageSmoothingEnabled = ctx.getTransform().a * s < 2;
   const pass = (d: number, c: string): void => {
     ctx.fillStyle = c;
     let cx = x0 + d;
     for (const ch of text) {
       const g = type(ch);
-      for (const [a, b, bw, bh] of g.boxes) ctx.fillRect(cx + a * s, y0 + d + b * s, bw * s, bh * s);
+      if (g === MORE) {
+        const i = places.get(ch)!;
+        ctx.drawImage(sheet(c), (i % ACROSS) * DOTS, Math.floor(i / ACROSS) * DOTS, DOTS, DOTS, cx, y0 + d + MORE_TOP * s, (DOTS / 2) * s, (DOTS / 2) * s);
+      } else for (const [a, b, bw, bh] of g.boxes) ctx.fillRect(cx + a * s, y0 + d + b * s, bw * s, bh * s);
       cx += (g.w + GAP) * s;
     }
   };
   if (opts.shadow) pass(s, opts.shadow);
   pass(0, color);
+  ctx.imageSmoothingEnabled = smooth;
 }

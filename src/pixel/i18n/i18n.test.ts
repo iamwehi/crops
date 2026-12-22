@@ -44,6 +44,7 @@ describe.each(ids.filter((l) => l !== 'en'))('the game in %s', (l) => {
     for (const w of story.walks) for (const r of w.reports ?? []) made('On the desk: {0}.', r.from);
     for (const t of things!) expect(tr(t)).toBe(words[l][t]);
   });
+  it('has whole letters, none of them empty', () => expect(Object.entries(glyphs[l]).filter(([, g]) => !/^[0-9a-f]{144}$/.test(g) || /^0+$/.test(g)).map(([ch]) => ch)).toEqual([]));
   it('has a letter for everything it writes', () => {
     use(l, words[l], glyphs[l]);
     expect([...new Set([...Object.values(words[l]).join(''), ...LANGS[l]])].filter((ch) => !hasGlyph(ch)).join('')).toBe('');
@@ -62,7 +63,7 @@ describe('looking up', () => {
     expect(tr('Something else')).toBe('Something else');
   });
   it('breaks lines between letters where there are no spaces, but never before a full stop', () => {
-    use('ja', {}, Object.fromEntries([...'王様はパンを。'].map((ch) => [ch, 'fff'.repeat(12)])));
+    use('ja', {}, Object.fromEntries([...'王様はパンを。'].map((ch) => [ch, 'ffffff'.repeat(24)])));
     const lines = wrap('王様はパンを。', 12 * 6);
     expect(lines).toEqual(['王様はパン', 'を。']);
     for (const l of lines) expect(measure(l)).toBeLessThanOrEqual(72);

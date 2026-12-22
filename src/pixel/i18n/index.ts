@@ -7,7 +7,7 @@ export const LANGS = { en: 'English', es: 'Español', ru: 'Русский', ja: 
 export type Lang = keyof typeof LANGS;
 export const LANG_IDS = Object.keys(LANGS) as Lang[];
 export type Dict = Record<string, string>;
-/** For letters that are not drawn by hand in letters.ts: twelve rows of up to twelve pixels, three hex digits each. */
+/** For letters that are not drawn by hand in letters.ts: 24 rows of 24 dots, six hex digits each; two dots to a game pixel. */
 export type Glyphs = Record<string, string>;
 
 /** A key with holes in it, `Pick {0} more`, for sentences that are put together as they are shown. */
