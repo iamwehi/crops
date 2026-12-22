@@ -1,0 +1,447 @@
+# The three evening walks. v1 decides what is found at each place (`@v1 scene`, which also
+# applies v1's own flags and clues); these nodes only stage the arrival and let the Ruler stay
+# a moment longer. Each branch below repeats the order of v1's own scene conditions. A flag
+# that a scene itself sets (teo_listened, hollis_heard, teo_owned_up) is already set when the
+# node runs, so it is never used to pick a branch. Nothing here says more than v1's scene does.
+
+# ================================================================ the first evening
+
+=== walk.walk-1.desk
+@card The first evening |
+Wren has gone home. She has left the ledger shut, the lamp trimmed, and the side door on the latch. That is as near as she comes to an opinion.
+@v1 walkintro
+@v1 reports
+[flag.informant_files] FINE PRINT 8: "Where", and never "why". A file answers the question it was opened with, and no other.
+[flag.migrant_registry & !flag.informant_files] THRESHOLD 8: A fact with no reason beside it. Somebody has the reason. It is hers.
+The map of the city lies under the lamp.
+-> END
+
+=== walk.walk-1.teo-roof
+Antenna Hill, by the outside stair. Every roof up here has grown something: aerials, a dish beaten out of a wok, a bicycle wheel wired to a pole.
+@v1 scene
+[flag.teo_questioned] -> w1.roof.shut
+[flag.teo_heard] -> w1.roof.heard
+-> w1.roof.read
+
+=== w1.roof.shut
+You stand on the stair a while. A bolt goes home on the other side of the door. A little later the light under it goes out.
+THRESHOLD 8: The roof is his, and so is the door. A bolt is the one thing a police file cannot open.
+-> END
+
+=== w1.roof.heard
+* {once} "Who chalked it?" -> w1.roof.chalk
+* {once} "Whose meetings?" -> w1.roof.meetings
+* Go down the stair. -> END
+
+=== w1.roof.chalk
+TEO: No idea. Not me. That's the good part. It was up before I got home.
+[teo_clause4] TEO: They left clause four in. The bad one. I checked.
+COMMONS 8: Somebody copied six clauses onto a wall by hand, at night, and did not sign it.
+-> w1.roof.heard
+
+=== w1.roof.meetings
+TEO: People. About the city. Do you want to see the signal strength or not?
+He shows you the signal strength. It is excellent.
+THRESHOLD 8: He has shut that door politely. It is shut all the same.
+-> w1.roof.heard
+
+=== w1.roof.read
+* {once} "Which clause took you longest?" -> w1.roof.clause
+* {once} "Who are the other people who listen?" -> w1.roof.others
+* Leave him to the red ink. -> END
+
+=== w1.roof.clause
+TEO: Four. If somebody puts up a lie about you, it stays up until the court sits. I tried eleven ways round it. Every way round it was a license in a different hat.
+TEO: You filed it. It's okay. I know what "filed" means. But you came up the stairs.
+-> w1.roof.read
+
+=== w1.roof.others
+TEO: Just people.
+He folds the printout along a crease that has gone soft.
+TEO: They don't read all of it either. They like the first page.
+TELL 8: That crease is soft. The printout has been unfolded on other tables than his own.
+-> w1.roof.read
+
+=== walk.walk-1.noor-street
+The stair by the bread stall, after the market has shut. It smells of the day's fish, and, higher up, of somebody's supper.
+@v1 scene
+[flag.noor_detained] -> w1.noor.dark
+[flag.migrant_registry] -> w1.noor.chain
+-> w1.noor.kitchen
+
+=== w1.noor.dark
+* {once} "How are they?" -> w1.noor.children
+* {once} "What did she find?" -> w1.noor.found
+* Leave them to their supper. -> END
+
+=== w1.noor.children
+DUNYA: They eat. The big one does not ask. The little one asks every hour, so now I say "Thursday" before she has her mouth open.
+HEARTH 8: Two children at a neighbor's table, eating with their coats on, in case.
+-> w1.noor.dark
+
+=== w1.noor.found
+DUNYA: I sell onions. She told me twice and I nodded twice. Ask her yourself. Thursday.
+-> w1.noor.dark
+
+=== w1.noor.chain
+The door closes with a click. It is not slammed. On the landing you can hear two children being told, quietly, to go on with their supper.
+THRESHOLD 8: Everything is fine. She said so three times. It is not yours to open.
+-> END
+
+=== w1.noor.kitchen
+[flag.noor_unbanked] HEARTH 8: Three jars. The smallest is the one marked "school".
+* {once} "Whom did you tell?" -> w1.noor.told
+* {once} "Why are you telling me?" -> w1.noor.why
+* Thank her for the tea. -> END
+
+=== w1.noor.told
+NOOR: The head of my section. Then the head of his. I wrote it down both times, with the date. I am a person who writes things down.
+-> w1.noor.kitchen
+
+=== w1.noor.why
+NOOR: Because you came up my stair without a guard, and a kettle takes four minutes. One has to say something.
+She pours. She has given you the cup without the chip.
+@doctrine ask-them
+-> w1.noor.kitchen
+
+=== walk.walk-1.bank
+Bank Row after midnight. The street lamps are lit and the arcade is dark behind them. One window is lit, high up.
+@v1 scene
+-> w1.bank.hub
+
+=== w1.bank.hub
+* {once} Ask the guard again. -> w1.bank.guard
+* {once} Look down through the basement grating. -> w1.bank.grating
+* Walk on. -> END
+
+=== w1.bank.guard
+He shows you the vault register: locked at six, his initials, and the manager's. He is not lying to you. He is reading you what is written.
+FINE PRINT 8: The register says the door was locked. It has no column for a light.
+-> w1.bank.hub
+
+=== w1.bank.grating
+Dark. Then, for the length of one breath, not dark: a thin line that moves from left to right, as if somebody were reading along a shelf. Then dark again.
+THREAT MODEL 8: Assume that was not a reflection.
+-> w1.bank.hub
+
+=== walk.walk-1.freight-yard
+The Harbor Yard at night: four roads of rail under a single lamp, and a signal box on its brick base.
+@v1 scene
+-> w1.yard.hub
+
+=== w1.yard.hub
+* {once} "Why every ninth?" -> w1.yard.ninth
+* {once} "Who employs you?" -> w1.yard.who
+* Leave him listening. -> END
+
+=== w1.yard.ninth
+HOLLIS: If I knew why, I should not be out on the gravel at this hour. I know that it does. Why is on the other side of six screws.
+SCHEMATIC 8: He can hear the fault. He is not allowed to read it.
+-> w1.yard.hub
+
+=== w1.yard.who
+HOLLIS: Nobody. Not the railway, and not the city. The Water Board did, until I was right about something.
+-> w1.yard.hub
+
+=== walk.walk-1.police
+The Old Fort after dark. One lamp, at the charge desk, which is never put out.
+@v1 scene
+[flag.noor_detained] -> w1.fort.cell
+[flag.migrant_registry] -> w1.fort.register
+-> w1.fort.report
+
+=== w1.fort.cell
+* {once} Read down the list. -> w1.fort.list
+* {once} Look into the third cell. -> w1.fort.third
+* Thank him for the tour. -> END
+
+=== w1.fort.list
+Eleven boards. The chandlers' on the quay, the one at the laundry, the one on the school gate. Each has a date beside it by which he means to have it down. He has put them in order of how easy they will be.
+NERVE 8: He is not angry with any of them. It is a round, like the lamps.
+-> w1.fort.cell
+
+=== w1.fort.third
+She is sitting very straight on the bench, with her hands in her lap. She looks at you as people look at a clock.
+THRESHOLD 8: She does not ask you what day it is. She knows what day it is.
+-> w1.fort.cell
+
+=== w1.fort.register
+* {once} "Which doors?" -> w1.fort.doors
+* Leave him to his reading. -> END
+
+=== w1.fort.doors
+DACE: The ones in the book. That is what a book is for, sir. Nobody makes a list in order not to use it.
+KEYRING 8: The register was one decision. He is holding the second one out to you already, as a courtesy.
+-> w1.fort.register
+
+=== w1.fort.report
+* {once} "What does the report say?" -> w1.fort.says
+* Leave him to write it. -> END
+
+=== w1.fort.says
+DACE: What happened. That she had no papers, that I had her, that you said to let her go, and that I did. I have not put in what I think. There is no box for it.
+SPINE 9: He will write down exactly what you ordered, and he will keep it.
+-> w1.fort.report
+
+=== walk.walk-1.dock-street
+Dock Street. The big sliding door of the warehouse is shut. There is light under it, and the sound of a great many people being quiet.
+@v1 scene
+[!flag.elections] SOAPBOX 8: We know this kind of room. It has stopped asking and begun arranging.
+[flag.censor_office] HEARSAY 8: They say "they don't count them". They say it indoors now. The walls outside have been pasted over.
+[flag.elections & !flag.censor_office] SOAPBOX 8: Four hundred. We could live on a number like that for years.
+* {once} Stay at the back a little longer. -> w1.dock.stay
+* Turn your collar up and go. -> END
+
+=== w1.dock.stay
+Nobody turns round. You are one collar among many. Teo has not seen you. He looks busy, and he looks as if he were wanted here.
+TELL 8: Nobody in this room is talking over him.
+-> END
+
+# ================================================================ the second evening
+
+=== walk.walk-2.desk
+@card The second evening |
+The side door is on the latch again, and this time an umbrella is hooked over the handle.
+@v1 walkintro
+@v1 reports
+[flag.vendor_lockin] FINE PRINT 8: Every line green, on good paper. It is a statement made by the party it describes.
+[flag.informant_files] TELL 8: "Boxes", underlined twice. He pressed harder the second time.
+The map of the city lies under the lamp.
+-> END
+
+=== walk.walk-2.freight-yard
+The Harbor Yard, with a late goods train standing at the signal.
+@v1 scene
+[flag.hollis_angry] -> w2.yard.angry
+[flag.secret_code] -> w2.yard.room
+-> w2.yard.talk
+
+=== w2.yard.angry
+* {once} "Which systems?" -> w2.yard.which
+* Leave him to it. -> END
+
+=== w2.yard.which
+HOLLIS: A few. The sort with money in them. I'll not tell you which until I have something to tell. I have learned what becomes of me when I say a thing before I can prove it.
+TELL 8: He turned the log round so that you could read it. He did not have to do that.
+-> w2.yard.angry
+
+=== w2.yard.room
+* {once} "Why sorry?" -> w2.yard.sorry
+* Leave him with his three screens. -> END
+
+=== w2.yard.sorry
+HOLLIS: Because it is good. It is the best thing I have done, and I cannot show it to a living soul. A thing that nobody has checked is not finished. I told you that myself, on a platform.
+KEYRING 8: Three screens, one door, and one key on the belt of the man inside.
+-> w2.yard.room
+
+=== w2.yard.talk
+* {once} "Why the bank?" -> w2.yard.bank
+* Leave him to his students. -> END
+
+=== w2.yard.bank
+HOLLIS: You pull one thread, and you find what it is sewn to. It is not a plan. It is a habit. Don't tell Ruth.
+COMMONS 8: The students are copying down the faults and not the mends. They mean to go looking for the next one themselves.
+-> w2.yard.talk
+
+=== walk.walk-2.noor-street
+[!flag.noor_hired | flag.noor_deported] The stair by the bread stall, late. The treads are still damp from being washed.
+[flag.noor_hired & !flag.noor_deported] She is not at home. The Assembly Hall at ten at night: one window of the city offices is still lit, beside the big doors.
+@v1 scene
+[flag.noor_deported] -> w2.noor.gone
+[flag.noor_hired] -> w2.noor.desk
+[flag.noor_whistleblower] -> w2.noor.stairs
+[flag.noor_detained] -> w2.noor.shut
+-> w2.noor.badge
+
+=== w2.noor.gone
+* {once} "Did she say anything?" -> w2.noor.said
+* {once} Look at the drawing. -> w2.noor.drawing
+* Go down. -> END
+
+=== w2.noor.said
+DUNYA: To me? "Thank you for the soup." To you, nothing. And if she had, I should not carry it.
+-> w2.noor.gone
+
+=== w2.noor.drawing
+The sun takes up half the paper. The house has a door, and the door has been colored in twice.
+HEARTH 8: The woman in the drawing is the tallest thing in it after the sun.
+-> w2.noor.gone
+
+=== w2.noor.desk
+* {once} "And after the cameras?" -> w2.noor.after
+* Leave her to it. -> END
+
+=== w2.noor.after
+NOOR: After that I learned to bake.
+She scrolls. The list of strangers who have sent mends is longer than the screen.
+COMMONS 8: She does not know one of those names. She has read what each of them sent.
+-> w2.noor.desk
+
+=== w2.noor.stairs
+* {once} "What does the letter say?" -> w2.noor.letter
+* Go down past the reporters. -> END
+
+=== w2.noor.letter
+NOOR: That I am a thief, and that they are disappointed. Eleven pages. They use my full name on every one.
+HEARTH 8: The children's shoes are by the door in a row, and beside them a bag that was not there in spring.
+-> w2.noor.stairs
+
+=== w2.noor.shut
+HEARTH 8: She has told them that it is nobody. That was the kindest version open to her.
+-> END
+
+=== w2.noor.badge
+THRESHOLD 8: The weather, and the price of bread. She is keeping an agreement. You are the one who had her sign it.
+-> END
+
+=== walk.walk-2.dock-street
+Dock Street. The big door has been run back far enough to pass a crate, and the light from inside lies out across the paving.
+@v1 scene
+[flag.opaque_laws] SOAPBOX 8: We are being toasted, from the doorway. It is warm in there, and loud, and every man in the room is on our side tonight.
+* {once} Look at the crate. -> w2.dock.crate
+* Go. -> END
+
+=== w2.dock.crate
+PRINTING SUPPLIES, stencilled, and the paint is fresh. It is the right size for a small press. The two men who are carrying it carry flour sacks for a living, and they have their knees bent.
+TELL 8: Teo holds the door, and looks at the floor until they have gone through.
+-> END
+
+=== walk.walk-2.bank
+Bank Row after midnight. The same one window, high up.
+@v1 scene
+* {once} "Show me the log." -> w2.bank.log
+* Leave her to it. -> END
+
+=== w2.bank.log
+She turns the ledger round. Three o'clock. Ten past three. Twelve minutes past. Never the same word twice, and never more than a few in one night.
+THREAT MODEL 8: Assume somebody patient.
+-> END
+
+=== walk.walk-2.teo-roof
+Antenna Hill. The bicycle wheel on its pole is turning slowly in the wind off the harbor.
+@v1 scene
+[flag.teo_heard | flag.teo_listened] -> w2.roof.messenger
+-> w2.roof.mother
+
+=== w2.roof.messenger
+* {once} "Why could I not read it?" -> w2.roof.why
+* Let him sleep. -> END
+
+=== w2.roof.why
+TEO: Because nobody can. It isn't a setting. There's nothing to turn off. I built it so that there'd be no room anybody has to guard.
+TELL 8: He yawned when he said "friends", so that he would not have to look at you.
+-> w2.roof.messenger
+
+=== w2.roof.mother
+HEARTH 8: She has her coat on, at this hour, indoors. She was about to go out and look for him.
+-> END
+
+=== walk.walk-2.castellan-tower
+The glass tower at the top of Bank Row. From the street you can count its floors by their lights.
+@v1 scene
+[flag.vendor_lockin] -> w2.tower.green
+-> w2.tower.dark
+
+=== w2.tower.green
+You ask the night manager what red would look like. He says that he has never seen one go red. He says it as a boast.
+SCHEMATIC 8: A wall that has never shown red belongs to a very good system, or to a very quiet wall.
+-> END
+
+=== w2.tower.dark
+NERVE 8: A guard, a lobby, and a lit floor of lawyers. This is what it looks like when a large thing leaves a city slowly.
+-> END
+
+# ================================================================ the third evening
+
+=== walk.walk-3.desk
+@card The third evening |
+The side door, on the latch. Wren has left nothing by it tonight. Her own lamp is still lit, across the loggia, and she does not look up.
+@v1 walkintro
+@v1 reports
+[flag.camera_grid] THREAT MODEL 8: Assume the cameras see what stands in front of them. That is all the summary claims.
+[flag.message_access] THRESHOLD 8: Homework and jokes. You have read a boy's homework and his jokes.
+[flag.teo_followed & !flag.camera_grid & !flag.message_access] TELL 8: "Looked straight at it." The constable who wrote that had been looked at.
+The lamp, the desk, the drawer with the keys in it. All of it was here before you, and none of it is packed.
+@doctrine outlives
+The map of the city lies under the lamp.
+-> END
+
+=== walk.walk-3.teo-roof
+Antenna Hill, and a wind coming up off the harbor.
+@v1 scene
+[flag.teo_betrayed] -> w3.roof.drives
+[flag.teo_followed & !flag.teo_questioned] -> w3.roof.car
+[flag.teo_followed] -> w3.roof.up
+-> w3.roof.edge
+
+=== w3.roof.drives
+The drives lie on a tea towel in a row, like fish. He does each of them three times.
+HEARTH 8: He asked who else. He has to assume it was everybody now, at home as well.
+-> END
+
+=== w3.roof.car
+* {once} "Why does it matter that I did not lie?" -> w3.roof.true
+* Go down. -> END
+
+=== w3.roof.true
+TEO: Because now I know one thing about you that's true. Before, I had none.
+-> END
+
+=== w3.roof.up
+THRESHOLD 8: A file, and then a car. He is on a roof because it is the one place he can see who is coming.
+-> END
+
+=== w3.roof.edge
+THRESHOLD 8: He asked it about "someone". Leave it in the third person, where he put it.
+-> END
+
+=== walk.walk-3.bank-roof
+The roof of the bank, by the outside stair. The city is laid out below it in lamps.
+@v1 scene
+[flag.hollis_angry & !flag.hollis_heard] -> w3.bankroof.shut
+[flag.camera_grid] -> w3.bankroof.wire
+-> w3.bankroof.hole
+
+=== w3.bankroof.shut
+SPINE 9: He closed the lid on you. You took another man's certificate over his word, and you never went back to hear him. He owes you nothing.
+-> END
+
+=== w3.bankroof.wire
+KEYRING 8: The grid finds the one man who is standing in the open. He built it, and he is telling you so.
+-> END
+
+=== w3.bankroof.hole
+COMMONS 8: Weeks. He has written it up for anybody who would read it. He is still waiting to be asked.
+-> END
+
+=== walk.walk-3.bank
+Ruth's office, high over the arcade, with the blind down.
+@v1 scene
+FINE PRINT 8: She looked it up because you asked. The date had been in her own ledger all along.
+-> END
+
+=== walk.walk-3.dock-street
+Dock Street. The big door of the warehouse is shut.
+@v1 scene
+[flag.camera_grid] THREAT MODEL 8: Assume they have a map of every owl. They did not need to steal one. The owls are on the lamp brackets.
+[!flag.camera_grid & flag.message_access] THREAT MODEL 8: Assume they know. People who know they are read stop writing. They do not stop meeting.
+[!flag.camera_grid & !flag.message_access] NERVE 8: Oilcloth, and a date. Three weeks.
+-> END
+
+=== walk.walk-3.police
+The Old Fort, and the lamp at the charge desk.
+@v1 scene
+[flag.camera_grid] KEYRING 8: He can see everything, and he is asking, politely, for the other half.
+[!flag.camera_grid & flag.teo_followed] KEYRING 8: "I'd just look." He said it as a man says he would like a better lamp.
+[!flag.camera_grid & !flag.teo_followed] NERVE 8: He knows it and he cannot prove it. He has pushed the pins in hard.
+-> END
+
+=== walk.walk-3.noor-street
+The stair by the bread stall.
+@v1 scene
+[flag.noor_deported] HEARTH 8: Painted over in one coat. If you know where to look, you can still find the sun.
+[!flag.noor_deported & flag.camera_grid] THRESHOLD 8: She did not turn round. She has been looked at from that corner all day.
+[!flag.noor_deported & !flag.camera_grid & flag.migrant_registry] HEARTH 8: A bag by the door. It is the size of bag that one adult can carry, with a child on the other arm.
+[!flag.noor_deported & !flag.camera_grid & !flag.migrant_registry & flag.noor_detained] SPINE 9: She said it through a chain, to your face. It is true. You are the exception she has to live with.
+[!flag.noor_deported & !flag.camera_grid & !flag.migrant_registry & !flag.noor_detained] HEARTH 8: Two children are doing sums at a table, and nobody in the city knows which table unless she has told them.
+-> END

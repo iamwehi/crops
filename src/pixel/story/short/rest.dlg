@@ -1,0 +1,51 @@
+# What people say once the decree is signed and the day is as good as over, if the Ruler stays to
+# walk about (see rest.ts). Nobody here may talk of tomorrow, and nothing here changes anything.
+
+=== rest.wren
+WREN: It is signed, it is blotted, it is done. You could go to bed, like a person. Or you could go on walking about, and I could go on pretending not to notice.
+-> END
+=== rest.dace
+DACE: That's that, then, sir. I'll do the locking up. You'll want to watch yourself after dark, there's been things coming up through the paving.
+-> END
+=== rest.ruth
+RUTH: I have balanced the day. It came out right on the first try, and now I don't trust it.
+-> END
+=== rest.vale
+VALE: A decision, and before supper! One so rarely sees that. I shall write something warm about it.
+-> END
+=== rest.dunya
+DUNYA: You've signed your paper? Good. Then go home and eat something. You're the color of a turnip.
+-> END
+=== rest.noor
+[flag.noor_detained] NOOR: The Sergeant is letting me pack up the loaves first. He is counting them. I am counting him counting them.
+[!flag.noor_detained] NOOR: The oven is out, and my feet hurt. That is how I know that it was a day.
+-> END
+=== rest.teo
+TEO: You did it, then. It's all over the boards already, people are fast. Some of them can even spell.
+-> END
+=== rest.brandt
+BRANDT: So, it is signed! I shall have a great deal to say about that. But not on an empty stomach!
+-> END
+=== rest.hollis
+HOLLIS: Is it evening? Already? It was morning a moment ago! Somebody ought to look into that.
+-> END
+=== rest.ines
+INES: Thank you for hearing us. We'll wait up for him. We always do.
+-> END
+=== rest.pau
+PAU: Long day. I'll put some soup on. He eats soup.
+-> END
+=== rest.stallholders
+FISHSELLER: We're packing up.
+BAKER: We've been packing up for an hour.
+FISHSELLER: We're having a discussion about how to pack up!
+-> END
+=== rest.shoppers
+WOMAN: Everything's shut, and I've still only got the one turnip.
+-> END
+=== rest.crowd
+WOMAN: Well, that's settled, then. For better or worse. Has anybody seen my other glove?
+-> END
+=== rest.door
+A green door. It is late, and somebody behind it is counting children into bed.
+-> END

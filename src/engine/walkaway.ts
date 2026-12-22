@@ -123,8 +123,10 @@ export function walkaway(state: GameState, story: Story, seed: number): Walkaway
   const successorId = selectSuccessor(state, story);
   const successor = story.successorById.get(successorId) as Successor;
   const person = successor.people.find((p) => !p.when || meets(state, p.when)) ?? successor.people[successor.people.length - 1]!;
-  const catastrophe = selectCatastrophe(state, story, seed);
-  const impact = resolveImpact(state, catastrophe);
+  // Facts that hold once this person rules (story flags only) apply to everything that happens after the death.
+  const ruled: GameState = person.setsFlags?.length ? { ...state, flags: [...new Set([...state.flags, ...person.setsFlags])].sort() } : state;
+  const catastrophe = selectCatastrophe(ruled, story, seed);
+  const impact = resolveImpact(ruled, catastrophe);
   const after = applyEffects(state, impact.damage);
 
   const epilogues = story.characters.map((character) => {
@@ -147,7 +149,7 @@ export function walkaway(state: GameState, story: Story, seed: number): Walkaway
     tools: toolsOf(state, story),
     safeguards: safeguardsOf(state, story),
     catastrophe,
-    certain: !!catastrophe.certainIf?.length && meetsAll(state, catastrophe.certainIf),
+    certain: !!catastrophe.certainIf?.length && meetsAll(ruled, catastrophe.certainIf),
     impact,
     after,
     epilogues,

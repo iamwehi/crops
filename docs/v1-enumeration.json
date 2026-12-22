@@ -1,0 +1,576 @@
+{
+ "leaves_memoised": 591903,
+ "distinctFinalStates": 591903,
+ "ranges": {
+  "cr": [
+   -10,
+   10
+  ],
+  "os": [
+   -6,
+   10
+  ],
+  "pr": [
+   -10,
+   8
+  ],
+  "se": [
+   -6,
+   10
+  ],
+  "prosperity": [
+   24,
+   58
+  ],
+  "stability": [
+   26,
+   85
+  ],
+  "fragility": [
+   0,
+   32
+  ]
+ },
+ "successors": {
+  "big-brother / Hollis": {
+   "finalStates": 126322,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "big-brother / The Minister of Records": {
+   "finalStates": 79049,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  "ministry-of-truth / Councillor Brandt": {
+   "finalStates": 38805,
+   "example": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  "ministry-of-truth / The Censor General": {
+   "finalStates": 73718,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  "opportunist / An ambitious minister": {
+   "finalStates": 128154,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "opportunist / Councillor Brandt": {
+   "finalStates": 69411,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  "steward / A forgettable councillor": {
+   "finalStates": 20151,
+   "example": "detain sign elections teo-roof noor-street home audit deport comment freight-yard noor-street home messages refuse teo-roof bank-roof home punish simplify guard"
+  },
+  "steward / Teo": {
+   "finalStates": 41908,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  "strongman / Sergeant Dace": {
+   "finalStates": 4504,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home messages refuse teo-roof bank-roof home punish grant arrest"
+  },
+  "strongman / The General": {
+   "finalStates": 332,
+   "example": "detain sign elections teo-roof noor-street home secretly deport pass freight-yard noor-street home messages refuse teo-roof bank-roof home punish simplify arrest"
+  },
+  "vendor-king / Castellan Systems": {
+   "finalStates": 9549,
+   "example": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  }
+ },
+ "verdictSuccessorCatastrophe": {
+  "failed | big-brother / Hollis | bank-run": {
+   "finalStates": 112311,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | big-brother / Hollis | great-breach": {
+   "finalStates": 112311,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | big-brother / Hollis | iron-ward": {
+   "finalStates": 69273,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | big-brother / Hollis | rebellion": {
+   "finalStates": 95821,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | big-brother / Hollis | red-river": {
+   "finalStates": 112311,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | big-brother / Hollis | war": {
+   "finalStates": 112311,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | big-brother / The Minister of Records | bank-run": {
+   "finalStates": 69468,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | big-brother / The Minister of Records | great-breach": {
+   "finalStates": 69468,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | big-brother / The Minister of Records | iron-ward": {
+   "finalStates": 43734,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | big-brother / The Minister of Records | rebellion": {
+   "finalStates": 58828,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | big-brother / The Minister of Records | red-river": {
+   "finalStates": 69468,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | big-brother / The Minister of Records | war": {
+   "finalStates": 69468,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | ministry-of-truth / Councillor Brandt | bank-run": {
+   "finalStates": 38805,
+   "example": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  "failed | ministry-of-truth / Councillor Brandt | great-breach": {
+   "finalStates": 38805,
+   "example": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  "failed | ministry-of-truth / Councillor Brandt | iron-ward": {
+   "finalStates": 21459,
+   "example": "detain sign rigged teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  "failed | ministry-of-truth / Councillor Brandt | red-river": {
+   "finalStates": 38805,
+   "example": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  "failed | ministry-of-truth / Councillor Brandt | war": {
+   "finalStates": 38805,
+   "example": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  "failed | ministry-of-truth / The Censor General | bank-run": {
+   "finalStates": 61545,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | ministry-of-truth / The Censor General | great-breach": {
+   "finalStates": 61545,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | ministry-of-truth / The Censor General | iron-ward": {
+   "finalStates": 32377,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | ministry-of-truth / The Censor General | rebellion": {
+   "finalStates": 67352,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | ministry-of-truth / The Censor General | red-river": {
+   "finalStates": 61545,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | ministry-of-truth / The Censor General | war": {
+   "finalStates": 61545,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  "failed | opportunist / An ambitious minister | bank-run": {
+   "finalStates": 29085,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "failed | opportunist / An ambitious minister | great-breach": {
+   "finalStates": 38534,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "failed | opportunist / An ambitious minister | iron-ward": {
+   "finalStates": 2973,
+   "example": "detain file elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "failed | opportunist / An ambitious minister | rebellion": {
+   "finalStates": 12702,
+   "example": "detain file elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "failed | opportunist / An ambitious minister | red-river": {
+   "finalStates": 8367,
+   "example": "detain file elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "failed | opportunist / An ambitious minister | war": {
+   "finalStates": 26634,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged arrest"
+  },
+  "failed | opportunist / Councillor Brandt | bank-run": {
+   "finalStates": 22099,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  "failed | opportunist / Councillor Brandt | great-breach": {
+   "finalStates": 20264,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  "failed | opportunist / Councillor Brandt | iron-ward": {
+   "finalStates": 4218,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home talk build teo-roof bank-roof home deal simplify guard"
+  },
+  "failed | opportunist / Councillor Brandt | red-river": {
+   "finalStates": 11119,
+   "example": "detain sign refuse teo-roof noor-street home secretly decline pass freight-yard noor-street home talk build teo-roof bank-roof home deal simplify guard"
+  },
+  "failed | opportunist / Councillor Brandt | war": {
+   "finalStates": 13640,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged arrest"
+  },
+  "failed | steward / A forgettable councillor | bank-run": {
+   "finalStates": 348,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "failed | steward / A forgettable councillor | great-breach": {
+   "finalStates": 660,
+   "example": "detain file elections teo-roof noor-street home secretly decline plain freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged guard"
+  },
+  "failed | steward / A forgettable councillor | rebellion": {
+   "finalStates": 76,
+   "example": "release open-payments file refuse teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home deal logged guard"
+  },
+  "failed | steward / A forgettable councillor | red-river": {
+   "finalStates": 144,
+   "example": "release open-payments file refuse teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home deal logged guard"
+  },
+  "failed | steward / A forgettable councillor | war": {
+   "finalStates": 356,
+   "example": "detain file elections teo-roof noor-street home secretly decline plain freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged arrest"
+  },
+  "failed | steward / Teo | bank-run": {
+   "finalStates": 892,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  "failed | steward / Teo | great-breach": {
+   "finalStates": 915,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home trial grant guard"
+  },
+  "failed | steward / Teo | rebellion": {
+   "finalStates": 134,
+   "example": "release back-ruth sign refuse teo-roof noor-street home audit publish comment freight-yard noor-street home talk sensors teo-roof bank-roof home deal grant guard"
+  },
+  "failed | steward / Teo | red-river": {
+   "finalStates": 72,
+   "example": "release open-payments file refuse teo-roof noor-street home audit publish pass freight-yard noor-street home talk sensors teo-roof bank-roof home deal logged guard"
+  },
+  "failed | steward / Teo | war": {
+   "finalStates": 297,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant arrest"
+  },
+  "failed | strongman / Sergeant Dace | bank-run": {
+   "finalStates": 2587,
+   "example": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  "failed | strongman / Sergeant Dace | great-breach": {
+   "finalStates": 2587,
+   "example": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  "failed | strongman / Sergeant Dace | iron-ward": {
+   "finalStates": 1789,
+   "example": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  "failed | strongman / Sergeant Dace | rebellion": {
+   "finalStates": 4504,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home messages refuse teo-roof bank-roof home punish grant arrest"
+  },
+  "failed | strongman / Sergeant Dace | red-river": {
+   "finalStates": 2587,
+   "example": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  "failed | strongman / Sergeant Dace | war": {
+   "finalStates": 2587,
+   "example": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  "failed | strongman / The General | rebellion": {
+   "finalStates": 332,
+   "example": "detain sign elections teo-roof noor-street home secretly deport pass freight-yard noor-street home messages refuse teo-roof bank-roof home punish simplify arrest"
+  },
+  "failed | vendor-king / Castellan Systems | bank-run": {
+   "finalStates": 8233,
+   "example": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | vendor-king / Castellan Systems | great-breach": {
+   "finalStates": 8233,
+   "example": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | vendor-king / Castellan Systems | iron-ward": {
+   "finalStates": 5670,
+   "example": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | vendor-king / Castellan Systems | rebellion": {
+   "finalStates": 9549,
+   "example": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | vendor-king / Castellan Systems | red-river": {
+   "finalStates": 8233,
+   "example": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "failed | vendor-king / Castellan Systems | war": {
+   "finalStates": 8233,
+   "example": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  "passed | steward / A forgettable councillor | bank-run": {
+   "finalStates": 14480,
+   "example": "detain file elections teo-roof noor-street home audit hear plain freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "passed | steward / A forgettable councillor | great-breach": {
+   "finalStates": 16301,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "passed | steward / A forgettable councillor | iron-ward": {
+   "finalStates": 13204,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "passed | steward / A forgettable councillor | rebellion": {
+   "finalStates": 9894,
+   "example": "detain sign elections teo-roof noor-street home audit deport comment freight-yard noor-street home messages refuse teo-roof bank-roof home punish simplify guard"
+  },
+  "passed | steward / A forgettable councillor | red-river": {
+   "finalStates": 15373,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "passed | steward / A forgettable councillor | war": {
+   "finalStates": 17451,
+   "example": "detain file elections teo-roof noor-street home audit hear plain freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "passed | steward / Teo | bank-run": {
+   "finalStates": 32049,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial logged ask"
+  },
+  "passed | steward / Teo | great-breach": {
+   "finalStates": 36964,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial logged bounty"
+  },
+  "passed | steward / Teo | iron-ward": {
+   "finalStates": 27798,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  "passed | steward / Teo | rebellion": {
+   "finalStates": 21690,
+   "example": "detain sign elections teo-roof noor-street home audit deport comment freight-yard noor-street home talk sensors teo-roof bank-roof home deal logged guard"
+  },
+  "passed | steward / Teo | red-river": {
+   "finalStates": 38698,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  "passed | steward / Teo | war": {
+   "finalStates": 40119,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "shaken | opportunist / An ambitious minister | bank-run": {
+   "finalStates": 84731,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk build teo-roof bank-roof home arrest logged ask"
+  },
+  "shaken | opportunist / An ambitious minister | great-breach": {
+   "finalStates": 75282,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest simplify ask"
+  },
+  "shaken | opportunist / An ambitious minister | iron-ward": {
+   "finalStates": 66988,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "shaken | opportunist / An ambitious minister | rebellion": {
+   "finalStates": 62196,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "shaken | opportunist / An ambitious minister | red-river": {
+   "finalStates": 105449,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "shaken | opportunist / An ambitious minister | war": {
+   "finalStates": 87182,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  "shaken | opportunist / Councillor Brandt | bank-run": {
+   "finalStates": 47312,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk build teo-roof bank-roof home deal logged ask"
+  },
+  "shaken | opportunist / Councillor Brandt | great-breach": {
+   "finalStates": 49147,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal simplify ask"
+  },
+  "shaken | opportunist / Councillor Brandt | iron-ward": {
+   "finalStates": 38836,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  "shaken | opportunist / Councillor Brandt | red-river": {
+   "finalStates": 58292,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  "shaken | opportunist / Councillor Brandt | war": {
+   "finalStates": 55771,
+   "example": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  "shaken | steward / A forgettable councillor | bank-run": {
+   "finalStates": 3803,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify ask"
+  },
+  "shaken | steward / A forgettable councillor | great-breach": {
+   "finalStates": 1670,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged guard"
+  },
+  "shaken | steward / A forgettable councillor | iron-ward": {
+   "finalStates": 620,
+   "example": "release back-ruth file elections teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home arrest logged guard"
+  },
+  "shaken | steward / A forgettable councillor | rebellion": {
+   "finalStates": 1634,
+   "example": "release back-ruth file elections teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home arrest logged guard"
+  },
+  "shaken | steward / A forgettable councillor | red-river": {
+   "finalStates": 3114,
+   "example": "detain file elections teo-roof noor-street home secretly decline plain freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged arrest"
+  },
+  "shaken | steward / A forgettable councillor | war": {
+   "finalStates": 824,
+   "example": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  "shaken | steward / Teo | bank-run": {
+   "finalStates": 8967,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant ask"
+  },
+  "shaken | steward / Teo | great-breach": {
+   "finalStates": 4029,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  "shaken | steward / Teo | iron-ward": {
+   "finalStates": 1664,
+   "example": "detain sign elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk sensors teo-roof bank-roof home deal grant guard"
+  },
+  "shaken | steward / Teo | rebellion": {
+   "finalStates": 2940,
+   "example": "detain sign elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk sensors teo-roof bank-roof home deal grant guard"
+  },
+  "shaken | steward / Teo | red-river": {
+   "finalStates": 3138,
+   "example": "detain sign elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk refuse teo-roof bank-roof home arrest logged guard"
+  },
+  "shaken | steward / Teo | war": {
+   "finalStates": 1492,
+   "example": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  }
+ },
+ "multiplierRange": {
+  "rebellion": [
+   0.1,
+   2
+  ],
+  "war": [
+   0.1,
+   2
+  ],
+  "great-breach": [
+   0.1,
+   2
+  ],
+  "red-river": [
+   0.1,
+   1.95
+  ],
+  "bank-run": [
+   0.1,
+   2
+  ],
+  "iron-ward": [
+   0.1,
+   2
+  ]
+ },
+ "flagsNeverSetAtEnd": [
+  "brandt_rules"
+ ],
+ "arcsReached": {
+  "papers-please": 1,
+  "teo-bill": 7,
+  "brandt-elections": 21,
+  "railway-audit": 84,
+  "castellan-favor": 36,
+  "brandt-law": 684,
+  "teo-parents": 2432,
+  "camera-grid": 5984,
+  "teo-truth": 14688,
+  "police-powers": 59784,
+  "bank-suspicion": 174168,
+  "teo-caught": 5856,
+  "bank-account": 2,
+  "noor-castellan": 216
+ },
+ "optionsNeverOpen": [],
+ "optionLocks": {
+  "brandt-law/comment": {
+   "open": 456,
+   "locked": 228
+  },
+  "teo-parents/messages": {
+   "open": 1120,
+   "locked": 1312
+  },
+  "camera-grid/sensors": {
+   "open": 3680,
+   "locked": 2304
+  },
+  "teo-truth/trial": {
+   "open": 9180,
+   "locked": 5508
+  },
+  "police-powers/logged": {
+   "open": 54600,
+   "locked": 5184
+  },
+  "bank-suspicion/ask": {
+   "open": 134019,
+   "locked": 40149
+  },
+  "bank-suspicion/bounty": {
+   "open": 109548,
+   "locked": 64620
+  },
+  "teo-caught/trial": {
+   "open": 3660,
+   "locked": 2196
+  },
+  "noor-castellan/hire": {
+   "open": 144,
+   "locked": 72
+  }
+ },
+ "reportsReached": {
+  "walk-2/Castellan's monthly summary": 704,
+  "walk-3/The camera room, overnight summary": 5984,
+  "walk-3/The camera room, Dock Street": 5984,
+  "walk-3/Teo's messages": 2592,
+  "walk-3/Sergeant Dace's tail on Teo": 6528,
+  "walk-1/Sergeant Dace's file on Teo": 21,
+  "walk-2/Sergeant Dace's file on Teo, updated": 456,
+  "walk-1/The migrant register": 27
+ },
+ "unreachedEpilogues": [
+  "teo#8: Teo grew up careful. He doesn't write laws anymore.",
+  "brandt#23: Brandt stays in opposition, loud and harmless, which is how it should ",
+  "ruth#38: Ruth manages the bank as carefully as ever. The rules she follows are "
+ ],
+ "unreachedScenes": [],
+ "unreachedStatus": [
+  "teo#3: Knows you read his messages (never the FINAL status; may show mid-run)",
+  "teo#4: Knows the patrol car was yours, because you told him (never the FINAL status; may show mid-run)",
+  "teo#5: Noticed the patrol car (never the FINAL status; may show mid-run)",
+  "teo#6: Trusts you (never the FINAL status; may show mid-run)",
+  "teo#7: His free press law is on the books (never the FINAL status; may show mid-run)",
+  "teo#8: Has a police file (never the FINAL status; may show mid-run)",
+  "teo#9: Walked you through his law, clause by clause (never the FINAL status; may show mid-run)",
+  "teo#10: Disappointed in you (never the FINAL status; may show mid-run)",
+  "teo#11: Out at odd hours (never the FINAL status; may show mid-run)",
+  "noor#6: Selling bread at the market (never the FINAL status; may show mid-run)",
+  "hollis#6: Tinkering (never the FINAL status; may show mid-run)",
+  "ruth#2: Losing customers to the open network (never the FINAL status; may show mid-run)",
+  "ruth#3: Managing the city bank (never the FINAL status; may show mid-run)"
+ ],
+ "oddities": {
+  "Brandt successor with deal": [
+   "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  ],
+  "steward with tools": [
+   "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard :: police_powers,vendor_lockin"
+  ],
+  "steward Teo but teo_betrayed": [
+   "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home messages refuse teo-roof bank-roof home trial simplify guard"
+  ]
+ }
+}

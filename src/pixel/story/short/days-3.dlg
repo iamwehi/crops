@@ -1,0 +1,420 @@
+# ================================================================ day 8: Teo's parents
+=== day.teo-parents.brief
+WREN: Teo's mother and father are on the terrace. They have been holding hands since they got here, and I do not think that they have noticed.
+WREN: He is out every night until all hours, with new friends, older ones. They are quite certain that it is weed. She has found a leaf in his pocket. I had a look at it, and it is a bay leaf.
+WREN: They have heard that you can find things out. Well, Dace can, in his way, and he is under the arcade. So can Mr. Vale, up at his tower, and that ought to worry us more than the bay leaf.
+-> END
+
+=== arc.teo-parents.scene
+[seen.tp.hub] -> tp.back
+INES: I'm sorry, we would never come if... He used to tell me everything! What he ate, what he dreamed, the entire plot of every film. Now I say "where are you going", and he says "out". Out!
+PAU: Yesterday it was "just out".
+INES: You have ways of looking. Everybody says so. Only a quick look, only to know that he's safe. We would never, ever tell him.
+THRESHOLD 8: She is asking you to open her son, very gently, while he is not looking.
+-> tp.hub
+=== tp.back
+INES: He went out again. He took a scarf, though. He did take a scarf.
+-> tp.hub
+=== tp.hub
+[tp_vale & tp_dace & !seen.tp.press] -> tp.press
+* {decide teo-parents/talk} -> arc.teo-parents.after.talk
+* {needs tp_vale: First hear Mr. Vale, at Castellan's tower.} {decide teo-parents/messages} -> arc.teo-parents.after.messages
+* {needs tp_dace: First hear Sergeant Dace, under the arcade.} {decide teo-parents/follow} -> arc.teo-parents.after.follow
+* Sit down, both of you. I will be back. -> END
+
+=== tp.press
+PAU: I said I'd just ask him. I know I did. But I went home for her coat, and there was a note on his pillow.
+PAU: It says "If I'm late, don't wait up. I love you both." He's sixteen. He hasn't said that since he was nine. People don't write that when they're going out for a walk.
+PAU: Send the car. I'll be the one he hates, I'll tell him that it was me. I can live with that. I can't live with the other thing.
+-> tp.hub
+
+=== tp.pau
+[tp_pau] -> tp.pau.again
+@set tp_pau
+PAU: I fix boats. If a boat is making a noise, you don't send for the police, you put your ear on it.
+PAU: I've been standing here trying to think when I last asked him a question that wasn't "have you eaten". It's been a while. It's been a good long while.
+@doctrine ask-them
+-> END
+=== tp.pau.again
+PAU: I've thought of a question. It's not a very good one. But it isn't about food.
+-> END
+
+=== tp.vale
+[tp_vale] -> tp.vale.again
+@set tp_vale
+[locked.teo-parents/messages] VALE: A worried mother! I should adore to help. But the city's messages do not pass through us any longer, and nobody can read them. You arranged that yourself. I sent a card.
+[!locked.teo-parents/messages] VALE: A worried mother! How could one refuse? The city's messages happen to pass through our systems. I can have every word he has written on your desk within the hour, tied with a ribbon.
+[!locked.teo-parents/messages] THREAT MODEL 8: He did not have to ask anyone. He did not even have to stand up.
+-> END
+=== tp.vale.again
+VALE: My offer stands exactly where I left it. I do so dislike moving things.
+-> END
+
+=== tp.dace
+[tp_dace] -> tp.dace.again
+@set tp_dace
+DACE: One car, three nights, lights off. I'd not lay a finger on the lad. I'd just see where he goes, and get some paperwork done while I'm sitting there.
+DACE: I've four of my own, sir. The things I know about where they go! They think I'm psychic.
+* "And what if he sees you?" -> tp.dace.sees
+* "Three nights. Not one more." -> tp.dace.three
+=== tp.dace.sees
+DACE: Then he'll know that somebody cares where he goes. There's worse things to find out from a parked car.
+-> END
+=== tp.dace.three
+DACE: Three it is. Mind you, it's generally on the third that they turn round and look straight at you. Gives me a chill every time.
+-> END
+=== tp.dace.again
+DACE: The old gray car, sir. Nobody looks twice at it. My wife won't get in it.
+-> END
+
+# ================================================================ day 9: Hollis's cameras
+=== day.camera-grid.brief
+WREN: Hollis has invented something. I know, I know. Sit down. This one is an owl.
+WREN: It is made of brass, it is rather sweet, and it recognizes faces. He would like to put one on every corner in the city. It said "good morning, Wren" to me, and I have not felt right since.
+WREN: He is up on his balcony at the yard. Dace is by the tracks and wants two hundred of them. Then go and talk to whoever is down in the yard trying not to be looked at.
+WREN: You look tired. So did he, the last one. By the end he would not get up from that chair, not to eat, not to sleep. We had to bury him without it.
+-> END
+
+=== arc.camera-grid.scene
+[seen.cg.hub] -> cg.back
+HOLLIS: Don't move! There. It's got you. "Ruler, ninety-nine percent." The missing one percent is the hat!
+HOLLIS: Imagine it! One on every corner! Nobody steals a bicycle ever again! Lost children, found! Lost umbrellas! I lost an umbrella in the spring, and I think about it constantly!
+HOLLIS: It never sleeps and it never forgets. I never asked it to forget, come to think of it. Is that something people want?
+-> cg.hub
+=== cg.back
+HOLLIS: It says that you've been gone for a while, and that you walk faster when you're cross. I didn't teach it that!
+-> cg.hub
+=== cg.hub
+[cg_yard & cg_dace & !seen.cg.press] -> cg.press
+* {decide camera-grid/build} -> arc.camera-grid.after.build
+* {needs cg_yard: First hear whoever is down in the yard.} {decide camera-grid/refuse} -> arc.camera-grid.after.refuse
+* [!cg_count] {needs cg_dace: First ask Sergeant Dace, by the tracks.} {white commons 9 cg_count} {arc camera-grid} "Could it count people without seeing who they are?" -> cg.count | cg.count.fail
+    + 2 [cg_yard] You know what it is like to be looked at
+    + 1 [cg_dace] Dace only needs to know where, not who
+    + 1 [flag.audited_railway] He once chalked his bugs on a wall, and liked it
+    + 1 [flag.hollis_heard] You went and heard him out
+    + 1 [flag.open_gov_software] Anyone could check that it only counts
+* [cg_count] {decide camera-grid/sensors} -> arc.camera-grid.after.sensors
+* Tell it to stop looking at me. -> END
+=== cg.press
+Wren has climbed all the way up to the balcony. She is looking at the owl, and not at you.
+WREN: I said that it gave me a turn. It does. Build it anyway. My sister's boy was four. He let go of her hand at the harbor, in the fog, and we looked for two days.
+WREN: Two hundred people, with lamps. That bird would have found him in a minute. I do not care what it makes me feel. Put one on every corner, and put the first one at the harbor.
+HOLLIS: Oh. I... yes. It would have. It would have found him.
+-> cg.hub
+
+=== cg.count
+@set cg_count
+HOLLIS: Count them and not... A blind owl? An owl that only knows "seven people, and something is on fire"? But that's absurd! That's much harder! That's MUCH BETTER!
+HOLLIS: Give me that pencil. No, the other one. Why are you still standing there? Go and sign something!
+-> cg.hub
+=== cg.count.fail
+HOLLIS: Blind it? I spent a year teaching it to see! You don't teach a child to read and then hide its books!
+He has put a small cloth over the owl, so that it won't hear. Listen to what others say, and try him again.
+-> cg.hub
+
+=== cg.teo
+[cg_yard] -> cg.teo.again
+@set cg_yard
+TEO: My mum wants one of those outside my window. She asked me if I'd "mind". What do you even say to that?
+TEO: It's not that I'm doing anything. It's that I'd have to be the person that it thinks I am, all day, like when a teacher's behind you. You can't even pick your nose in private.
+@doctrine nobodys-business
+-> END
+=== cg.teo.again
+TEO: Is it looking at us now? It is, isn't it. Act natural. No, not like that.
+-> END
+
+=== cg.dunya
+[cg_yard] -> cg.dunya.again
+@set cg_yard
+DUNYA: An owl! I've had forty years on my street, and I know who goes to whose door, and at what hour, and in whose slippers. I don't need an owl!
+DUNYA: But I have the manners to forget it in the morning. You ask him if his owl has manners.
+@doctrine nobodys-business
+-> END
+=== cg.dunya.again
+DUNYA: I saw you go up there and come down again. You see? No owl.
+-> END
+
+=== cg.dace
+[cg_dace] -> cg.dace.again
+@set cg_dace
+DACE: Fifty-seven thefts, sir, since the spring. And one of them was my helmet! Off my own desk!
+DACE: Mostly, what I need is to know that something's happening, and where. By the time anybody runs up to the fort to tell me, it's happened, and they're out of breath, and it takes them ten minutes to say it.
+* "Where. But not who?" -> cg.dace.who
+* "Somebody ought to be watching." -> cg.dace.watch
+=== cg.dace.who
+DACE: Who's MY job. I've got legs, sir, and I've got a face people confess to. My mother used to say so.
+-> END
+=== cg.dace.watch
+DACE: Somebody always is! There's not a theft in this city without an old lady at a window. They're only afraid to tell me, and a lamppost wouldn't be.
+@doctrine somebody-sees
+-> END
+=== cg.dace.again
+DACE: If you do happen to see a helmet, sir. Size large.
+-> END
+
+# ================================================================ day 10: Teo tells the truth
+=== day.teo-truth.brief
+WREN: I had my coat on. I was actually in my coat. And then Teo knocked, and he has never once knocked before, he just appears.
+WREN: He is on the terrace, and he is shaking. I gave him my tea. Dace came up behind him from the docks, out of breath.
+WREN: And Councillor Brandt is on the front steps, at midnight, with his hat on, remarking on the weather. There is no weather. Hear all three of them, please, and quickly.
+-> END
+
+=== arc.teo-truth.scene
+[seen.tt.hub] -> tt.back
+TEO: It was never weed. I don't even like the smell! It's Brandt. I was doing his leaflets. It was just leaflets, and he said that I was good at it, and nobody ever says that.
+TEO: Then last week I held a door for some boxes. They weren't leaflets. It's guns, there's loads of them, and there's a date. It's this week. It's all on here, the names, everything.
+TEO: I could've just not said. I nearly didn't. But you listened to me that time, you actually listened, and I kept thinking about it.
+HEARTH 8: He is shaking so hard that the tea has gone over his sleeve, and he came anyway.
+-> tt.hub
+=== tt.back
+TEO: I can't go back there. They'll see it on my face, I've got a terrible face. So whatever you're going to do, can it be tonight?
+-> tt.hub
+=== tt.hub
+[tt_dace & tt_brandt & !seen.tt.press] -> tt.press
+* {decide teo-truth/arrest} -> arc.teo-truth.after.arrest
+* {needs tt_dace: First hear Sergeant Dace, under the arcade.} {decide teo-truth/trial} -> arc.teo-truth.after.trial
+* {needs tt_brandt: First hear Councillor Brandt, on the steps.} {decide teo-truth/deal} -> arc.teo-truth.after.deal
+* Drink your tea. I will not be long. -> END
+
+=== tt.press
+TEO: Can you just make the deal? He said that he'd send them all home. I heard him, down on the steps.
+TEO: They're not all bad! There's a guy who fixes prams. There's my friend's dad. If it's a trial, I've got to stand up and point at them. If Dace goes in tonight, somebody's going to shoot somebody, and I drew him the map.
+TEO: Give him his stupid balcony. Then nobody gets hurt, and nobody had to be the one who told. Please.
+-> tt.hub
+
+=== tt.dace
+[tt_dace] -> tt.dace.again
+@set tt_dace
+DACE: Guns, sir. In MY city, under MY nose, in crates marked "printing supplies"! I helped them carry one!
+DACE: I can have him in a cell by dawn, and I'd enjoy it. But his lot will swear blind that we made it up. I would, if I was them.
+DACE: So here's the other way. A judge, the doors wide open, and that laptop read out loud, every word of it. They'd have to sit there and hear it. I've never seen a crowd argue with its own handwriting.
+-> END
+=== tt.dace.again
+DACE: A judge and an open door, sir. I'll polish the boots.
+-> END
+
+=== tt.brandt
+[tt_brandt] -> tt.brandt.again
+@set tt_brandt
+BRANDT: Ah! You are up late. So am I. A mild night, don't you find? One can hear so far, on a mild night.
+BRANDT: Let us suppose, two old friends supposing, that a man could send four hundred angry people home to bed with one word. What do you imagine a word like that might be worth?
+* "What do you want for it?" -> tt.brandt.want
+* "And what about the guns?" -> tt.brandt.guns
+=== tt.brandt.want
+BRANDT: So direct! A ministry. A small one, with a balcony. And this conversation, naturally, was about the weather.
+-> END
+=== tt.brandt.guns
+BRANDT: Guns? What an extraordinary word to bring out at midnight! I don't believe that anybody mentioned guns.
+TELL 8: He has not asked you who told you. He is only wondering how much.
+-> END
+=== tt.brandt.again
+BRANDT: One word, one small ministry. I could be home in time to wind the clock.
+-> END
+
+# ================================================================ day 10: Teo is caught
+=== day.teo-caught.brief
+WREN: Wake up. Shoes. Coat. It is three in the morning, and Dace has caught Teo in Brandt's warehouse. He is sixteen years old, and they have taken away his shoelaces.
+WREN: They are all at the fort. See the Sergeant, and then for heaven's sake see the boy. He won't talk to anybody. I tried. I took him a blanket.
+WREN: And Councillor Brandt happens to be out for a stroll, by the well, in the dark. I shall be at the gate. I have an opinion, and I would like to give it to you out of doors.
+-> END
+
+=== arc.teo-caught.scene
+[seen.tc.hub] -> tc.back
+DACE: It's bad, sir. It's a proper rebellion. Guns, names, a date, all of it on the lad's laptop. I thought that I was going in there for stolen flour!
+DACE: He's not said one word. Just sat there. I gave him a sandwich, and he looked at it as if I'd arrested the sandwich.
+DACE: Brandt's behind it. Give me the nod, and I'll have every last one of them out of bed and in here by dawn.
+-> tc.hub
+=== tc.back
+DACE: It'll be light in two hours, sir. They'll be up, and they'll be asking where the lad is.
+-> tc.hub
+=== tc.hub
+[tc_teo & tc_wren & tc_brandt & !seen.tc.press] -> tc.press
+* {decide teo-caught/arrest} -> arc.teo-caught.after.arrest
+* {needs tc_wren: First hear Wren, your secretary, at the gate.} {decide teo-caught/trial} -> arc.teo-caught.after.trial
+* {needs tc_brandt: First hear Councillor Brandt, by the well.} {decide teo-caught/deal} -> arc.teo-caught.after.deal
+* {needs tc_teo: First hear Teo, in the second cell.} {decide teo-caught/punish} -> arc.teo-caught.after.punish
+* Give the lad his shoelaces back. -> END
+
+=== tc.press
+Dace has shut the door behind you, and he has taken his helmet off. He holds it like a hat at a funeral.
+DACE: I've read the rest of the laptop. The date's tomorrow, sir. Tomorrow! Miss Wren wants a judge, and she's right, and a judge takes a week.
+DACE: I've eleven men, and they've got rifles for ninety. If I go now, they're asleep, and nobody dies. If I wait till it's proper, then I'm picking which of my lads goes in first. Let me go NOW, sir. Be angry with me afterwards.
+-> tc.hub
+
+=== tc.teo
+[tc_teo] -> tc.teo.again
+@set tc_teo
+He looks at the wall behind you. The sandwich is on the bench beside him, with not one bite out of it.
+TEO: Oh, it's you. Great. Charge me, then. I did it, I'm the whole rebellion, just me. Then you can go back to bed, and you don't have to do anything about the rest of it.
+TEO: That's how it goes, isn't it? You find the smallest one.
+THRESHOLD 8: He stopped trusting you some time ago. You know which day it was. So does he.
+-> END
+=== tc.teo.again
+TEO: I already said. Charge me. I'm not doing it again with feeling.
+-> END
+
+=== tc.wren
+[tc_wren] -> tc.wren.again
+@set tc_wren
+WREN: Nineteen years I have sat outside that office, and I have never told a ruler what to do. I am going to do it now, so kindly look at the wall and not at me.
+WREN: If those people vanish tonight, half the city will say that you invented the whole thing. I should wonder myself, and I have seen the crates!
+WREN: Read it out in a court, with all the doors open. Every word. Then nobody has to take your word for it, and nobody has to take his. That's all. It is very cold out here.
+-> END
+=== tc.wren.again
+WREN: I have said my piece, after nineteen years. I am not at all sure that I could do it twice.
+-> END
+
+=== tc.brandt
+[tc_brandt] -> tc.brandt.again
+@set tc_brandt
+BRANDT: Good evening! Or morning, I never know what to call it. I couldn't sleep. It's a guilty conscience, my wife says. She means the cheese.
+BRANDT: You have a boy and a laptop in there. I have four hundred people out here who will all go home if I ask them nicely. It seems silly not to talk.
+* "What do you want for it?" -> tc.brandt.want
+* "And what about the guns?" -> tc.brandt.guns
+=== tc.brandt.want
+BRANDT: A ministry, any ministry! I'm not proud. And your silence, which you have always been so very good at.
+-> END
+=== tc.brandt.guns
+BRANDT: Do ask me about the ministry instead. It's a much nicer conversation, and we could have it sitting down.
+-> END
+=== tc.brandt.again
+BRANDT: One word from me, and they are all tucked up in bed. Think how quiet it would be.
+-> END
+
+# ================================================================ day 11: Dace wants more powers
+=== day.police-powers.brief
+WREN: Sergeant Dace has written you a list. He has numbered it, and underlined the numbers. I have never seen him write anything longer than "drunk".
+WREN: No more warrants. A key to every camera and every account. And "fewer questions", which is number four, and which I took a little personally.
+WREN: He is at the fort. Hollis is at the gate, counting the locks out loud. And find me by the well when you are done. I have an idea, and it is about stationery. Don't make that face.
+WREN: One more thing. I had his chair carried down to the cellar on the day you came. This morning it was at the top of the stairs. Nobody admits to it.
+-> END
+
+=== arc.police-powers.scene
+[seen.ppw.hub] -> ppw.back
+DACE: I'll be plain, sir. I knew about the docks. I knew for a month! I sat outside in that horrible car, night after night, waiting for somebody to bring me a piece of paper.
+DACE: And the whole time there's a sixteen-year-old in there, carrying crates. If I'd had the keys, I could've walked in on the first night and sent him home to his mum.
+DACE: So give me the keys, all of them. It's security, sir. It isn't a debate.
+NERVE 8: He is right about the month, and he has not slept well since.
+@doctrine knew-the-house
+-> ppw.hub
+=== ppw.back
+DACE: It's all on the list, sir. I did it out neat. I had three goes at it.
+-> ppw.hub
+=== ppw.hub
+[ppw_wren & ppw_hollis & !seen.ppw.press] -> ppw.press
+* {decide police-powers/grant} -> arc.police-powers.after.grant
+* {needs ppw_wren: First hear Wren, your secretary, by the well.} {decide police-powers/logged} -> arc.police-powers.after.logged
+* {needs ppw_hollis: First hear Hollis, the engineer, at the gate.} {decide police-powers/simplify} -> arc.police-powers.after.simplify
+* It is a very neat list, Sergeant. -> END
+
+=== ppw.press
+Hollis has followed you in from the gate, still holding the mop.
+HOLLIS: Don't give him the keys! Don't even give him a FEW! I made the locks for this place, and do you know who had the first copy of every key? A sergeant! A lovely man! He sold them for a horse!
+DACE: That was my uncle.
+HOLLIS: I KNOW it was your uncle! Brick them up! You can't sell a wall!
+-> ppw.hub
+
+=== ppw.wren
+[ppw_wren] -> ppw.wren.again
+@set ppw_wren
+WREN: Here is my idea. It's a book. I know! But listen. Give him what he needs for the real cases, and every time he opens a door, he writes it down. Which door, what for, and who said so.
+WREN: And then you put the book on a table by the front gate, with a chair, and anybody who likes may come in and read it.
+WREN: It isn't for Dace. He would write down his own lunch. It is for whoever gets his chair after him, and we don't get to pick that one.
+-> END
+=== ppw.wren.again
+WREN: A book, a table, a chair. I have already picked the chair.
+-> END
+
+=== ppw.hollis
+[ppw_hollis] -> ppw.hollis.again
+@set ppw_hollis
+HOLLIS: Thirty-nine, forty, forty-one! Forty-one locks! And do you know what is behind number seventeen? A mop! They've got a guard on a mop!
+HOLLIS: You don't want more keys. You want fewer DOORS! How do you guard forty-one doors? You don't! You brick up thirty of them and go and have your lunch.
+* "And what will the Sergeant say?" -> ppw.hollis.dace
+* "What would we lose?" -> ppw.hollis.lose
+=== ppw.hollis.dace
+HOLLIS: He'll sulk! And then one day he'll notice that his belt doesn't jingle and his back has stopped hurting. He won't thank you. They never thank you.
+@doctrine fewer-doors
+-> END
+=== ppw.hollis.lose
+HOLLIS: Forms that nobody reads. Lists of people who died. A mop. Honestly, half of what's in there, you'd forgotten that you were keeping it!
+-> END
+=== ppw.hollis.again
+HOLLIS: Thirty bricked up, eleven to watch. It's only sums! Why does nobody ever want to do sums?
+-> END
+
+# ================================================================ day 12: Ruth's suspicion
+=== day.bank-suspicion.brief
+@item bounty-proposal The students' proposal
+WREN: Ruth sent a note at dawn, then another, then a third with underlining. She is certain that Hollis is going to rob her bank.
+WREN: Somebody does try the vault's code, every single night at three o'clock. And Hollis has been seen there, in a balaclava. He says it was a cold night. It was, to be fair to him.
+WREN: Dace is in the street, and Hollis may be skulking by the roof stair, if he's speaking to you. Oh, and three students left you this. "Publish the code, and pay whoever finds the hole." They drew a little trophy on it.
+WREN: And his chair is outside your door now. I have pushed it, and it does not push. If it ever comes down to the lamp, do not sit in it. That is all I know, and I wish that it were more.
+-> END
+
+=== arc.bank-suspicion.scene
+[seen.bs.hub] -> bs.back
+RUTH: He was HERE. By my vault, three times, in a woolen mask, HUMMING! Who hums? Burglars hum!
+RUTH: And every night, at three on the dot, something tries the lock from the inside of the wires. I sleep in my office now. I have a cot, and I have a poker.
+RUTH: I want a policeman at every door, and I want to sleep in my own bed. I don't think that is so very much to ask.
+HEARTH 8: Twenty-six years, and never a coin lost. She is not afraid of the thief. She is afraid of being the one who lost it.
+-> bs.hub
+=== bs.back
+RUTH: It will be three o'clock again tonight. It's three o'clock EVERY night! I never used to notice.
+-> bs.hub
+=== bs.hub
+[bs_dace & (bs_hollis | locked.bank-suspicion/ask) & !seen.bs.press] -> bs.press
+* {decide bank-suspicion/guard} -> arc.bank-suspicion.after.guard
+* {needs bs_dace: First hear Sergeant Dace, in the street.} {decide bank-suspicion/arrest} -> arc.bank-suspicion.after.arrest
+* {needs bs_hollis: First hear Hollis, the engineer, by the roof stair.} {decide bank-suspicion/ask} -> arc.bank-suspicion.after.ask
+* [!bs_agrees] {white fineprint 9 bs_agrees} {arc bank-suspicion} "Read this. Three students wrote it. Mind the trophy." -> bs.agrees | bs.agrees.fail
+    + 2 [has.bounty-proposal] It asks her for nothing
+    + 1 [bs_dace] Dace says his men cannot stand in front of a wire
+    + 1 [bs_hollis] Hollis is not the one who comes at three
+    + 1 [flag.open_payments] She has opened her books to the city once already
+    + 1 [flag.audited_railway] The railway was mended in public
+* [bs_agrees] {decide bank-suspicion/bounty} -> arc.bank-suspicion.after.bounty
+* Put the poker down, Ruth. -> END
+=== bs.press
+RUTH: They know. Somebody's cousin heard me shouting. I had thirty people at this counter in an hour, and they all wanted all of it, in coins.
+RUTH: It isn't IN there! Not all at once, it never is, that's what a bank IS! If nobody has been arrested by tonight, there will be a thousand in the morning, and by noon there's no bank, and nobody in this city gets paid.
+RUTH: So arrest him. I don't care if it was him! Let him out on Wednesday with a cake! I just need a name to put in the window.
+-> bs.hub
+
+=== bs.agrees
+@set bs_agrees
+RUTH: "Pay strangers to break in"? Have they gone completely... Oh. And then the strangers tell me how they did it. Before the other one does.
+RUTH: It's horrifying. It is the most horrifying thing that I've ever read, and I think that it would work. Why is there a trophy?
+-> bs.hub
+=== bs.agrees.fail
+RUTH: Publish the LOCK? Shall I leave them the poker as well? Shall I make up the cot?
+She hands it back between two fingers. Listen to what others say, and try her again.
+-> bs.hub
+
+=== bs.dace
+[bs_dace] -> bs.dace.again
+@set bs_dace
+DACE: I can put a man on every door, sir, two if you like, they can play cards. But whatever comes at three o'clock doesn't use a door. It comes down a wire. I can't arrest a wire. I've looked it up.
+* "Do you think that it's Hollis?" -> bs.dace.hollis
+* "Then what CAN you do?" -> bs.dace.do
+=== bs.dace.hollis
+DACE: He was there, in a mask, humming. I can nick him for that, and she'd sleep tonight. But would I swear to it in front of my mother? No, sir. I would not.
+-> END
+=== bs.dace.do
+DACE: Arrest somebody! It's what I'm for. And Hollis is the only name I've got, so there you are. It isn't my proudest bit of detecting.
+-> END
+=== bs.dace.again
+DACE: Say the word, and I'll fetch him in. I'll let him bring the owl.
+-> END
+=== bs.hollis
+[bs_hollis] -> bs.hollis.again
+@set bs_hollis
+HOLLIS: Rob it? ROB it? I have been trying to TELL somebody for three weeks! I left a note! I left four! There's a hole in the vault code that you could drive a tram through!
+HOLLIS: And I'm not the only one who's found it! Somebody comes every night, down the wire, at three. So I go and watch them try. It's fascinating! They're terrible at it, but they're getting better.
+HOLLIS: You only had to ASK me! Ask me properly, and I'll have it shut by breakfast. And could somebody tell Ruth that I hum when I'm thinking?
+-> END
+=== bs.hollis.again
+HOLLIS: Three o'clock, down the wire! Ask me properly, and bring a biscuit!
+-> END
+

@@ -6,7 +6,8 @@
 //
 // The result is trimmed to the figure's bounding box plus `padding` (a fraction
 // of the figure's height) on every side, then scaled so it is `height` px tall.
-// Usually run through scripts/cutout-characters.sh.
+// No longer used for the characters (scripts/cutout-characters.sh uses rembg's anime model
+// and scripts/trim.swift); kept for one-off cutouts of things that are not drawn figures.
 
 import CoreImage
 import Foundation

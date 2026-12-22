@@ -1,0 +1,265 @@
+# Day 3, first season. v1 dilemma: teo-bill (sign / file / question).
+# Teo argues for signing. Wren argues the tray. Dace argues the afternoon at the fort, and what
+# clause two does to a street. Hidden and kept hidden here: who else has read the bill.
+
+=== day.teo-bill.brief
+@card The first season | The boy's bill
+A boy is standing at the far end of the terrace, where Wren has put him, with a laptop under one arm and a folder pinned behind it. He has been told to wait, and he is waiting as loudly as a person can without moving.
+@v1 prompt
+WREN: Teo. He found the fault in the hall's switchboard last winter after your engineers had given it up, and he told them so. He has been here since noon.
+WREN: Six pages. I have read them. It is better drafted than most of what the council sends up, which is the awkward part.
+-> tb.brief.hub
+
+=== tb.brief.hub
+* {once} "What would you do with it?" -> tb.brief.file
+* {once} "Why is the sergeant in my arcade?" -> tb.brief.dace
+* Go and hear him. -> tb.brief.leave
+
+=== tb.brief.file
+WREN: Thank him, and mean it, and put it in the tray for the council's next sitting. That is three weeks. If it is as good as I think, it will still be good in three weeks, and it will arrive as a bill and not as a favor to a clever boy.
+WREN: A law you sign this afternoon because he caught you on the terrace is a law the next person can unsign on theirs. The council is slow. Slow is what makes a thing stick.
+[opt.papers-please/detain] WREN: And you enforced the stamp rule in the market this week, in front of forty people. I would let a month pass before you call that a mistake.
+[opt.papers-please/release] WREN: And the fish seller took her stamped card down this week on your word. I would let the market find out what that is like before you make it the whole city.
+[opt.papers-please/register] WREN: And this week you wrote a woman into a book rather than say whether the stamp rule stands. The market noticed that you did not say.
+NERVE 8: Nothing breaks in three weeks. That is the whole of her case, and it is not a small one.
+SPINE 9: The tray. Ask her how many things have ever come back out of that tray.
+-> tb.brief.hub
+
+=== tb.brief.dace
+WREN: He asked to be here. He says a boy of sixteen does not write six pages of statute by himself, and that he would rather learn who is behind it now, over tea, than later, over a charge sheet.
+WREN: I do not think he is right. I do not think he is being stupid, either. He will not come up unless you send for him.
+-> tb.brief.hub
+
+=== tb.brief.leave
+WREN: He will try to read you all six pages. Let him read you two.
+@time 10
+-> END
+
+=== tb.wren
+WREN: The tray is there if you want it. I have put a clean folder in it, so that it will not look like a refusal.
+-> END
+
+# ---------------------------------------------------------------- the terrace: Teo
+
+=== arc.teo-bill.scene
+[seen.tb.teo.open] -> tb.teo.back
+-> tb.teo.open
+
+=== tb.teo.open
+Mustard hoodie, round glasses, and under one arm a laptop that is older than he is. The folder comes out from behind it and toward you before you have quite arrived.
+TEO: Six pages. I kept it to six. The licensing rule is eleven, I counted, and it doesn't say what it means until page nine.
+TEO: You don't have to agree with it. You have to read it. I mean, you don't have to. But that's what I came for.
+TELL 8: The hands are shaking and the voice is not. He has said this aloud before, to somebody.
+-> tb.teo.hub
+
+=== tb.teo.back
+TEO: I'm still here.
+-> tb.teo.hub
+
+=== tb.teo.hub
+* {once} "Read me the part that matters." -> tb.teo.clauses
+* [heard_teo_clauses] {once} "Why does it need a court?" -> tb.teo.court
+* [heard_teo_clauses] {white fineprint 10 teo_clause4} "A notice that calls a named child a thief. That stays up until the court sits?" -> tb.teo.harm | tb.teo.harm.fail
+    + 1 [seen.tb.teo.court] He has told you why a court
+    + 1 [heard_dace_run] Dace has told you how fast a lie crosses this town
+    + 1 [seen.look.a.wall] You have read what is on the notice wall
+* [heard_teo_clauses] {once} "Why bring it to me, and not to the council?" -> tb.teo.council
+* {once} {red hearth 9 teo_lift} "How did you get here today?" -> tb.teo.lift | tb.teo.lift.fail
+    + 1 [heard_teo_clauses] You let him read first
+* [heard_dace_who] {once} "The sergeant thinks somebody put you up to this." -> tb.teo.who
+* {needs heard_teo_clauses: He came to be read. You have not let him read.} "I have decided." -> tb.decide
+* "Wait for me." -> END
+
+=== tb.teo.clauses
+He does not open the folder. He knows it.
+TEO: One. "Any person may publish any matter by any means without license, stamp or prior leave." That's the whole of clause one. I took out everything that could be bent.
+TEO: Two. "No published matter shall be removed, altered or suppressed except by order of a court, given in open session, with reasons." Open session and reasons are the bit that matters. Anybody can order things. I want them to have to say why, with people watching.
+TEO: The other four pages are definitions, so that nobody can say a wall isn't a "means".
+FINE PRINT 8: It is tight. Every clerk in the hall will hate "by any means", and none of them will find a way round it.
+COMMONS 9: Open session, with reasons. He has written the audience into the law.
+@set heard_teo_clauses
+-> tb.teo.hub
+
+=== tb.teo.court
+TEO: Because right now it's whoever is standing nearest. A sergeant. A printer. You.
+[opt.papers-please/detain] TEO: The bread board. That was a sergeant, and then it was you, inside an hour. Nobody wrote down why. I asked at the fort and they said "breach observed".
+[!opt.papers-please/detain] TEO: The bread board, this week. That could have gone the other way inside an hour, and nobody would have had to write down why.
+TEO: A court is slow and it's annoying and it has to give its reasons out loud. That's the feature.
+NERVE 9: Slow, and out loud. On the night something is burning he has given you a Thursday.
+-> tb.teo.hub
+
+=== tb.teo.harm
+He opens the folder now. Page five. One paragraph is ringed in pencil, and the question mark in the margin has been gone over several times.
+TEO: Yes. It stays up. That's clause four: "matter complained of shall remain pending hearing". I couldn't fix it. If I let anyone take a thing down "for now", then "for now" is the whole licensing rule again, through the back door.
+TEO: So somebody gets hurt for a week. I know. I wrote it knowing. I thought you ought to have to know it too before you signed, which is why it's on page five and not page nine.
+FINE PRINT: He found the hole himself, ringed it, and left it showing. The hall's own drafters would have papered it.
+HEARTH 8: A week with your child's name on a wall. He is sixteen. Nobody has ever put his child's name on a wall.
+@set teo_clause4
+@xp 12
+-> tb.teo.hub
+
+=== tb.teo.harm.fail
+TEO: That's what the court is for.
+He says it fast. He has had this argument with someone less polite than you.
+FINE PRINT: You gave him the objection he keeps an answer ready for. The real one is somewhere in those four pages of definitions.
+-> tb.teo.hub
+
+=== tb.teo.council
+TEO: I took it to the council office in the spring. A man took it and said "thank you, young man" and gave me a receipt.
+TEO: I don't want a receipt. If it's wrong, tell me where. If you say where, I'll fix it and come back. I'd honestly rather have that than "thank you".
+THRESHOLD 9: He has just told you the one answer he cannot bear, and does not know that he has.
+-> tb.teo.hub
+
+=== tb.teo.lift
+TEO: Walked.
+He hears how that sounds.
+TEO: My dad drove me. He's parked behind the fountain so nobody would see me get out of a car. He thinks that if this goes badly it's better nobody knows whose son I am.
+TEO: He read it, though. All six. He said clause two was good, and then he said "don't".
+HEARTH: Somebody is sitting in a car behind the fountain with the engine off, watching this terrace.
+@set teo_lift
+@xp 10
+-> tb.teo.hub
+
+=== tb.teo.lift.fail
+TEO: That isn't in the bill.
+HEARTH: He heard a grown-up changing the subject. He has been sixteen for a while and he knows the sound.
+-> tb.teo.hub
+
+=== tb.teo.who
+For a second he looks about twelve. Then it is gone.
+TEO: Put me up to it. Like I'm a kite.
+TEO: I wrote it. On this. Four months, and I threw two versions away. Ask me about any line. Go on. Any line.
+TEO: People have read it. That's what it's for. If that's the same as "put up to it", then everybody who ever wrote anything was put up to it by whoever they showed it to.
+TELL 9: True from the first word to the last. And when he said "people have read it", he looked at the square, not at you.
+-> tb.teo.hub
+
+# ---------------------------------------------------------------- the arcade: Dace
+
+=== tb.dace
+[seen.tb.dace.open] -> tb.dace.hub
+-> tb.dace.open
+
+=== tb.dace.open
+Dace is in the shade of the arcade with his cap under his arm, which is how he stands in buildings he does not think are his.
+[opt.papers-please/detain] DACE: Sir. She's quiet, since you'll ask. Sits very straight. Eats what she's given.
+[opt.papers-please/release] DACE: Sir. I walked the market this morning, same as ever, like I said I would. Two stamped cards fewer than last week.
+[opt.papers-please/register] DACE: Sir. I've copied her page fair for your secretary. She wanted it in ink.
+-> tb.dace.hub
+
+=== tb.dace.hub
+* {once} "You asked to be here." -> tb.dace.who
+* [heard_dace_who] {once} "What does 'questioned' mean, when you say it?" -> tb.dace.afternoon
+* {once} "Suppose I sign it. What happens on your streets?" -> tb.dace.run
+* [heard_dace_who] {once} "And if he wrote every word himself?" -> tb.dace.wrong
+* "Stay down here." -> END
+
+=== tb.dace.who
+DACE: I've read it, sir. Your secretary let me. It's good. That's my trouble with it.
+DACE: Thirty years, and every time I've met a clever boy carrying something that suits a grown man's purposes, there's been a grown man. Runners for the card schools. Lookouts. They always think it was their own idea. That's how it's done.
+DACE: I don't say he's lying. I say he mightn't know. And if somebody's using him, I'd sooner find out now, with tea, than in two years, with a charge.
+HEARSAY 8: They say the boy is out at odd hours. They say it kindly, so far.
+@set heard_dace_who
+-> tb.dace.hub
+
+=== tb.dace.afternoon
+DACE: A room at the fort, with a window. Two of mine, no uniform jackets. Who's read it, who he sees, where he goes of an evening. A cup of tea. Home by six.
+DACE: And it's written down, sir. It has to be. I don't hold with talks that aren't written down. So there'd be a folder with his name on it in the record room, and it'd be there after.
+[dace_on_register] KEYRING: The record room. On the first day he told you that his drawers do not lock.
+[!dace_on_register] KEYRING 8: A folder in a record room. Ask who holds the key to the record room.
+THREAT MODEL 9: Assume the folder outlives the afternoon, and the sergeant, and you. Folders do.
+-> tb.dace.hub
+
+=== tb.dace.run
+DACE: "Only a court may take it down." The court sits Thursdays.
+DACE: Say a card goes up on a Friday night: the bank's short, get your money out. It isn't true. By Saturday noon there's two hundred people in Bank Row, and then it's true enough. I can stand in front of the card. I can't touch it. That's his clause two.
+DACE: I'm not against people talking, sir. I'm against being the man who has to stand there and watch.
+SOAPBOX 8: We would be among the two hundred. We would not wait for Thursday to learn whether it was true.
+@set heard_dace_run
+-> tb.dace.hub
+
+=== tb.dace.wrong
+He turns the cap round in his hands, once.
+DACE: Then I've frightened a decent lad for an afternoon and put his name in a folder for nothing, and I'll be meeting his mother in the market for the next twenty years.
+DACE: I've weighed it. I'd still rather know.
+NERVE 9: He would carry that. He has carried worse. It is the boy who would carry the folder.
+-> tb.dace.hub
+
+# ---------------------------------------------------------------- the terrace: the decision
+
+=== tb.decide
+He holds the folder out. It is not quite steady. At the desk behind you Wren has uncapped a pen, because Wren does not wait to be told when a pen will be wanted.
+* {decide teo-bill/sign} -> tb.after.sign
+* {decide teo-bill/file} -> tb.after.file
+* {decide teo-bill/question} -> tb.after.question
+* Not yet. -> tb.notyet
+
+=== tb.notyet
+TEO: I can wait. I've had practice, in this building.
+-> END
+
+=== tb.after.sign
+You sign the sixth page. Then, because he is looking at the other five, you initial those.
+TEO: That's. Okay. That's it? That's law?
+WREN: It is law when I have copied it into the roll, which I am now going to do. Do not touch the ink.
+@v1 result
+[teo_clause4] TEO: Clause four's still in. The bad one. You read it and you signed anyway. I'm going to remember that you read it.
+[teo_lift] He goes down the hall stair two at a time and comes out into the square at a run. Behind the fountain, a car door opens.
+[!teo_lift] He goes down the hall stair two at a time and comes out into the square at a run.
+[opt.papers-please/detain] WREN: The stamp rule is repealed as of this line. The woman in the third cell is held under it. The magistrate sits on Thursday, and nobody has told him what he will be sitting on.
+COMMONS 8: By tonight it will be on every wall he can reach, with corrections in other hands.
+SOAPBOX 8: We paid for stamps. As of this afternoon we paid for nothing, and nobody has come to tell us.
+@time 30
+-> END
+
+=== tb.after.file
+YOU: Thank you. It will go to the council's next sitting.
+Wren takes the folder from him, gently, and puts it in the tray. She squares it against the edge.
+TEO: Right. Thank you for your time.
+@v1 result
+He has a receipt in his hand before he reaches the stair. He looks at it. Then he puts his headphones on, the way a man puts his hat on in a house he does not mean to visit again.
+[seen.tb.teo.council] THRESHOLD: He told you the one answer he could not bear. That was it, nearly word for word.
+NERVE 8: Nothing broke. The square is as it was. That is what the tray is for.
+@time 20
+-> END
+
+=== tb.after.question
+Dace comes up the stair when he is sent for, and not before. He has put his cap on.
+DACE: Teo, is it. I'm going to ask you to walk over to the fort with me. You're not in trouble. I want to hear about this in your own words.
+TEO: I just said it in my own words. To the Ruler. That's what this was.
+He looks at you, to see whether you are going to say something. Then he stops looking at you.
+@v1 result
+[teo_lift] They cross the square together, the sergeant half a pace behind. By the fountain a man gets out of a parked car and stands with one hand on its roof. He does not call out.
+[!teo_lift] They cross the square together, the sergeant half a pace behind, the way he walks beside someone he would rather not seem to be walking.
+The folder is still on your desk. Wren moves it to the tray without comment, opens the ledger at a new page, and writes a name at the top.
+KEYRING 8: Two folders now. One holds six pages he wrote. The other will hold whatever he says this afternoon. Only the second is going to be kept where people look.
+@time 30
+-> END
+
+# ---------------------------------------------------------------- the square: things to look at
+
+=== look.a.desk
+Your desk: oak, older than the hall's present roof, with a pale ring on the left where a century of rulers have put down a glass. The seal lives in a dish on your side. The ink lives on Wren's.
+-> END
+
+=== look.a.wall
+The notice wall along the east side of the square: a hundred years of paste. Council minutes, the tide table, the price of a stamp.
+SOAPBOX 8: We read this wall on our way to somewhere else. What is on it this week is what we will say we always thought.
+-> END
+
+=== look.a.fountain
+A stone basin with a stone post standing in the middle of it, which has not run in living memory. People sit on the rim all the same. It is where the square waits for things.
+HEARSAY 8: They say the last three rulers each promised to mend it. They say it the way you tell someone's age.
+-> END
+
+=== look.a.doors
+The hall doors, twice the height of a man, shut. Behind them is the chamber where the council sits, when it sits, under a roof that lets the rain in on the back benches.
+-> END
+
+=== look.a.mast
+The radio mast behind the hall: iron lattice, older than any antenna on the hill and taller than all of them. Whatever the city says to itself officially goes up that.
+SCHEMATIC 8: One mast, one transmitter, one switch. Whoever has a hand on the switch is the evening news.
+-> END
+
+=== look.a.arcade
+The arcade under your terrace, cool at any hour. Petitioners wait here because it is out of the sun. Clerks smoke here because there are petitioners to be seen ignoring.
+-> END

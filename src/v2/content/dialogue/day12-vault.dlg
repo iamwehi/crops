@@ -1,0 +1,230 @@
+# Day 12, fourth season: the last decision. v1 dilemma: bank-suspicion (guard / ask / arrest / bounty).
+# Ruth argues the guard and the arrest, as a woman who once signed for something. Dace argues
+# what men on doors can do. Hollis, if he will still speak to you, wants only to be asked.
+# The bounty is three students' idea, in Wren's keeping, and is by consent: Ruth must agree.
+# Hidden and kept hidden until v1's own results: what is actually wrong at the bank.
+
+=== day.bank-suspicion.brief
+Dusk. A letter from the bank lies on the ledger, delivered by hand, in Ruth's own writing. One line of it is underlined twice.
+@v1 prompt
+WREN: She wrote it herself. She does not trust the typewriter this week.
+WREN: And there is this. Three students at the polytechnic left it with the porter a fortnight ago, addressed to "whoever decides about the bank". I kept it. It is the only letter this season that asks for nothing.
+@item bounty-proposal The students' proposal
+WREN: It says: publish the program that runs the vault, offer a reward to whoever first finds a fault in it, and pay the reward in public.
+[locked.bank-suspicion/bounty] WREN: It supposes that there is something here that could be published, and people here who could read it. I do not believe there is either.
+-> bs.brief.hub
+
+=== bs.brief.hub
+* {once} "What would you do?" -> bs.brief.cost
+* {once} "Hollis, robbing a bank?" -> bs.brief.hollis
+* Go to Bank Row. -> bs.brief.leave
+
+=== bs.brief.cost
+WREN: Station the police. It takes an hour. It offends nobody, and the manager sleeps. If he is a thief he is stopped at the door. If he is not, nothing has been lost but shoe leather.
+NERVE 8: Uniforms at a door are a thing people can see. On the night before a run on a bank, that counts for a good deal.
+-> bs.brief.hub
+
+=== bs.brief.hollis
+[flag.audited_railway] WREN: He chalks what he finds on walls. It would be the first thing he had ever kept to himself.
+[flag.secret_code] WREN: He does have one locked room now. People who have one locked room sometimes come to want another.
+[flag.hollis_angry] WREN: He has his reasons to dislike this office. I had not thought that he disliked banks.
+[!visited.bank-roof] WREN: I do not know. A man who reads what is not his to read may be a thief or may be a nuisance, and from the street the two look alike.
+[visited.bank-roof] WREN: I do not know. You have been up on that roof yourself, and will have your own opinion of what you saw there.
+-> bs.brief.hub
+
+=== bs.brief.leave
+WREN: The Sergeant is already there, in the street. She sent for him before she wrote to you.
+@time 25
+-> END
+
+# ---------------------------------------------------------------- the counter: Ruth
+
+=== arc.bank-suspicion.scene
+[seen.bs.ruth.open] -> bs.ruth.back
+-> bs.ruth.open
+
+=== bs.ruth.open
+The bank after hours. The day's customers have gone from the arcade, and only one lamp is lit, at the counter. Ruth has her clipboard flat on the counter with both hands on it.
+RUTH: I am not a fanciful woman. I should like that understood before I say anything else.
+RUTH: He has been seen at the service door. He has been seen on the roof stair. He has been seen at the basement grating, on his knees, with a torch.
+RUTH: And somebody tries our passwords at three in the morning. The night log is full of it.
+[flag.camera_grid] RUTH: And now I have him on your own cameras. Three nights. The service door.
+RUTH: He says that he reads code. Why would anybody read a bank's code, unless?
+-> bs.ruth.hub
+
+=== bs.ruth.back
+RUTH: The vault closes at six. It is past six.
+-> bs.ruth.hub
+
+=== bs.ruth.hub
+* {once} "What do you want done?" -> bs.ruth.want
+* {once} "What are you most afraid of?" -> bs.ruth.sign
+* [has.bounty-proposal] {white fineprint 9 ruth_agrees} {arc bank-suspicion} "Read this. Three students wrote it." -> bs.ruth.bounty | bs.ruth.bounty.fail
+    + 2 [has.bounty-proposal] It is in your hand, and it asks her for nothing
+    + 1 [heard_ruth_sign] She has told you what she is afraid of having signed
+    + 1 [heard_ruth_want] She has said whose money is in the vault
+    + 1 [heard_dace_doors] Dace has told you what his men can stand in front of
+    + 1 [flag.open_payments] She has opened her books to this city once already
+    + 1 [flag.audited_railway] The railway's faults were found on a wall, by anybody
+* {needs heard_dace_doors: The Sergeant is in the street, looking at the doors. He has an hour's worth of answer. Hear it.} "I have decided." -> bs.decide
+* "A moment." -> END
+
+=== bs.ruth.want
+RUTH: Police on every door, tonight. And him arrested before he tries it. Afterwards is of no use to my depositors.
+RUTH: There are eleven thousand accounts in that vault. It is not my money. It is the fish seller's instalments, and the harbor's wages on a Thursday night.
+@set heard_ruth_want
+-> bs.ruth.hub
+
+=== bs.ruth.sign
+RUTH: That I knew.
+RUTH: That it is all in a letter, in my hand, with a date on it, that I knew, and I did nothing, and my name is in the vault register for that night.
+RUTH: Nine years ago I signed for something, and forty families paid for my signature. I do not sign for things now unless I can see all four corners of them.
+TELL 8: She is holding the clipboard so tightly that the paper has bowed.
+@set heard_ruth_sign
+-> bs.ruth.hub
+
+=== bs.ruth.bounty
+She reads it at the counter, standing. Then she puts on the other glasses and reads it again.
+RUTH: They want me to hang the workings of my vault up in the street, and pay strangers to find out what is the matter with it.
+RUTH: They say that if there is a hole, it is there whether I publish or not. That the only question is who finds it first, and whether he tells me.
+She is silent for as long as it takes the lamp to need trimming.
+RUTH: I cannot fault the arithmetic. I have just tried.
+RUTH: The reward comes from the city, and not from my depositors. And I want it in writing that you ordered it. I am horrified. I should like that minuted.
+[locked.bank-suspicion/bounty] RUTH: And having said all that, I must tell you that I cannot. The program is not mine to publish. I have never seen it. It comes from the tower in a sealed box, and it goes back in one.
+FINE PRINT: She read it for the clause that would let her say no, and did not find it.
+@set ruth_agrees
+@xp 12
+-> bs.ruth.hub
+
+=== bs.ruth.bounty.fail
+RUTH: Students.
+She hands it back by one corner.
+RUTH: I have a vault to mind, not a seminar.
+-> bs.ruth.hub
+
+# ---------------------------------------------------------------- the street: Dace
+
+=== bs.dace
+[seen.bs.dace.open] -> bs.dace.hub
+-> bs.dace.open
+
+=== bs.dace.open
+Dace is in the street outside the bank with his thumbs in his belt, looking at the building one door at a time.
+[flag.police_powers] He has a ring of keys on his belt now that you heard before you saw him. There are more boots in the next street than one sergeant needs.
+[flag.audited_police] He has the logbook under his arm, with a pencil in it. He has plainly decided that it goes where he goes.
+DACE: I can have men here inside the hour. Front, service, and the grating.
+-> bs.dace.hub
+
+=== bs.dace.hub
+* {once} "Will that stop it?" -> bs.dace.doors
+* {once} "And arresting him?" -> bs.dace.arrest
+* "Sergeant." -> END
+
+=== bs.dace.doors
+DACE: It will stop a man walking in, and nine robberies in ten are a man walking in. If she is right about him, that is enough. He is seventy. He is not coming through the wall.
+DACE: And the knocking at her machine at three in the morning is somebody at a keyboard. If it is him, from tonight he does it with a constable at his elbow. If it is not him, I should like to know what he wants on his knees at her grating.
+THREAT MODEL 8: Assume a thief who needs a door. Tonight he has none. It is a sum the Sergeant knows how to do, and he has done it properly.
+@set heard_dace_doors
+-> bs.dace.hub
+
+=== bs.dace.arrest
+DACE: On her complaint, I can. It would hold for a week.
+[flag.police_powers] DACE: I don't need more than a complaint, these days.
+[!flag.police_powers] DACE: It is thin: a complaint and three sightings. I have held men on less and been right.
+DACE: And a week is the use of it. If the knocking stops on the night he is in my cell, we know. If it goes on, we know that too, and he has had seven dull suppers at the city's expense.
+DACE: She has asked. It is your say.
+-> bs.dace.hub
+
+# ---------------------------------------------------------------- the stair: Hollis
+
+=== bs.hollis
+[seen.bs.hollis.open] -> bs.hollis.hub
+-> bs.hollis.open
+
+=== bs.hollis.open
+Hollis is at the foot of the roof stair with his laptop bag on his shoulder, eating bread out of his pocket, and not standing still to do it.
+HOLLIS: Is this about the vault? Then say that it is about the vault. I have stood here three evenings while people looked at me and said good evening.
+-> bs.hollis.hub
+
+=== bs.hollis.hub
+* {once} "Ruth believes that you mean to rob her bank." -> bs.hollis.rob
+* {once} "What are you doing here after hours?" -> bs.hollis.ask
+* "Stay where you are." -> END
+
+=== bs.hollis.rob
+The bread stops halfway.
+HOLLIS: Rob it? Of what? I have forty pounds. I should not know what to do with forty-one.
+HOLLIS: She set the guard on me. Twice. I went to the counter like a customer, in a clean collar, and she set the guard on me.
+-> bs.hollis.hub
+
+=== bs.hollis.ask
+HOLLIS: Ask me that properly. Not on a staircase, with a policeman in earshot and her behind her counter. Ask me in front of her, as the Ruler, and I will answer the pair of you. With drawings.
+[!visited.bank-roof] HOLLIS: I do not explain myself on staircases. I did that once, to a railway.
+[visited.bank-roof] HOLLIS: You came up to the roof, and I give you that. One man on a roof at one in the morning has not been asked. He has been overheard.
+TELL 8: He wants a room and an audience before he will say a word. An honest man might. So might a man who has his story ready.
+@set heard_hollis_ready
+-> bs.hollis.hub
+
+# ---------------------------------------------------------------- the counter: the decision
+
+=== bs.decide
+Ruth has the vault register open at tonight's page. The line for the manager's signature is empty.
+@v1 clues
+RUTH: Well?
+* {decide bank-suspicion/guard} -> bs.after.guard
+* {decide bank-suspicion/ask} -> bs.after.ask
+* {decide bank-suspicion/arrest} -> bs.after.arrest
+* {needs ruth_agrees: The bank is hers to open. Three students have asked, and nobody has yet put their letter into her hand.} {decide bank-suspicion/bounty} -> bs.after.bounty
+* Not yet. -> bs.notyet
+
+=== bs.notyet
+RUTH: I shall be here until it is decided. I have told my sister not to keep supper.
+-> END
+
+=== bs.after.guard
+DACE: Inside the hour.
+@v1 result
+It takes forty minutes: two men at the front, where the street can see them, and one each for the service door, the grating and, at Ruth's particular request, the roof stair.
+Ruth signs the register, blots it, and for the first time this month puts on her coat before nine.
+[heard_dace_doors] THREAT MODEL: Men on doors stop men at doors. He said so himself, in the street, counting them.
+[heard_hollis_ready] An old man at the foot of the stair is asked, politely, to move along. He goes, with his bag on his shoulder.
+NERVE 8: Two uniforms under the lamps of Bank Row, and three more where the lamps do not reach. The fish seller looks up at them on her way home, and is glad.
+@time 30
+-> END
+
+=== bs.after.ask
+You have him fetched in off the stair. He comes with bread in one hand and the laptop bag in the other, and Ruth takes a step back behind her counter.
+YOU: Mr Hollis. What have you been doing at this bank?
+@v1 result
+He draws it for her on the back of a paying-in slip. She watches the pencil. She says nothing whatever until he has finished. Then she asks him to draw it again, more slowly, and he does.
+[heard_ruth_sign] RUTH: I should have asked. I had a guard on him, and I never asked.
+[heard_dace_doors] Dace, in the doorway, puts his watch away. Nobody has needed his hour.
+COMMONS 8: He had been trying to tell somebody for weeks. All it took was one question, put in front of her.
+NERVE 8: One question, and it happened to be the right man. Put to the wrong one, it would have shown a thief the Ruler's hand an hour before dark.
+@time 30
+-> END
+
+=== bs.after.arrest
+DACE: On her complaint, then. I'll go myself.
+@fade
+@v1 result
+Ruth signs the vault register with a steady hand. Then, because she is Ruth, she takes the night logs home with her under her arm.
+[heard_hollis_ready] TELL: "Ask me in front of her." Nobody did. He was holding it out when they took him by the elbow.
+[heard_dace_doors] Dace writes it up himself, slowly, and leaves the line marked "grounds" until last.
+NERVE 8: Bank Row is told that a man has been taken up. Bank Row sleeps, and so does she.
+@time 30
+-> END
+
+=== bs.after.bounty
+RUTH: Minuted. Against my advice, and minuted.
+She signs the order under your name. Her signature is smaller than usual.
+@fade
+The workings of the vault are pasted up along Bank Row, sheet after sheet, with a figure at the head of the first one. By noon there are students sitting on the pavement with their backs against the bank, reading.
+@v1 result
+Ruth pays the reward herself, at the counter, in front of a queue, and makes the student sign for it in the ledger that used to be a clipboard.
+[heard_ruth_sign] RUTH: I can see all four corners of it now. I did not enjoy being shown them.
+[heard_hollis_ready] At the foot of the roof stair Hollis reads the winning entry, and snorts, and is seen to nod.
+COMMONS 8: Two days. It was there for anybody. It needed only somebody who was allowed to look.
+THREAT MODEL 8: For two days the workings of a vault hung in the street. A student read them to the end first. Nobody can tell you who read them second.
+@time 30
+-> END

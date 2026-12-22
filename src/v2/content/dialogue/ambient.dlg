@@ -1,0 +1,445 @@
+# What people say when the day's matter is not theirs, the Old Fort's things to look at, and
+# the frame of the walkaway. A resident's line follows v1's flags (docs/bible.md, section 3)
+# and ends with v1's own status line for that person. Nothing here argues a case.
+
+# ================================================================ residents
+
+=== amb.dace
+The charge desk. Dace is writing, in a square hand, with the lamp pulled close.
+[flag.noor_detained & act == 1] DACE: Third cell. She has had her soup. She thanked the lad who brought it.
+[!(flag.noor_detained & act == 1)] DACE: Sir. Nothing here that will not keep.
+-> END
+
+=== amb.ruth
+Ruth is behind the counter, with her glasses on their chain and the clipboard squared to the edge of the counter.
+[flag.open_payments] Half the counters have their shutters down. She is going through a table of fees with a ruler.
+[flag.open_payments] RUTH: Half my fees. I have stopped saying it aloud. It frightens the tellers.
+[!flag.open_payments & flag.noor_unbanked] RUTH: Eleven boxes. I have had the form reprinted with the eleventh in bolder type. It seemed only fair.
+[!flag.open_payments & !flag.noor_unbanked] RUTH: If it is official I shall need it in writing. If it is not, good afternoon.
+-> END
+
+=== amb.vale
+[flag.open_gov_software] -> amb.vale.dark
+[flag.vendor_lockin] -> amb.vale.green
+Vale stands at the foot of the glass tower with his hat in his hand, as a man stands outside his own office to take the air.
+VALE: Good day. I do not believe that we have any business today. I look forward to when we do.
+-> END
+
+=== amb.vale.dark
+Half the tower is dark. Vale is at its door with a folder and a list, ticking things off.
+VALE: I am winding up our affairs here correctly. It can be done badly. I have seen it done badly.
+-> END
+
+=== amb.vale.green
+The tower is lit on every floor. Vale is at its door, and he raises his hat one inch.
+VALE: Everything is in order. If anything were not, you would have had it from me in writing before you had it from anybody else.
+-> END
+
+=== amb.dunya
+[flag.noor_deported] -> amb.dunya.gone
+[flag.noor_detained & act == 1] -> amb.dunya.thursday
+Dunya is at the upper end of the market with a tray of onions and an eye on everybody's business.
+DUNYA: Onions? No. Then you have come to look. Look. It is free.
+-> END
+
+=== amb.dunya.gone
+Dunya is sweeping a stair that is not hers.
+DUNYA: You will not find her here. You know where she is better than I do.
+-> END
+
+=== amb.dunya.thursday
+Dunya has two children's coats over her arm.
+DUNYA: They are at my table. Thursday, the Sergeant says. I have told them Thursday.
+-> END
+
+=== amb.noor
+[flag.noor_detained & act == 1] -> amb.noor.cell
+[flag.noor_hired] -> amb.noor.desk
+-> amb.noor.stall
+
+=== amb.noor.cell
+The third cell. She sits very straight on the bench with her hands in her lap, and looks at you as people look at a clock.
+THRESHOLD 8: She has not asked you for anything. She is not going to begin now.
+-> END
+
+=== amb.noor.desk
+Her desk is inside, at the first window under the arcade, and has ink on it. She has come out to the top of the steps for the air. She still wears the apron. The city pass that goes with the desk is in its pocket, to keep it out of the ink.
+NOOR: Not now. A clerk cannot get into the land register, and for once that is my fault. I find I rather like it.
+-> END
+
+# Reached by knocking: look.b.door sends the Ruler here while she keeps indoors.
+=== amb.noor.door
+[flag.noor_whistleblower] The green door is ajar. There is a letter on the table behind her with a lawyer's crest on it.
+[flag.noor_whistleblower] NOOR: If you are from a newspaper, you are the tallest one so far.
+[!flag.noor_whistleblower & flag.noor_detained] The green door opens the length of its chain. Then it closes again.
+[!flag.noor_whistleblower & !flag.noor_detained] The green door opens a hand's width.
+[!flag.noor_whistleblower & !flag.noor_detained] NOOR: Everything is fine. Thank you for coming.
+-> END
+
+=== amb.noor.stall
+NOOR: The long loaves are gone. There is one round one left, and it is a good one.
+[flag.noor_unbanked] NOOR: Coins, please. I have nowhere to put anything else.
+-> END
+
+=== amb.stallholders
+[flag.migrant_registry] -> amb.stallholders.van
+[stat.prosperity <= 40] -> amb.stallholders.thin
+Three of them have left their stalls in one another's keeping and are standing in the road, settling what ice ought to cost.
+FISHSELLER: You're in the road and so are we. Somebody ought to be at a stall, and it won't be me until this is settled.
+-> END
+
+=== amb.stallholders.van
+The three of them are standing where they can all have their backs to the gray van at the corner. It takes some arranging.
+STALLHOLDER: We've stopped looking at it. You'll have noticed.
+-> END
+
+=== amb.stallholders.thin
+They have pulled the stalls in closer together, so that the gaps do not show from the stair.
+BAKER: Half a tray. I bake what I can sell, and what I can sell is half a tray.
+-> END
+
+=== amb.shoppers
+Two women with their shopping, and a child who has been promised something and is keeping count.
+[flag.camera_grid] WOMAN: A lovely morning.
+[flag.camera_grid] She says it upward, to the mast, and then says nothing else.
+[flag.open_payments & !flag.camera_grid] The child is watching the blue lantern, and jumps each time it blinks.
+[!flag.camera_grid & !flag.open_payments] WOMAN: If you are the queue, the end of it is behind me.
+-> END
+
+=== amb.teo
+The roof with the antennas.
+[flag.teo_confessed | flag.teo_caught] -> amb.teo.after
+[flag.teo_betrayed] -> amb.teo.betrayed
+[flag.teo_followed] -> amb.teo.followed
+[flag.teo_questioned] -> amb.teo.questioned
+[flag.teo_heard] -> amb.teo.heard
+-> amb.teo.plain
+
+=== amb.teo.after
+He is in the same hoodie as last week and, by the look of it, as last night. He looks as if he had not slept.
+TEO: I'm fine. Everybody asks. I'm fine.
+-> END
+
+=== amb.teo.betrayed
+The laptop is shut under his arm, and it stays shut. He sees you, and goes on with what he was not doing. You are not going to be shown what it is.
+-> END
+
+=== amb.teo.followed
+He looks down at the street before he looks at you.
+-> END
+
+=== amb.teo.questioned
+His hood is down and one hand is in the pouch of it. The other keeps the laptop shut against his ribs.
+TEO: Excellency.
+That is all of it. He has never called you anything before.
+-> END
+
+=== amb.teo.heard
+There is chalk on both his sleeves.
+TEO: The signal reaches the fish market now. Go and stand by the scales and try it.
+-> END
+
+=== amb.teo.plain
+His headphones are round his neck, and he is polite to you.
+[flag.teo_listened] TEO: I changed clause three. After what you said. A bit.
+[!flag.teo_listened] TEO: Mind the cable.
+-> END
+
+=== amb.brandt
+[flag.brandt_arrested | flag.brandt_exposed] -> amb.brandt.cell
+[flag.brandt_deal] -> amb.brandt.sash
+[flag.opaque_laws] -> amb.brandt.law
+[flag.plain_laws] -> amb.brandt.pen
+[flag.censor_office] -> amb.brandt.quiet
+[opt.brandt-elections/elections] -> amb.brandt.stolen
+Brandt is on the hall steps with his hands clasped behind him and his watch chain catching the light, ready to greet by name anyone who comes within reach.
+BRANDT: Ah! Come to listen? No? You will. They all do in the end.
+-> END
+
+=== amb.brandt.cell
+The first cell. He has folded his coat for a pillow.
+[flag.brandt_exposed] He is writing, on his knee, with a pencil the turnkey has sharpened for him.
+[flag.brandt_exposed] BRANDT: My memoirs. You are in chapter nine. I have been fair to you, which is more than I intended.
+[!flag.brandt_exposed] BRANDT: No charge, no judge, no date. I have asked the Sergeant which law I am held under. He is a truthful man. He said he would find out.
+-> END
+
+=== amb.brandt.sash
+The Minister of Works wears his sash over the same coat. He is inspecting a drain.
+BRANDT: A disgrace. I said so for twenty years from the steps. Now I find that I must say it to myself.
+-> END
+
+=== amb.brandt.law
+He carries the green-taped book under his arm, as a man carries a hymnal.
+BRANDT: Somebody asked me this morning what page ninety means. I told him. It is a pleasure to be asked.
+-> END
+
+=== amb.brandt.pen
+There is red ink on his cuff, and on the thumb he keeps tucked behind his back.
+BRANDT: Twelve pages. A postcard. Go on, ask me what it means. Anybody can tell you. That is the tragedy of it.
+-> END
+
+=== amb.brandt.quiet
+There are no posters. He is standing where he always stands and, for once, saying nothing. He watches you the whole way across.
+BRANDT: Good day to you.
+He has learned to say that in a low voice. It does not suit him.
+-> END
+
+=== amb.brandt.stolen
+The card in his breast pocket says STOLEN. Fewer people stop on the steps than did last month, and he greets every one of them by name.
+BRANDT: Four hundred. Remember the number. I do.
+-> END
+
+=== amb.hollis
+[flag.camera_grid] -> amb.hollis.pass
+[flag.cameras_refused] -> amb.hollis.pieces
+[flag.secret_code] -> amb.hollis.keys
+[flag.hollis_angry & !flag.hollis_heard] -> amb.hollis.angry
+The balcony over the yard. Hollis is doing three things at once, and talking to a fourth.
+HOLLIS: Hold this. No. The other end. Good. You may go.
+-> END
+
+=== amb.hollis.pass
+He has a pass now. It is pinned to the same coat, among the other things pinned to it. He is polishing a glass eye with his cuff.
+HOLLIS: Two hundred and six corners. Ask it where anything is. Go on. Ask it.
+-> END
+
+=== amb.hollis.pieces
+The brass owl is in pieces on the balcony, sorted by size.
+HOLLIS: It worked. I should like that remembered by somebody.
+-> END
+
+=== amb.hollis.keys
+There are keys on his belt that were not there before, and he has his hand over them.
+HOLLIS: It runs. Don't ask me how. I mean that precisely. You are not to ask me how.
+-> END
+
+=== amb.hollis.angry
+He does not stop working when you come up the stairs.
+HOLLIS: Castellan has a certificate for that as well, I expect.
+-> END
+
+# ================================================================ the Old Fort: things to look at
+
+=== look.e.charge
+The charge desk: a lamp that is never put out, a ledger with a ribbon in it, and a brass bell. Nobody rings the bell. Dace is always here.
+-> END
+
+=== look.e.cells
+Three cells cut into the old powder magazine. Each has a bench, a bucket, and a blanket folded square. The bars are older than the city's flag.
+HEARTH 8: Somebody folds those blankets every morning, whether or not anybody has slept under them.
+-> END
+
+=== look.e.records
+The record room. Paper in boxes, by year, to the spring of the vault. The oldest boxes are labeled in a hand that nobody now can read.
+FINE PRINT 8: Everything in this room was urgent once.
+-> END
+
+=== look.e.iron
+An iron door, studded, with a lock the size of a loaf. It leads down to what used to be the powder store. The key hangs on a nail beside it, in plain sight.
+KEYRING 8: It hangs where everybody can see it, and so everybody would see it gone. He thought about that.
+-> END
+
+=== look.e.board
+The board by the gate: a lost dog, a found bicycle, and the hours of the magistrate, which are Thursdays.
+-> END
+
+=== look.e.well
+The fort's well, with a new rope on it. A garrison drank from it for two hundred years. The constables rinse their cups in it now.
+-> END
+
+# ================================================================ the walkaway
+
+=== walkaway.start
+@portrait none
+@light 23
+@go a desk
+Night. The lamp on your desk is lit, and the one on the balustrade. Wren has gone home and left her corner of the terrace squared away. The ledger lies open at a page that is not finished.
+@v1 death
+The lamp burns down in its own time. In the morning somebody else trims it.
+@set ruler_gone
+@fade
+@light 8
+@go a desk
+@portrait wren
+@card Morning | Someone else is at the desk
+Wren arrives at her hour and knocks twice, as she has every morning for nineteen years. Somebody says "come in", and it is not your voice. She comes in, and opens the ledger at a clean page.
+@v1 successor
+-> walkaway.legacy
+
+=== walkaway.legacy
+@card What they inherit |
+The old pages are still in the ledger. Wren turns back through them, one decree to a leaf, and reads each of them out in the voice she uses for inventories.
+@v1 legacy
+@portrait none
+[flag.bug_bounty] -> walkaway.bank
+[flag.vault_hole & !flag.hollis_arrested & !flag.bank_fixed] -> walkaway.bank
+-> walkaway.years
+
+# What the last decree did to the bank is only ever seen from here.
+=== walkaway.bank
+@go c arcade
+@light 17
+Bank Row, the week the last page was signed.
+@look bug_bounty
+@look bank_guard
+-> walkaway.years
+
+# v1's catastrophe, where it happens. Each is shown in two places: first what was turned
+# against the city, then what held, and what the city did not have.
+=== walkaway.years
+@portrait none
+@fade
+@years
+@cracks
+[cat.rebellion] -> years.rebellion
+[cat.war] -> years.war
+[cat.great-breach] -> years.breach
+[cat.red-river] -> years.river
+[cat.bank-run] -> years.bankrun
+-> years.ironward
+
+=== years.rebellion
+@light 4.5
+@go d crossing
+@v1 catastrophe
+The Harbor Yard, an hour before it is light.
+@look cat_rebellion
+@v1 turned
+@fade
+@light 9
+@go a crowd
+The Assembly Square, once it is light.
+@look cat_rebellion
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.war
+@light 18.3
+@go d crossing
+@v1 catastrophe
+The Harbor Yard, the evening the ships are sighted.
+@look cat_war
+@v1 turned
+@fade
+@light 9
+@go b street
+The Market, a week into the rationing.
+@look cat_war
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.breach
+@light 7.5
+@go c street
+@v1 catastrophe
+Bank Row, the morning after.
+@look cat_breach
+@v1 turned
+@fade
+@light 9
+@go a steps
+The Assembly Square, the same morning.
+@look cat_breach
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.river
+@light 15.5
+@go b street
+@v1 catastrophe
+The Market, the week the river turns.
+@look cat_river
+@v1 turned
+@fade
+@light 17.5
+@go a crowd
+The Assembly Square, toward evening.
+@look cat_river
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.bankrun
+@light 12.5
+@go c arcade
+@v1 catastrophe
+Bank Row, at noon.
+@look cat_bankrun
+@v1 turned
+@fade
+@go b street
+The Market, the same hour.
+@look cat_bankrun
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.ironward
+@light 8
+@go a crowd
+@v1 catastrophe
+The Assembly Square, the morning after the count.
+@look cat_ironward
+@v1 turned
+@fade
+@light 10.5
+@go e well
+The Old Fort, the same week.
+@look cat_ironward
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== walkaway.people
+@card What became of them |
+@home teo b roof
+@portrait teo
+[!successor.teo] Antenna Hill.
+[successor.teo] The desk on the terrace, which is his now.
+@v1 epilogue teo
+@home noor b door
+@portrait noor
+[flag.noor_hired] The arcade of the Assembly Square.
+[!flag.noor_hired] The stair by the bread stall.
+@v1 epilogue noor
+@home brandt a steps
+@portrait brandt
+[successor.brandt] The desk on the terrace, which is his now.
+[!successor.brandt & flag.brandt_arrested & !flag.brandt_exposed] The Old Fort, the first cell.
+[!successor.brandt & flag.brandt_exposed] The Assembly Square, some years after the cell.
+[!successor.brandt & !flag.brandt_arrested & !flag.brandt_exposed] The steps of the hall.
+@v1 epilogue brandt
+@home hollis d yard
+@portrait hollis
+[successor.hollis] The desk on the terrace, which is his now.
+[!successor.hollis & flag.hollis_arrested] The Harbor Yard, a year after the cell.
+[!successor.hollis & !flag.hollis_arrested] The Harbor Yard.
+@v1 epilogue hollis
+@home ruth c counter
+@portrait ruth
+Bank Row.
+@v1 epilogue ruth
+@home dace e charge
+@portrait dace
+[!successor.dace] The Old Fort.
+[successor.dace] The desk on the terrace, which is his now.
+@v1 epilogue dace
+-> walkaway.verdict
+
+=== walkaway.verdict
+@portrait none
+@go a desk
+@light 6
+First light in the Square. The desk, the ledger, the lamp, and whoever has them now.
+@v1 verdict
+@v1 numbers
+-> END

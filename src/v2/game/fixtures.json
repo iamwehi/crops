@@ -1,0 +1,424 @@
+{
+ "summary": {
+  "runs": 102,
+  "combos": 92,
+  "persons": 11,
+  "deaths": 4,
+  "epilogueLines": 41,
+  "options": 44,
+  "scenes": 51,
+  "reports": 8,
+  "statusLines": 36,
+  "factors": 78
+ },
+ "runs": [
+  {
+   "seed": 7,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 17,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 17,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign rigged teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign refuse teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 17,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk sensors teo-roof bank-roof home arrest grant arrest"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 2,
+   "choices": "detain file elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain file elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 17,
+   "choices": "detain file elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged arrest"
+  },
+  {
+   "seed": 15,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 2,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home talk build teo-roof bank-roof home deal simplify guard"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign refuse teo-roof noor-street home secretly decline pass freight-yard noor-street home talk build teo-roof bank-roof home deal simplify guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged arrest"
+  },
+  {
+   "seed": 15,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain file elections teo-roof noor-street home secretly decline plain freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "release open-payments file refuse teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 7,
+   "choices": "release open-payments file refuse teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain file elections teo-roof noor-street home secretly decline plain freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged arrest"
+  },
+  {
+   "seed": 15,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home trial grant guard"
+  },
+  {
+   "seed": 4,
+   "choices": "release back-ruth sign refuse teo-roof noor-street home audit publish comment freight-yard noor-street home talk sensors teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 7,
+   "choices": "release open-payments file refuse teo-roof noor-street home audit publish pass freight-yard noor-street home talk sensors teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant arrest"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home messages refuse teo-roof bank-roof home punish grant arrest"
+  },
+  {
+   "seed": 17,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport plain freight-yard noor-street home talk refuse teo-roof bank-roof home deal grant arrest"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home secretly deport pass freight-yard noor-street home messages refuse teo-roof bank-roof home punish simplify arrest"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 17,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home certificate deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest grant guard"
+  },
+  {
+   "seed": 15,
+   "choices": "detain file elections teo-roof noor-street home audit hear plain freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 2,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport comment freight-yard noor-street home messages refuse teo-roof bank-roof home punish simplify guard"
+  },
+  {
+   "seed": 5,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain file elections teo-roof noor-street home audit hear plain freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 15,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial logged ask"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial logged bounty"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport comment freight-yard noor-street home talk sensors teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 7,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk build teo-roof bank-roof home arrest logged ask"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest simplify ask"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 17,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 15,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk build teo-roof bank-roof home deal logged ask"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal simplify ask"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 5,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport pass freight-yard noor-street home talk build teo-roof bank-roof home deal logged guard"
+  },
+  {
+   "seed": 15,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify ask"
+  },
+  {
+   "seed": 1,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged guard"
+  },
+  {
+   "seed": 2,
+   "choices": "release back-ruth file elections teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "release back-ruth file elections teo-roof noor-street home audit publish pass freight-yard noor-street home follow sensors teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 5,
+   "choices": "detain file elections teo-roof noor-street home secretly decline plain freight-yard noor-street home follow refuse teo-roof bank-roof home trial logged arrest"
+  },
+  {
+   "seed": 4,
+   "choices": "detain file elections teo-roof noor-street home audit deport comment freight-yard noor-street home follow sensors teo-roof bank-roof home trial simplify guard"
+  },
+  {
+   "seed": 15,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant ask"
+  },
+  {
+   "seed": 1,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  {
+   "seed": 2,
+   "choices": "detain sign elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk sensors teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk sensors teo-roof bank-roof home deal grant guard"
+  },
+  {
+   "seed": 17,
+   "choices": "detain sign elections teo-roof noor-street home audit hear pass freight-yard noor-street home talk refuse teo-roof bank-roof home arrest logged guard"
+  },
+  {
+   "seed": 4,
+   "choices": "detain sign elections teo-roof noor-street home audit deport plain freight-yard noor-street home talk sensors teo-roof bank-roof home trial grant guard"
+  },
+  {
+   "seed": 3823187955,
+   "choices": "register open-payments question rigged noor-street freight-yard home audit hire pass bank castellan-tower home follow refuse teo-roof noor-street home deal grant ask"
+  },
+  {
+   "seed": 3205226212,
+   "choices": "register back-ruth question rigged teo-roof bank home audit pay-castellan pass noor-street teo-roof home messages build noor-street bank home arrest simplify ask"
+  },
+  {
+   "seed": 1860630193,
+   "choices": "release order sign rigged police home audit pay-castellan plain noor-street teo-roof home messages refuse noor-street police home trial simplify bounty"
+  },
+  {
+   "seed": 4285228882,
+   "choices": "register open-payments question rigged dock-street police home certificate hire plain bank dock-street home talk build bank-roof dock-street home arrest simplify bounty"
+  },
+  {
+   "seed": 1301973315,
+   "choices": "register open-payments file elections bank dock-street home secretly pay-castellan plain castellan-tower teo-roof home follow refuse dock-street police home deal grant bounty"
+  },
+  {
+   "seed": 2087994922,
+   "choices": "detain sign refuse dock-street police home certificate decline pass noor-street dock-street home messages refuse noor-street bank home arrest grant arrest"
+  },
+  {
+   "seed": 2085793071,
+   "choices": "release back-ruth sign elections home secretly pay-castellan pass dock-street noor-street home follow build police bank home arrest grant ask"
+  },
+  {
+   "seed": 3267250818,
+   "choices": "register open-payments file refuse teo-roof freight-yard home secretly hire pass castellan-tower noor-street home messages refuse dock-street police home arrest logged ask"
+  },
+  {
+   "seed": 1808719263,
+   "choices": "detain file rigged teo-roof freight-yard home audit deport plain teo-roof bank home talk refuse noor-street teo-roof home trial simplify ask"
+  },
+  {
+   "seed": 839590977,
+   "choices": "register open-payments file rigged dock-street freight-yard home certificate publish plain freight-yard noor-street home talk sensors dock-street bank-roof home deal logged bounty"
+  }
+ ]
+}

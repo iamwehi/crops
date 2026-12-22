@@ -62,6 +62,13 @@ export interface Arc {
   options: Option[];
   /** For arc variants: this version is used only when all of these hold. */
   requires?: Requirement[];
+  /**
+   * The arc is dropped from the act if all of these hold after an earlier
+   * decision in the same act (variants are fixed when the act begins, so they
+   * cannot react to that). E.g. nobody asks for Noor's bank account while she
+   * is in a cell.
+   */
+  skipIf?: Requirement[];
 }
 
 /**
@@ -167,7 +174,13 @@ export interface Successor {
   axis?: Axis;
   summary: string;
   /** Who it is and what they do; first matching entry wins (last should have no `when`). */
-  people: Array<{ when?: Requirement; name: string; text: string }>;
+  people: Array<{
+    when?: Requirement;
+    name: string;
+    text: string;
+    /** Story flags that hold once this person rules (e.g. Brandt in the chair cannot rebel against it). */
+    setsFlags?: string[];
+  }>;
 }
 
 export interface Epilogue {

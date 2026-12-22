@@ -105,6 +105,7 @@ export function makeStory(c: StoryContent): Story {
       checkOption(`Option "${arc.id}/${o.id}"`, o, flags);
     }
     checkReqs(`Arc "${arc.id}"`, arc.requires, flags, false);
+    checkReqs(`Arc "${arc.id}" skipIf`, arc.skipIf, flags, false);
   }
 
   const used = new Set<string>();
@@ -143,7 +144,13 @@ export function makeStory(c: StoryContent): Story {
   for (const id of SUCCESSOR_IDS) if (!successorById.has(id)) fail(`Missing successor "${id}"`);
   for (const s of c.successors) {
     if (!s.people.length || s.people[s.people.length - 1]?.when) fail(`Successor "${s.id}" needs a final entry without "when"`);
-    for (const p of s.people) checkReqs(`Successor "${s.id}"`, p.when ? [p.when] : [], flags, false);
+    for (const p of s.people) {
+      checkReqs(`Successor "${s.id}"`, p.when ? [p.when] : [], flags, false);
+      for (const f of p.setsFlags ?? []) {
+        if (!(f in flags)) fail(`Successor "${s.id}": unknown flag "${f}"`);
+        if (flags[f]?.kind !== 'story') fail(`Successor "${s.id}": a successor can only set story flags, not "${f}"`);
+      }
+    }
   }
   for (const e of c.epilogues) {
     if (!characterById.has(e.character)) fail(`Epilogue for unknown character "${e.character}"`);

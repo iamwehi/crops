@@ -5,7 +5,7 @@ import { CATASTROPHE_FX, PRESENCE_FLAGS, stageView } from './model';
 
 const story = loadStory();
 const CROPS_PATH = ['release', 'open-payments', 'sign', 'elections', 'audit', 'publish', 'comment', 'talk', 'sensors', 'trial', 'simplify', 'ask'];
-const CONTROL_PATH = ['detain', 'back-ruth', 'question', 'rigged', 'certificate', 'deport', 'pass', 'messages', 'build', 'punish', 'grant', 'arrest'];
+const CONTROL_PATH = ['detain', 'question', 'rigged', 'certificate', 'deport', 'pass', 'messages', 'build', 'punish', 'grant', 'arrest'];
 
 describe('stage view', () => {
   it('every catastrophe has a look', () => {

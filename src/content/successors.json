@@ -34,13 +34,13 @@
     "people": [
       {
         "when": {
-          "noneOf": [
-            "brandt_arrested",
-            "brandt_exposed"
-          ]
+          "flag": "brandt_deal"
         },
         "name": "Councillor Brandt",
-        "text": "Brandt finally gets the chair he always wanted. He keeps your licenses, your airwaves and your decrees, and the city hears only what Brandt says it should."
+        "text": "Brandt finally gets the chair he always wanted. He keeps your licenses, your airwaves and your decrees, and the city hears only what Brandt says it should.",
+        "setsFlags": [
+          "brandt_rules"
+        ]
       },
       {
         "name": "The Censor General",
@@ -103,7 +103,8 @@
           "anyFlag": [
             "teo_heard",
             "teo_trusts_you"
-          ]
+          ],
+          "noFlag": "teo_punished"
         },
         "name": "Teo",
         "text": "Years later the city chooses Teo. He runs it the way you left it: open, readable and hard to abuse. Mostly, he fixes bugs."
@@ -121,13 +122,13 @@
     "people": [
       {
         "when": {
-          "noneOf": [
-            "brandt_arrested",
-            "brandt_exposed"
-          ]
+          "flag": "brandt_deal"
         },
         "name": "Councillor Brandt",
-        "text": "Brandt takes the chair. He is no tyrant, but he finds the few levers you left behind and pulls each of them once, to see what happens."
+        "text": "Brandt takes the chair. He is no tyrant, but he finds the few levers you left behind and pulls each of them once, to see what happens.",
+        "setsFlags": [
+          "brandt_rules"
+        ]
       },
       {
         "name": "An ambitious minister",

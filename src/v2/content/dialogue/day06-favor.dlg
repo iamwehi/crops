@@ -1,0 +1,266 @@
+# Day 6, second season, when Noor was held on day 1. v1 dilemma: castellan-favor (deport / hear / decline).
+# Vale and Wren argue the boat and what the discount pays for. Dace argues that she has served
+# her week and a vendor is not a court. Noor, through a chained door, is the only way to "hear":
+# that option is by consent, behind a white check that can always be made certain.
+# Hidden and kept hidden until v1's own result: what she found.
+
+=== day.castellan-favor.brief
+Morning. On the open ledger lies a card, cream, engraved: Castellan Systems.
+@v1 prompt
+WREN: He has put a number on it. One fifth off the contract, for three years. I did the sum twice, because I did not believe it the first time. It is the roof of the harbor school, the new pumps, and the clerks' winter coal, with something over.
+WREN: Sergeant Dace is under the arcade. I did not send for him. He heard that a boat was being discussed and came up from the fort on his own time.
+-> cf.brief.hub
+
+=== cf.brief.hub
+* {once} "What would you do?" -> cf.brief.cost
+* {once} "Where is she now?" -> cf.brief.where
+* {once} "He says theft." -> cf.brief.theft
+* Have Mr Vale brought up. -> cf.brief.leave
+
+=== cf.brief.cost
+WREN: She has no papers. If she comes before the magistrate a second time he will, sooner or later, put her on a boat, and the city will get nothing for it. Mr Vale is offering to pay us for a boat we may send anyway.
+WREN: I do not like it. You asked what I would do, and not what I like.
+WREN: I should also want to know why a company gives up that much money over one baker. I would not let wanting to know cost us the roof.
+SPINE 9: She told you which part she dislikes, and then argued it properly anyway. That is not handling. That is a secretary.
+-> cf.brief.hub
+
+=== cf.brief.where
+WREN: At home. Above the market, the stair by the bread stall. The magistrate gave her the week the Sergeant asked for, and she served it. The door has been on the chain since.
+[visited.walk-1/noor-street] WREN: The neighbor had the children that week. You know more about that than I do.
+-> cf.brief.hub
+
+=== cf.brief.theft
+WREN: That is Mr Vale's word. No complaint has been laid at the fort. I asked this morning.
+FINE PRINT 8: An accusation that nobody has written down, attached to an offer that somebody has.
+-> cf.brief.hub
+
+=== cf.brief.leave
+WREN: I will be at my table with the sum. I can show it to you whenever you like.
+@time 10
+-> END
+
+=== cf.wren
+WREN: The roof, the pumps and the coal. I am not arguing with you. I am telling you what is in the column.
+-> END
+
+# ---------------------------------------------------------------- the loggia: Vale
+
+=== arc.castellan-favor.scene
+[seen.cf.vale.open] -> cf.vale.back
+-> cf.vale.open
+
+=== cf.vale.open
+Vale stands by your desk in the dark suit, with a single sheet of paper on top of the folder. He has not opened the folder. Whatever this is, it fits on one page.
+VALE: Good morning. I shall be brief. I have been asked to be.
+[opt.railway-audit/audit] VALE: I should say first that this has nothing to do with the suit over the railway. I was told to say so. It is also true.
+-> cf.vale.hub
+
+=== cf.vale.back
+VALE: I am at your disposal.
+-> cf.vale.hub
+
+=== cf.vale.hub
+* {once} "What did she take?" -> cf.vale.theft
+* {once} "And the discount." -> cf.vale.number
+* [heard_vale_theft] {red threshold 9 vale_notold} "That is a great deal of money for one baker." -> cf.vale.why | cf.vale.why.fail
+    + 1 [seen.cf.brief.cost] Wren has wondered the same thing
+    + 1 [visited.walk-1/noor-street] A neighbor once told you why she was sent away
+    + 1 [vale_cap] You have made him show you a clause before
+* {once} "And if I decline?" -> cf.vale.decline
+* {once} "She has two children." -> cf.vale.kids
+* {needs heard_dace_week: Dace walked up from the fort on his own time to say something. Hear what.} "I have decided." -> cf.decide
+* "Wait here, Mr Vale." -> END
+
+=== cf.vale.theft
+VALE: I am instructed to say: source code, the property of Castellan Systems, removed by her when her employment ended.
+VALE: I have not been shown what, or how much. I asked.
+@set heard_vale_theft
+-> cf.vale.hub
+
+=== cf.vale.number
+VALE: One fifth, for three years, beginning in the month she leaves. It is written here.
+VALE: It does not depend on a hearing, or on a verdict. Only on the boat.
+FINE PRINT 8: Castellan is not paying for a judgment. It is paying for a departure.
+-> cf.vale.hub
+
+=== cf.vale.why
+VALE: It is. I said so, in the tower, on Tuesday. I was told that the figure had been approved and that my opinion of it had not been asked for.
+VALE: I can tell you that the instruction did not come to me from the department that deals with theft.
+He stops there, and lets you see him stop.
+VALE: That is all I know. It is rather more than I was sent to say.
+THRESHOLD: He has gone exactly one sentence past his instructions, and he has marked the place.
+@set vale_notold
+@xp 12
+-> cf.vale.hub
+
+=== cf.vale.why.fail
+VALE: Castellan takes the security of its property very seriously.
+It is a sentence with nothing behind it, and he says it like a man reading the number off a ticket.
+-> cf.vale.hub
+
+=== cf.vale.decline
+VALE: Then you go on paying what you pay now, and I report that you declined. Nothing follows from it. I would not have carried a threat up your steps, and I was not given one to carry.
+-> cf.vale.hub
+
+=== cf.vale.kids
+VALE: Two. They would go with her. The offer was silent about them, so I asked. Castellan will pay the passage for all three, and a month's keep at the other end.
+VALE: I had that added. It is the only line on the sheet that is mine.
+HEARTH 8: He went and asked for a month's keep for two children he has never seen. Then he carried the sheet up here all the same.
+@set heard_vale_kids
+-> cf.vale.hub
+
+# ---------------------------------------------------------------- the arcade: Dace
+
+=== cf.dace
+[seen.cf.dace.open] -> cf.dace.hub
+-> cf.dace.open
+
+=== cf.dace.open
+Dace is under the arcade with his cap under his arm, which is how he stands when nobody has ordered him to be anywhere.
+DACE: Sir. I'm not on duty. I'd like that known. I don't want it said I was sent.
+-> cf.dace.hub
+
+=== cf.dace.hub
+* {once} "You arrested her yourself." -> cf.dace.arrest
+* {once} "Castellan says she is a thief." -> cf.dace.week
+* {once} "What did you make of her, that week?" -> cf.dace.cell
+* "Thank you, Sergeant." -> END
+
+=== cf.dace.arrest
+DACE: I did. For a board with no license. I'd do it again, it was the rule.
+DACE: She had her morning in front of the magistrate. She got the week. She did the week. Then I opened the door myself and she walked out of it. That's the law finished with her, sir. That's what finished means.
+-> cf.dace.hub
+
+=== cf.dace.week
+DACE: Then there's a desk at the fort with a form on it, and it's the same form for Castellan as for a man who's lost a bicycle. Nobody's filled it in. I looked.
+DACE: What they've done instead is come up here with money. I can't put a woman on a boat for cash. I don't see why a company can.
+DACE: A week in my cells is supposed to mean something. It means you've paid. If she can be sent off afterwards for something else, on nobody's oath, then what did I lock her up for?
+NERVE 8: He wants his own arrest to have been the end of it. He would put a great deal on that.
+@set heard_dace_week
+-> cf.dace.hub
+
+=== cf.dace.cell
+DACE: Didn't ask for anything. Asked what day it was, once. Asked if the children knew where she was. I said the neighbor had them. She said thank you, as if I'd passed her the salt.
+[visited.walk-1/police] DACE: You saw her. Third cell. Sat like that the whole seven days.
+-> cf.dace.hub
+
+# ---------------------------------------------------------------- the loggia: the decision
+
+=== cf.decide
+Vale has laid the sheet on your desk and taken one step back from it.
+@v1 clues
+* {decide castellan-favor/deport} -> cf.after.deport
+* {decide castellan-favor/decline} -> cf.after.decline
+* [!noor_willing] Go down to the market and hear her side first. -> cf.go
+* [noor_willing] Go back down. She is waiting for an answer. -> cf.go
+* Not yet. -> END
+
+=== cf.go
+VALE: By all means. I shall wait. I am good at it.
+@fade
+@go b door
+@time 20
+-> cf.noor
+
+# ---------------------------------------------------------------- the market: Noor's door
+
+=== cf.noor
+[noor_willing] -> cf.noor.willing
+[seen.cf.noor.open] -> cf.noor.hub
+-> cf.noor.open
+
+=== cf.noor.open
+The stair by the bread stall. Her door is green, and it opens the length of a chain: one eye, and a slice of orange headscarf. Lower down there is a second eye, much younger, until a hand removes it.
+NOOR: No.
+She does not shut the door. That is the whole of your welcome.
+-> cf.noor.hub
+
+=== cf.noor.hub
+* {once} "I had you in a cell. I have not come to pretend otherwise." -> cf.noor.owned
+* {once} "Castellan has asked me to put you on a boat." -> cf.noor.told
+* [cf_told] {white hearth 9 noor_side} {arc castellan-favor} "Tell me your side of it. I will hear it." -> cf.noor.agrees | cf.noor.refuses
+    + 2 [cf_owned] You said the cell first, before she could
+    + 1 [cf_told] You told her straight what Castellan has asked
+    + 1 [heard_dace_week] Dace says she has paid, and will say it to anyone
+    + 1 [heard_vale_theft] You can tell her exactly what she is accused of
+    + 1 [vale_notold] Even the envoy does not think this is about theft
+    + 1 [visited.walk-1/noor-street] You sat in the neighbor's kitchen the week she was held
+* Leave her be. -> END
+
+=== cf.noor.owned
+NOOR: Seven days. I counted them on the wall, like in a story. Then I rubbed it off again. My son would have been ashamed of it.
+NOOR: Say what you came for.
+@set cf_owned
+-> cf.noor.hub
+
+=== cf.noor.told
+For a while there is only the chain, and the smell of an oven that has been lit.
+NOOR: For how much?
+[seen.cf.vale.number] YOU: A fifth of the contract. Three years.
+[seen.cf.vale.number] NOOR: So much. I did not know I was so expensive.
+[!seen.cf.vale.number] YOU: A great deal.
+[!seen.cf.vale.number] NOOR: You do not know the number. You came down here before you knew the number. I will remember that, one way or the other.
+@set cf_told
+-> cf.noor.hub
+
+=== cf.noor.refuses
+NOOR: You would hear it. And then? You heard the Sergeant too, in the market, and I went up the hill with him.
+The door closes as far as the chain's slack allows. She has still not shut it.
+THRESHOLD: It is hers not to say. That may change if you bring her more than one sentence.
+-> cf.noor.hub
+
+=== cf.noor.agrees
+NOOR: They do not want me on a boat for what I took. I took nothing. I do not even have my own certificates. They want me on a boat for what I found.
+NOOR: I will show you. Not like this, through a door, to one person. That is how it went the last time: I told one person, in an office, and the week after I had no desk.
+NOOR: If you say that it will be read out, to everybody, with my name on it, then I will fetch it. If not, go back up the hill and take your fifth. I will not think worse of you than I already do.
+HEARTH 8: A chair scrapes behind her. Somebody small was told to stay at the table, and very nearly has.
+@set noor_willing
+@xp 12
+-> cf.noor.willing
+
+=== cf.noor.willing
+NOOR: Well?
+* {decide castellan-favor/hear} -> cf.after.hear
+* "I need to think." -> cf.noor.think
+
+=== cf.noor.think
+NOOR: Think on the stair. It is free, and nobody will move you on.
+-> END
+
+# ---------------------------------------------------------------- aftermaths
+
+=== cf.after.hear
+The chain comes off. She does not ask you in. She goes to the oven, the one nobody ever came to inspect, and from behind its loose brick she takes a flat biscuit tin.
+NOOR: I do not trust you. I should like that written down as well.
+@fade
+@v1 result
+In the Square the next morning Vale reads the notice wall from the first sheet to the last, with his hat in his hand. Then he folds his single page in four and puts it in an inside pocket.
+VALE: I shall report that the city declined. I do not think I shall be asked for more detail than that.
+[heard_dace_week] Dace reads it too, slowly, with a finger. He stops at her name, at the bottom, and nods at it once, the way he nods at a signed form.
+[vale_notold] THRESHOLD: Not the department that deals with theft. Now you know which department it was.
+KEYRING 8: The city's offices run this morning on something that everybody has now been told how to open.
+@time 30
+-> END
+
+=== cf.after.deport
+VALE: Friday. The harbor office will send up the tickets. I am obliged to you.
+He picks up the sheet. It has your initials on it now, and he waits for the ink before he folds it.
+[heard_dace_week] DACE: I'll take them down to the quay myself. I'll not have it done by my lads. They locked her up for a board. They can go on thinking that was the end of it.
+@fade
+@v1 result
+Wren enters the saving in the ledger, in the column for the harbor school. Her hand is exactly as neat as on every other line of the page.
+[heard_vale_kids] HEARTH: Passage for three and a month's keep at the other end. It was the only line on the sheet that was his.
+[vale_notold] THRESHOLD: It was never about theft. You did not find out what it was about. Nobody on this side of the water is going to tell you now.
+NERVE 8: The roof, the pumps and the coal. The slates go on before the rains.
+@time 30
+-> END
+
+=== cf.after.decline
+VALE: I shall report it.
+@v1 result
+He had been smiling, very slightly, all morning. You only see that he was now that he has stopped.
+[heard_dace_week] Dace puts his cap back on and squares it. He does not thank you. He looks like a man whose arithmetic has come out.
+WREN: Full price, then. I will tell the school that it is the buckets again this winter.
+[noor_willing] THRESHOLD: She offered to fetch something if you would have it read out. You have neither sent her away nor asked her for it. It stays wherever she keeps it.
+@time 30
+-> END

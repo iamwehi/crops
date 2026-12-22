@@ -1,0 +1,270 @@
+# Day 7, second season. v1 dilemma: brandt-law (pass / plain / comment).
+# Brandt argues his own law, and it answers a real need. Ruth, who must apply it at a counter,
+# argues for one a citizen can read. Teo argues the month on the wall; Wren states it if he
+# will not speak to you. Hidden and kept hidden: what Dock Street is for.
+
+=== day.brandt-law.brief
+The law is on your desk where it lay when you fell asleep on it: four hundred pages in green tape. Wren's paper flags stop at page 212. Yours, in another color, go on to the end.
+@v1 prompt
+WREN: You finished it. I looked for your pencil on the last page. I reached two hundred and twelve, and I was reading with a ruler.
+WREN: The Councillor is in the hall and has brought nobody with him, which is new. The manager of the bank is under the arcade with a copy of her own, open.
+[!flag.teo_questioned] WREN: And the boy with the bill is sitting on the steps. Nobody sent for him either.
+-> bl.brief.hub
+
+=== bl.brief.hub
+* {once} "What does passing it buy?" -> bl.brief.buys
+* {once} "What is wrong with it?" -> bl.brief.wrong
+* {once} "Is there a third course?" -> bl.brief.month
+* Have the Councillor shown in. -> bl.brief.leave
+
+=== bl.brief.buys
+WREN: Quiet. He has said, in the hearing of two of my clerks, that his people would be grateful.
+[opt.brandt-elections/refuse] WREN: Since you refused him his election his meetings have moved down to the docks and have stopped being about votes. A grateful Councillor is one with something to hold up in that room.
+[opt.brandt-elections/elections] WREN: He lost by four hundred and has not stopped saying "stolen". A law with his name on it would give him something else to say.
+[flag.censor_office] WREN: He cannot put up a poster in this city. He can still put up a law.
+WREN: And the thing is needed. There are forty ordinances about wires and machines, and no two of them agree. Somebody had to write this. He is the one who did.
+-> bl.brief.hub
+
+=== bl.brief.wrong
+WREN: Nothing that I can find. That is the difficulty. I cannot find what is right with it either.
+WREN: After page two hundred I could not have told you what I am permitted to do on a Tuesday. I have run this office for nineteen years.
+FINE PRINT 8: She did not say that it is wrong. She said that she cannot tell. For a statute, that may come to the same thing.
+-> bl.brief.hub
+
+=== bl.brief.month
+WREN: The clerks call it "the month". You post all of it, and anyone may write in. It costs the printing, a month of four clerks reading letters, and whatever the Councillor's people choose to do with a month.
+[flag.censor_office] WREN: I should add that it would be read out over stations which you control. I would not believe a word of it myself.
+[!flag.censor_office] WREN: It has been done once before, for the drains. We had nine hundred letters. Eleven of them were about drains.
+-> bl.brief.hub
+
+=== bl.brief.leave
+WREN: I have left my flags in. You may find them useful, up to the point where I stopped.
+@time 10
+-> END
+
+=== bl.wren
+WREN: He has brought nobody. That is either confidence or a courtesy. I have not decided which.
+-> END
+
+# ---------------------------------------------------------------- the loggia: Brandt
+
+=== arc.brandt-law.scene
+[seen.bl.brandt.open] -> bl.brandt.back
+-> bl.brandt.open
+
+=== bl.brandt.open
+Brandt has not sat down. He stands at the balustrade and takes up a good deal of the air round him, with one hand flat on the green tape, like a man who has brought a dog and is vouching for it.
+[opt.brandt-elections/elections & !flag.censor_office] The card in his breast pocket says STOLEN, in type that his own printer set.
+[flag.censor_office] He wears no card, and he keeps his voice down. He has learned to do that in the last few months, and it does not suit him.
+BRANDT: You read it. Don't tell me, I can see it. You've the look. Nobody has had that look but me. How far?
+YOU: To the end.
+BRANDT: Then there are two of us in the world. Well. I've had worse company.
+-> bl.brandt.hub
+
+=== bl.brandt.back
+BRANDT: Still two of us. Go on.
+-> bl.brandt.hub
+
+=== bl.brandt.hub
+* {once} "Why four hundred pages?" -> bl.brandt.why
+* {once} "What does 'grateful' mean?" -> bl.brandt.grateful
+* [seen.bl.brandt.grateful] {red tell 9 brandt_carry} "And if you go back to them with nothing?" -> bl.brandt.nothing | bl.brandt.nothing.fail
+    + 1 [brandt_lose] You have watched him afraid of a laugh before
+    + 1 [seen.bl.brief.buys] Wren has told you where his meetings went
+    + 1 [visited.walk-1/dock-street] You stood at the back of one
+* {white fineprint 10 law_authority} "Page three. And page three hundred and eighty-eight." -> bl.brandt.authority | bl.brandt.authority.fail
+    + 1 [heard_ruth_page] Ruth has shown you how one sentence of it reads at a counter
+    + 1 [seen.bl.brief.wrong] Wren told you where she lost the thread
+    + 1 [seen.bl.brandt.why] He has told you what the book is for
+    + 1 [seen.bl.teo.forum] Somebody on the forums found the first crack in twenty minutes
+* [heard_ruth_page] {once} "Ruth cannot apply page 212 at a counter." -> bl.brandt.counter
+* [seen.bl.teo.forum | seen.bl.brief.month] {once} "A month on the wall, for anyone to answer." -> bl.brandt.month
+* {needs heard_ruth_page: A woman has stood under your arcade for an hour holding four hundred pages open at one of them. Ask her which.} "I have decided." -> bl.decide
+* "Excuse me a moment, Councillor." -> END
+
+=== bl.brandt.why
+BRANDT: Because every page of it is a place where somebody got hurt in the gap.
+BRANDT: The ticket machine on the harbor tram that ate a docker's week of wages, and four offices each proved to him it wasn't theirs. The widow on Tanner's Row whose pension went to a dead man for a year, because two lists never spoke to each other. I have a drawer of those. They bring them to me. They have stopped bringing them to you. Did you know that?
+BRANDT: Forty ordinances, and not one of them answers. Mine answers. One authority, one book.
+HEARSAY 8: They say he keeps that drawer. They say he has answered every letter in it by hand.
+-> bl.brandt.hub
+
+=== bl.brandt.grateful
+BRANDT: It means they go home.
+BRANDT: I have a room full of people I made promises to. I can walk back into it with a law in my hand and say, there, we wrote the rules. Or I can walk back with nothing. I'd rather the first.
+BRANDT: That is no threat. I'm telling you what I am able to carry.
+SOAPBOX 8: We know what it is to face a room with empty hands. He is not inventing that part.
+@set heard_brandt_grateful
+-> bl.brandt.hub
+
+=== bl.brandt.nothing
+He takes his hand off the book. He looks at it there by itself.
+BRANDT: Then I'm a fat man who talks. They have younger men for the other thing.
+BRANDT: I'd like to go on being the one they listen to. For their sake as much as mine. Believe that or don't.
+TELL: He did not look at you for any of that. He looked at the door, as a man looks at weather.
+@set brandt_carry
+@xp 12
+-> bl.brandt.hub
+
+=== bl.brandt.nothing.fail
+BRANDT: With nothing? I have never gone anywhere with nothing. Ask my tailor.
+He laughs, and the laugh fills the loggia and closes the subject.
+-> bl.brandt.hub
+
+=== bl.brandt.authority
+Page three, definitions: "'the Authority' means the Council in session."
+Page three hundred and eighty-eight, the ninth schedule: "'the Authority' includes such person as the Authority may by order designate."
+BRANDT: Yes. Good. You did read it.
+BRANDT: Somebody must be able to act on a Sunday. When the telephone exchange floods you do not convene a council. I wrote that page after the flood year, and I'd write it again.
+YOU: Who is designated?
+BRANDT: Whoever the Council trusts. This year, I'd hope, me. You, if you want it. That is the point of it. One of us can always be found.
+FINE PRINT: The book answers every question in the city with a name. It leaves the name to be filled in later.
+@doctrine whole-thing
+@set law_authority
+@xp 12
+-> bl.brandt.hub
+
+=== bl.brandt.authority.fail
+You turn to page three. There was another page that mattered. It is somewhere in the back third, and the back third is a hundred and thirty pages long.
+BRANDT: Take your time. I did. Two years.
+-> bl.brandt.hub
+
+=== bl.brandt.counter
+BRANDT: Ruth is a good woman and she wants a rule that will fit on a card. So do I. The world does not fit on a card.
+BRANDT: When a case comes up, she asks. There'll be an office for it, with a door and a bell. That is not a hole in the law. That is the service.
+BRANDT: I have read the twelve-page laws. A clerk can read one in a morning, and a clever man can drive a cart through it by lunch. Those are what I am replacing.
+-> bl.brandt.hub
+
+=== bl.brandt.month
+BRANDT: And who answers? People with time. Cranks, schoolboys, and Castellan's lawyers, who will have a month to find the page that suits them.
+BRANDT: The docker who lost his wages hasn't got a month. He has me.
+[flag.censor_office] BRANDT: And on whose wall? Over your stations? I know what your stations do with my name.
+SPINE 9: He does not want it read by people he cannot answer one at a time. He would not put it that way himself.
+-> bl.brandt.hub
+
+# ---------------------------------------------------------------- the arcade: Ruth
+
+=== bl.ruth
+[seen.bl.ruth.open] -> bl.ruth.hub
+-> bl.ruth.open
+
+=== bl.ruth.open
+Ruth stands under the arcade with a copy of the law open on her clipboard, and a pencil laid in the page like a thermometer.
+RUTH: I have come away in working hours. I should like that understood. The counter is not short.
+-> bl.ruth.hub
+
+=== bl.ruth.hub
+* {once} "Which page?" -> bl.ruth.page
+* [heard_ruth_page] {once} "What would you have instead?" -> bl.ruth.plain
+* [heard_ruth_page] {once} "He will call it sabotage." -> bl.ruth.sabotage
+* "Thank you." -> END
+
+=== bl.ruth.page
+RUTH: Two hundred and twelve. "An account may be suspended where the pattern of its use is inconsistent with digital order." That is the whole of the sentence.
+RUTH: I have forty tellers. On the morning this passes, one of them will have a customer in front of her and that sentence in her hand, and she will have to decide what a pattern is.
+RUTH: I asked the Councillor what it means. He was very kind about it. He said: ask me when it comes up.
+RUTH: I do not want to ask when it comes up. I want to know now. Then, when I have done it, the rule did it and I did not.
+TELL 8: She holds the clipboard exactly as she held it the day she refused a baker an account. The difference is that today she has not been given the eleven boxes.
+@set heard_ruth_page
+-> bl.ruth.hub
+
+=== bl.ruth.plain
+RUTH: Something I can pin up beside the till. If a customer cannot read why I have said no, then I have not said no. I have only refused her, and those are different things. I have had occasion to learn it.
+[flag.noor_unbanked] RUTH: You will remember the occasion. I could at least show her each of the boxes.
+RUTH: It will be short, and it will have holes in it. I would rather have a hole that I can see.
+-> bl.ruth.hub
+
+=== bl.ruth.sabotage
+RUTH: He will. He has worked on it for two years. I would not like it either, if it were mine.
+RUTH: I do not think he is a wicked man. I think he has never stood at a counter.
+-> bl.ruth.hub
+
+# ---------------------------------------------------------------- the steps: Teo
+
+=== bl.teo
+[seen.bl.teo.open] -> bl.teo.hub
+-> bl.teo.open
+
+=== bl.teo.open
+Teo is on the hall steps with the laptop shut on his knees.
+[flag.teo_heard] There is chalk on both his sleeves, and he is grinning before you reach him.
+[flag.teo_heard] TEO: You read it? All of it? Okay. Respect. I got to sixty.
+[!flag.teo_heard] His headphones are round his neck. He stands up, which he did not do the last time.
+[!flag.teo_heard] TEO: I read some of it. Sixty pages. At least somebody is reading his.
+-> bl.teo.hub
+
+=== bl.teo.hub
+* {once} "What would you do with it?" -> bl.teo.forum
+* {once} "Do you know the Councillor?" -> bl.teo.brandt
+* "Mind the steps." -> END
+
+=== bl.teo.forum
+TEO: Put it up. The whole thing. Four hundred pages is forty people doing ten each. That's one evening.
+TEO: Somebody on the forums already found out that "device" means one thing in chapter two and another thing in chapter nine. It took her twenty minutes. She's a nurse.
+TEO: Give it a month. You'll get a thousand stupid comments. I'll write some of them. And you'll get three that fix it.
+[flag.censor_office] TEO: Except you can't, can you. It would have to go out over your own stations, and nobody would believe any of it. I wouldn't.
+COMMONS 8: Forty readers and one evening. He has done the division. He has not counted how many of the forty will turn up.
+-> bl.teo.hub
+
+=== bl.teo.brandt
+TEO: Everybody knows him.
+He looks at the fountain for a while.
+TEO: He answers letters. That's more than most people. He answers letters.
+THRESHOLD 8: There is a longer answer than that, and it is his to keep.
+-> bl.teo.hub
+
+# ---------------------------------------------------------------- the loggia: the decision
+
+=== bl.decide
+Brandt has put both hands on the green tape now.
+@v1 clues
+BRANDT: Well? There are only the two of us who can say what it means. So say.
+* {decide brandt-law/pass} -> bl.after.pass
+* {decide brandt-law/plain} -> bl.after.plain
+* {decide brandt-law/comment} -> bl.after.comment
+* Not yet. -> bl.notyet
+
+=== bl.notyet
+BRANDT: It took me two years. You may have until the end of the week.
+-> END
+
+=== bl.after.pass
+He does not cheer. He lets out a breath that he has apparently been holding since the first chapter, and puts out his hand across the desk, and it is warm and enormous.
+BRANDT: You'll not regret it. And if you do, come and ask me what it means.
+@fade
+By evening there are lanterns in the Square and a band that knows two tunes.
+@v1 result
+[heard_ruth_page] Under the arcade Ruth closes her copy on the pencil. She writes one line on the clipboard: the address of the Councillor's office, for when it comes up.
+[law_authority] FINE PRINT: The ninth schedule, page three hundred and eighty-eight. The name is still to be filled in. There are two people who know where the blank is.
+[brandt_carry] TELL: He has something in his hand to carry back into that room. He looked like a man who has been let off.
+NERVE 8: The band, the lanterns, and nobody on the hall steps with a grievance. The Square has not been this easy since spring.
+@time 30
+-> END
+
+=== bl.after.plain
+BRANDT: Any citizen. Any citizen cannot read a tram timetable! You are asking me to write the sea on a postcard.
+He stands. The chair comes a little way with him and then lets go.
+BRANDT: That is sabotage. I shall call it that, in every room that I am let into.
+@fade
+Weeks. A red pen behind a large ear. Drafts come up from the hall with whole chapters crossed through in a hand that presses hard.
+@v1 result
+[heard_ruth_page] Ruth pins all twelve pages beside the first till. A customer reads page four while he waits, and asks her a question about it, and she is able to answer.
+[law_authority] FINE PRINT: "The Authority means the Council in session." It is a single line now, and it has no ninth schedule to come back and amend it.
+[brandt_carry] TELL: He went back down to that room with twelve pages, and you made him cut them himself. You do not know what he told them.
+HEARSAY 8: They say on Dock Street that you tore up two years of a man's work because a bank manager found it hard.
+@time 30
+-> END
+
+=== bl.after.comment
+BRANDT: A month. For anybody with a stamp and an opinion.
+BRANDT: Very well. Then I shall read every one of them. Do not imagine I won't.
+@fade
+A month. Sacks in the corridor. Four clerks with letter knives. The wall in the Square is papered to the height a tall man can reach, and somebody has put a ladder against it.
+@v1 result
+Brandt reads them. He was telling the truth. He reads them standing at the wall with a red pen, snorting, and now and then he goes quiet and copies something into his cuff.
+[seen.bl.teo.forum] The matter of "device", chapter two against chapter nine, is letter number six. It is signed by a nurse on the fever ward, who apologizes for her handwriting.
+[law_authority] FINE PRINT: Forty-one separate letters found the ninth schedule. None of them liked it.
+[brandt_carry] TELL: A month is a long time to stand in front of that room saying "they are still reading it".
+COMMONS 8: Most of the letters were confused. The clerks kept a second tray for the others, and the second tray was not empty.
+@time 30
+-> END

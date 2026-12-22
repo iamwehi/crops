@@ -50,5 +50,6 @@
   "vault_hole": { "label": "The vault hole is still open", "kind": "story" },
   "brandt_arrested": { "label": "Brandt was arrested", "kind": "story" },
   "brandt_exposed": { "label": "Brandt was tried in public", "kind": "story" },
-  "brandt_deal": { "label": "Brandt has a deal", "kind": "story" }
+  "brandt_deal": { "label": "Brandt has a deal", "kind": "story" },
+  "brandt_rules": { "label": "Brandt holds the chair", "kind": "story" }
 }

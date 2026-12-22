@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CROPS · screenshot harness</title>
+    <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      body { margin: 0; padding: 16px; background: #14110f; color: #e9dfcf; font: 14px/1.4 system-ui, sans-serif; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      #status { color: #d9a95b; margin: 0 0 12px; }
+      #stage { display: block; position: fixed; left: -4000px; top: 0; }
+      table { border-collapse: collapse; }
+      th, td { vertical-align: top; padding: 4px; text-align: left; font-weight: 400; }
+      th.row { width: 190px; }
+      th.row small { max-height: 150px; overflow: auto; }
+      th.row b { display: block; font-weight: 600; }
+      small { display: block; color: #a89a86; font-size: 11px; }
+      td { position: relative; }
+      td img, img.ref { display: block; width: 276px; height: auto; border: 1px solid #332b24; cursor: zoom-in; }
+      img.ref { cursor: default; opacity: 0.9; }
+      td i { position: absolute; right: 8px; top: 8px; font: 600 11px system-ui; background: #000a; padding: 1px 4px; border-radius: 3px; }
+      td i.low { background: #b3261e; }
+      #big { position: fixed; inset: 0; background: #000d; display: grid; place-items: center; cursor: zoom-out; }
+      #big[hidden] { display: none; }
+      #big img { max-width: 96vw; max-height: 96vh; }
+    </style>
+  </head>
+  <body>
+    <h1>Every location in every world state</h1>
+    <p id="status">Starting…</p>
+    <canvas id="stage"></canvas>
+    <table id="sheet"></table>
+    <div id="big" hidden><img alt="" /></div>
+    <script type="module" src="/src/v2/tools/harness.ts"></script>
+  </body>
+</html>

@@ -10,7 +10,8 @@
 # - An image with "city" in its name becomes src/assets/backdrop/city.webp,
 #   the painted background of the stage.
 #
-# Needs macOS 14+ (Vision does the cutout) and cwebp (brew install webp).
+# Needs rembg (pip install 'rembg[cli]'; the isnet-anime model does the cutout), macOS for
+# the Swift helpers, and cwebp (brew install webp).
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)

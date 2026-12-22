@@ -1,0 +1,237 @@
+# Day 8, third season. v1 dilemma: teo-parents (talk / messages / follow).
+# Ines argues for reading everything, as a mother who has always read everything. Pau argues
+# for asking the boy, and is afraid of that too. Dace argues one car and three nights.
+# Hidden and kept hidden: where Teo goes, and why. v1's own results say what each choice finds.
+
+=== day.teo-parents.brief
+@card The third season | Teo's parents
+@v1 act
+Dusk. By the balustrade two people are standing as people stand in a doctor's corridor: upright, close together, not touching the stone.
+@v1 prompt
+WREN: They have been there since the offices closed. Ines keeps the books for a chandler on the quay. Pau drives a harbor crane. They are not people who come to this building, and they have come straight from work to do it.
+-> tp.brief.hub
+
+=== tp.brief.hub
+* {once} "They have heard we have ways. Have we?" -> tp.brief.ways
+* {once} "What would you do?" -> tp.brief.cost
+* [flag.informant_files] {once} "Dace keeps a file on the boy." -> tp.brief.file
+* Have them brought up. -> tp.brief.leave
+
+=== tp.brief.ways
+[locked.teo-parents/messages] WREN: They have heard wrong, as it happens. Nobody can read this city's messages. This office cannot, and the Sergeant cannot. I had the clerks try once, in my first year, over a disputed will. There was nothing to open.
+[flag.vendor_lockin] WREN: We have. Castellan carries the city's messages, and under the contract a request from this office is answered within the day. I have never made one. I know which drawer the form is in.
+[flag.secret_code & !flag.vendor_lockin] WREN: We have, since the railway. Mr Hollis, in his room under the station, can read whatever passes through what he rebuilt. He would dislike being asked. He would do it.
+KEYRING 8: A way either exists in a city or it does not. Whether to use it is a second question, and it only ever comes up in the cities that have one.
+-> tp.brief.hub
+
+=== tp.brief.cost
+WREN: They are his parents. The law allows a parent to read a child's letters, and it always has. If this office can help two people do what they are entitled to do, I do not see that it is our place to give them a lecture instead.
+WREN: But I should want it written down who asked, and why. If it is done once it will be asked for again, by people with less reason and better coats.
+-> tp.brief.hub
+
+=== tp.brief.file
+WREN: He does, since you had it opened. It says where the boy has been seen. It does not say why. The parents do not know that it exists.
+WREN: I would think about whether they are to learn that from you, or from somebody else, or not at all.
+-> tp.brief.hub
+
+=== tp.brief.leave
+WREN: The Sergeant is under the arcade as well. I asked him to come. If there is a third course, he is the one who would have to drive it.
+@time 10
+-> END
+
+=== tp.wren
+WREN: Whichever it is to be, I will write down that they asked. I think somebody ought to.
+-> END
+
+# ---------------------------------------------------------------- the loggia: Ines
+
+=== arc.teo-parents.scene
+[seen.tp.ines.open] -> tp.ines.back
+-> tp.ines.open
+
+=== tp.ines.open
+A woman still in her apron, with her sleeves rolled, and a man who has taken off his cap and cannot find anywhere to put it. She does the talking. He looks at the edge of your desk.
+INES: Thank you for seeing us. I know what we are. We are nobody. I am Ines, and this is Pau. Our son is Teo.
+[flag.teo_heard] INES: You signed his law. He has it pinned up over his bed.
+[flag.teo_ignored] INES: He sent you a bill, in the spring. He waited for the post for a month.
+[flag.teo_questioned] INES: Your Sergeant had him in a room, in the spring, over a bill he wrote. He did not tell us. I heard it from a neighbor, at the pump.
+INES: He goes out at eleven and comes in at three. His coat smells of smoke. There are older men. One of them leaves him at the corner in a van with no name on its side. He is sixteen.
+INES: It is drugs. I think it is weed. That is where they all begin, and I have read about what comes after it.
+-> tp.ines.hub
+
+=== tp.ines.back
+INES: Have you decided? I'm sorry. I know that is not how it is done.
+-> tp.ines.hub
+
+=== tp.ines.hub
+* {once} "What are you asking me for?" -> tp.ines.ask
+* [heard_ines] {white hearth 10 ines_fear} {arc teo-parents} "What is it that you are afraid of, exactly?" -> tp.ines.fear | tp.ines.fear.fail
+    + 1 [heard_pau] Pau has said his part where she could hear it
+    + 1 [flag.teo_heard | flag.teo_listened] You have seen what the boy is like when somebody reads him
+    + 1 [seen.tp.brief.cost] Wren has reminded you what a parent is entitled to
+    + 1 [heard_dace_car] Dace has told you about the boy in the harbor basin
+* [heard_ines] {once} "And when he finds out?" -> tp.ines.angry
+* {needs heard_pau: Pau has not said one word yet. He is holding his cap as if someone might take it away.} "I have decided." -> tp.decide
+* "Wait here, please." -> END
+
+=== tp.ines.ask
+INES: They say that you have ways. Of knowing where a person goes, and who he writes to.
+INES: I do not want him punished. I want to know which thing to be afraid of. That is all.
+INES: I have read his school reports and his temperature and his face for sixteen years. Now there is a telephone with a lock on it, and I cannot read anything at all.
+HEARTH 8: She has listed what a mother may read. She has never had a reason to think the list stops anywhere.
+@set heard_ines
+-> tp.ines.hub
+
+=== tp.ines.fear
+INES: Not the weed.
+She undoes the top button of her coat and does it up again.
+INES: That somebody older is being kind to him. For a reason. He is clever, and nobody at that school knows what to do with clever. If a grown man told him that he mattered, he would follow that man anywhere.
+INES: I cannot say that to him. It would sound as though I thought he was a fool.
+HEARTH: She is not asking to read his letters. She is asking who else has been reading him.
+@set ines_fear
+@xp 12
+-> tp.ines.hub
+
+=== tp.ines.fear.fail
+INES: Of everything. What kind of a question is that?
+Pau puts a hand on her sleeve. She lets it stay there, and does not look at it.
+-> tp.ines.hub
+
+=== tp.ines.angry
+INES: Then he is angry with me. I have been angry-with before. When he was twelve I took his door off its hinges, and he did not speak to me for a month. He is alive.
+SPINE 9: She has costed it. One month of silence, against whatever is in the van.
+-> tp.ines.hub
+
+# ---------------------------------------------------------------- the loggia: Pau
+
+=== tp.pau
+[seen.tp.pau.open] -> tp.pau.hub
+-> tp.pau.open
+
+=== tp.pau.open
+PAU: Excellency.
+He has a crane driver's hands, and he is using both of them to hold a cap.
+PAU: I told her that we should not come. I am here because she would have come by herself.
+-> tp.pau.hub
+
+=== tp.pau.hub
+* {once} "You do not agree with your wife." -> tp.pau.talk
+* [heard_pau] {red threshold 9 pau_asked} "Have you asked him yourself?" -> tp.pau.asked | tp.pau.asked.fail
+    + 1 [heard_ines] Ines has said what she wants, and he heard her say it
+    + 1 [ines_fear] She has said what she is truly afraid of
+* "Thank you." -> END
+
+=== tp.pau.talk
+PAU: He builds those things. The telephones, and whatever it is he has on the roof. If somebody reads his, he will know by Friday. He will know who did it and from where.
+PAU: Then he is a boy whose mother and father went to the Ruler behind his back. I would rather be frightened. I have been frightened before, and it passes. That would not pass.
+INES: And if it is not nothing, Pau?
+PAU: Then at least he will have told us himself. We will not have gone through his pockets for it.
+PAU: I think we ask him. At the table. And if he says it is nothing, we believe him. Or we look as though we do.
+TELL 8: "Or we look as though we do." He heard himself say it, and he let it stand.
+@set heard_pau
+-> tp.pau.hub
+
+=== tp.pau.asked
+He looks at his wife, who is looking at your desk, and he lowers his voice.
+PAU: Once. Down in the yard. He said, "It's nothing bad, Dad."
+PAU: He has never lied to me. Not about the window. Not about the money from the jar. So either it is nothing bad.
+He does not finish the other half.
+PAU: If I ask a second time and he lies, then that is gone as well. I have not told her that I asked.
+THRESHOLD: He is not defending the boy's secret. He is defending the last thing he is sure of.
+@set pau_asked
+@xp 12
+-> tp.pau.hub
+
+=== tp.pau.asked.fail
+PAU: That is between him and me.
+He says it gently, and it is the end of the matter.
+THRESHOLD: It is his. He has just told you so.
+-> tp.pau.hub
+
+# ---------------------------------------------------------------- the arcade: Dace
+
+=== tp.dace
+[seen.tp.dace.open] -> tp.dace.hub
+-> tp.dace.open
+
+=== tp.dace.open
+DACE: Sir. Your secretary asked me up. She thought you would want the third course put by the man who'd have to do it.
+-> tp.dace.hub
+
+=== tp.dace.hub
+* {once} "What is the third course?" -> tp.dace.follow
+* {once} "He is sixteen." -> tp.dace.basin
+* [flag.teo_questioned] {once} "You have had him in a room before." -> tp.dace.before
+* "Thank you, Sergeant." -> END
+
+=== tp.dace.follow
+DACE: One car. Three nights. We see where he goes. I come and tell you, and you tell them.
+DACE: Nobody reads anything. Nobody opens anything. Nobody is in the lad's pockets. It is what his father would do himself, if he had a car and no shift at six.
+[flag.informant_files] DACE: And I'll say it plainly. I have a file with Dock Street in it. I should like to know why, before I'm asked why I didn't.
+THREAT MODEL 8: Assume the boy looks behind him. He builds antennas. He is the kind who looks.
+@set heard_dace_car
+-> tp.dace.hub
+
+=== tp.dace.basin
+DACE: So was the lad we took out of the harbor basin two winters back, with a brick of something sewn into his coat. Sixteen. His mother had been told to have a talk with him.
+DACE: I'm not saying this is that. I'm saying I was the one who went to her door.
+-> tp.dace.hub
+
+=== tp.dace.before
+DACE: I did. He gave me nothing, and as far as I could tell he had nothing to give. He has not spoken to a uniform since.
+DACE: That is a cost. I know it is. I'd keep the car well back.
+-> tp.dace.hub
+
+# ---------------------------------------------------------------- the loggia: the decision
+
+=== tp.decide
+Ines is sitting forward. Pau has at last put his cap down, on the very corner of your desk, where it will be in nobody's way.
+@v1 clues
+INES: Please.
+* {decide teo-parents/talk} -> tp.after.talk
+* {decide teo-parents/messages} -> tp.after.messages
+* {decide teo-parents/follow} -> tp.after.follow
+* Not yet. -> tp.notyet
+
+=== tp.notyet
+INES: We can wait. We have got good at waiting up.
+-> END
+
+=== tp.after.talk
+INES: Talk to him.
+She stands, and does up the top button, which was already done up.
+INES: We came across the whole city in our work clothes for "talk to him".
+PAU: Thank you. Excellency.
+He means it. He is ashamed to mean it in front of her, and he takes the cap off the desk without looking at you.
+@fade
+@v1 result
+At four in the morning there is one lit window over the market, and two people at a kitchen table who are not talking.
+[pau_asked] THRESHOLD: That is twice he has been asked now. He gave the same answer both times.
+[ines_fear] HEARTH: "Trust me" is what a boy would say who had been taught to say it by a kind man with a reason. It is also what an honest boy says.
+@time 30
+-> END
+
+=== tp.after.messages
+[flag.vendor_lockin] Wren knows which drawer the form is in. She fills it in standing up. Castellan's answer comes before the clerks have finished their bread: a sheaf, clipped, with a covering note that thanks the city for its inquiry.
+[!flag.vendor_lockin] Hollis brings the sheaf up from the station himself and puts it on your desk without a word. On the stairs he says to Wren, loudly enough, that this is not what he built it for.
+They read it at your desk. Pau reads the first page, and turns the rest face down, and looks at the fountain. Ines reads all of it.
+@v1 result
+INES: There is no weed. Pau. There is no weed.
+INES: What day? Pau, what do they mean, "the day"?
+[pau_asked] THRESHOLD: He said it was nothing bad. His father will never now find out whether he would have gone on saying it.
+THREAT MODEL 8: Assume that the form gets filled in again. This time it took one morning and a pen.
+Wren opens a new folder for the request. It is the first of its kind. She writes the label as you would write one for a series.
+@time 30
+-> END
+
+=== tp.after.follow
+DACE: Tonight, then. I'll put Harker on it. He drives like a hearse.
+@fade
+Three mornings running, three lines on a sheet from the fort. The third is underlined.
+@v1 result
+INES: The Councillor? But that is politics. That is meetings. Is that better? Pau, is that better?
+Pau does not say whether it is better.
+[ines_fear] HEARTH: An older man who is kind to him, for a reason. She had the outline of it before any car went out.
+TELL 8: The report says the subject "looked straight at the vehicle". Dace has written it without comment, and has pressed hard on the pen.
+@time 30
+-> END

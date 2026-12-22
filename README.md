@@ -8,6 +8,108 @@ you, plus a catastrophe.
 Static site: Vite + TypeScript (strict), d3 for charts and the tree, three.js
 for the 3D stage, no UI framework, no network calls.
 
+## The pixel game: by day you rule, by night it comes up to see you
+
+`/` is now a **pixel game**. By day you walk the Ruler through five tile-map places and
+play v2's story in a short telling: the same people, decrees and endings, in about a sixth of the words. After every
+decree, and once before the first day, there is a **night**: a real-time fight to keep a
+lamp burning against the spirits that come up out of the paving.
+
+- **The last night cannot be won.** The Empty Chair gets up again, the lamp fails, and the reign ends with
+  two words. Then the ending plays: the catastrophe your reign led to, acted out in the city (six of them, in
+  `scenes/disasters.ts`), and the walkaway test, where each safeguard you built pushes it back and each tool you
+  left behind helps it on, down to PASSED, SHAKEN or FAILED. Enter skips. The title's *How it ended* plays it again, and *Endings*
+  keeps every catastrophe you have reached. A new reign does not get the last one's again unless its choices
+  make it certain.
+- **The night before it can be won, but only once.** Lose it and the reign ends there, with the same ending for
+  the city as it stood.
+- **Day, evening, night.** A day ends with one decree. After every day comes a night: the fight. Three
+  times, at the end of a season, there is an evening in between: two quiet visits in the city.
+- **Decrees shape the night.** Neglect one of the four values and its spirit comes more often
+  (`cr` Hush, `os` Lockjaw, `pr` Watcher, `se` Gnaws). People harmed by a decree come back as
+  Mourners. v1's hidden `fragility` makes the nights larger. The last night is the Empty Chair.
+- **Decrees are opened by people.** Wren says what happened and whom to see; one decree is open at
+  once, and a short talk with somebody in the city opens each of the others (`src/pixel/story/script.ts`).
+- **Stability and prosperity count at night.** An unquiet city sends up more, and a poor one has less oil in the
+  lamp (`night/muster.ts`). The game never says so, on purpose: do not add a hint.
+- **Somebody insists.** Once everybody is heard, one person presses for one decree, usually a costly one, with a good
+  reason (`*.press`). Then the ending shows what became of each of them (`scenes/people.ts`).
+- **A lost night costs.** It can be retried freely; giving it up takes a point of a random trait and
+  leaves the city a step darker by day (up to three). Each night kept lifts one step.
+- **What a night leaves on the paving is kept for good** (`relics.ts`): up to three of the things ever won
+  can be carried into the endless night.
+- **The night changes no decree.** It never writes to v1's state. `src/pixel/save.test.ts` holds it to that.
+- **Voice, Source, Veil and Ward** also set reach, light, dash and health.
+- Keys: WASD move, J or click strike, Space (or Shift, K) dash by day and night, Q light, E talk, M map, Tab journal, N end the day, 0 sound. In menus H, J, K and L go left, down, up and right.
+- After the decree the game asks before the night begins; until then the day can be walked out
+  (`story/rest.ts`), with a button in the corner to go on.
+- Places join at their edges (`world/roads.ts`): walk off along a road, or use the map.
+
+| Where | What |
+|---|---|
+| `src/pixel/story/` | the short script (`short/*.dlg`, same format as v2's) and who opens which decree |
+| `src/pixel/engine/gpu.ts` | WebGL2 light, water, rain, mist and bloom at native resolution; plain 2D when there is no WebGL2 |
+| `src/pixel/engine/` | a small canvas, at least 480x270, that takes the shape of the window (`screen.ts`), hand-drawn letters for reading (`letters.ts`) and smaller ones for signs (`font.ts`), input (keys, mouse, gamepad), synthesised sound |
+| `src/pixel/art/` | every tile, person and spirit, drawn in code from the ramps in `palette.ts`; portraits are pixelated from `src/assets/characters` |
+| `src/pixel/art/citymap.ts` | the city from above, drawn in code to fit the window; places can be clicked |
+| `src/pixel/world/` | the five maps and what fills them (`decor.ts`), as data, with the height of the ground (`heightAt`). Height is only drawn: walking and fighting are flat |
+| `src/pixel/scenes/world.ts` | draws a map: standing things sorted front to back, roofs that go thin over whoever is behind, shadows from the sun or the lamp |
+| `src/pixel/night/` | the fight, what comes up, boons, and a bot that checks the balance. No DOM |
+| `src/pixel/i18n/` | the game in Spanish, Russian, Japanese and Simplified Chinese (see below) |
+| `src/pixel/scenes/` | title, city, conversation, night, journal, end |
+
+`VITE_BALANCE=1 bunx vitest run src/pixel/night --reporter=verbose` prints win rates per night.
+
+**Languages.** The game opens in the browser's language if it has it; *Language* in the top right corner of the title page changes it. Code, story and
+saves stay in English. The English text is the key in `src/pixel/i18n/{es,ru,ja,zh}.json`, and `measure`, `wrap` and `drawText` look
+it up, so changing an English line means changing its key and its four translations. Sentences put together as they are shown have holes,
+`Pick {0} more`; the scenes' own words are listed in `i18n/ui.ts`. `i18n.test.ts` fails on a missing or stale text, a letter
+that is not drawn, and anything that does not fit 480x270 (`fit.ts`); `VITE_LANG_ONLY=ja bunx vitest run src/pixel/i18n` checks one.
+Latin and Cyrillic letters are drawn by hand in `letters.ts`; Japanese and Chinese ones are cut by `tools/glyphs.py` from
+[Fusion Pixel 12px](https://github.com/TakWolf/fusion-pixel-font) (OFL 1.1, `public/fusion-pixel-OFL.txt`). Run it again after changing
+those two files. v1, v2 and the tiny signs painted on buildings are in English only.
+
+## v2: the city on foot
+
+`/v2.html` is **v2**: the same story played as a narrative RPG. You walk the Ruler
+through five painted isometric locations (Assembly Square, the Market, Bank Row,
+the Freight Yard, the Old Fort), talk to the people a day is about, listen to
+twelve inner voices that are not always right, roll for what has to be won by
+consent, and sign each decree in front of the people it lands on. v2 has no
+combat and no good-or-evil meter. The city and the people on it change with
+every decree.
+
+v1 is still at `/v1.html`, and the rest of this README describes it. **v1 is
+canon**: v2 drives v1's own engine (`src/engine/`, `src/content/`), so every
+dilemma, option, effect and ending is v1's, and a parity test replays v2 runs
+against v1 for every ending. v2 adds only the layer in between: `src/v2/`.
+
+| Where | What |
+|---|---|
+| `src/v2/game/` | no DOM, no three.js: conversations, checks, clock, journal, doctrines, save and load, the v1 state → city resolver (`world.ts`), pathfinding, the linter, the auto-player |
+| `src/v2/view/` | the three.js stage (plate, cut-out figures animated in the vertex shader, light, weather) and the UI |
+| `src/v2/content/` | the cast, the staging table, the five plates' annotations (`plates/*.json`), the rigs, and the dialogue (`dialogue/*.dlg`) |
+| `docs/` | `bible.md` (city, cast, what each state shows), `skills.md` (voices, checks, doctrines), `dialogue-format.md`, `shotlist.md`, the v1 inventory and the questions v1 raised |
+| `refs/` | every generated image: `locked/` (style frame and plates), `raw/`, `rejected/`, and `manifest.json` with the prompt, parameters and references of each |
+| `STATUS.md` | what is done, what was decided and why, known issues, suggested commits |
+
+```sh
+bun run dev        # then open /            (the game)
+bun run v2:lint    # the dialogue linter: dead ends, unknown names, unreachable options
+bun run v2:play    # the headless auto-player: every ending, node coverage
+bun run test       # v1's tests, v1/v2 parity for every fixture run, saves, linter, coverage
+```
+
+Pages for working on it, all served by the dev server:
+
+- `/?debug` draws the walk mesh, anchors, hotspots and occluders over the plate.
+- `/annotate.html?plate=b` edits a plate's walk mesh, anchors, hotspots, occluders and lights.
+- `/rig.html?who=wren` edits a figure's rig (hips, feet, what sways) and a portrait's eyes.
+- `/harness.html` renders every location in every world state next to its locked plate.
+
+Saves are in `localStorage` (an autosave and three slots) and can be exported to
+and imported from a JSON file from the menu. `window.crops` is `{ game, stage, ui }`.
+
 ## The story
 
 ### The people
@@ -36,7 +138,8 @@ changes as you decide.
 
 Every arc in the current act is visible from the start of the act. Open any
 upcoming arc to read it and its options ahead of time. You must decide each arc
-before the next one opens. Which variant an act plays (e.g. *Teo tells the
+before the next one opens. If you hold Noor in act 1, *An account of her own* is skipped:
+nobody asks for a bank account for a woman in a cell, and that run has 11 decisions. Which variant an act plays (e.g. *Teo tells the
 truth* or *Teo is caught*) is fixed when the act begins, based on everything
 before it.
 
@@ -96,17 +199,21 @@ You die. One of four deaths, chosen by seed.
 **Your successor** is decided by what you left behind (`src/engine/walkaway.ts`):
 
 - **The Steward**: every CROPS axis ≥ +1 and at most 2 tools of control. Teo, if
-  he trusts you or you passed his law.
+  he trusts you or you passed his law, unless you sent him to juvenile court.
 - Otherwise, if your worst axis is ≤ −3, the tyrant of that value. Ties go in the
   order privacy, censorship resistance, security, open source:
   - privacy → **Big Brother**. This is Hollis if you built the camera grid.
-  - censorship resistance → **The Ministry of Truth**. This is Brandt, unless he
-    is in a cell.
+  - censorship resistance → **The Ministry of Truth**. This is Brandt, if you made
+    a deal with him.
   - open source → **The Vendor King**. This is Castellan Systems if you're locked
     in.
   - security → **The Strongman**. This is Sergeant Dace if you gave him
     warrantless powers.
-- Otherwise **The Opportunist**, who pulls each lever you left lying around.
+- Otherwise **The Opportunist**, who pulls each lever you left lying around
+  (Brandt again, if you made a deal with him).
+
+While Brandt holds the chair his rebellion cannot be the catastrophe: he has
+nothing left to rebel against.
 
 The walkaway screen lists each tool you left them and each safeguard that binds
 them, with what each one means for the next ruler.
@@ -182,7 +289,6 @@ to any static host, at any sub-path.
 
 | Param | Effect |
 |---|---|
-| `?seed=123` | Fixes how the walkaway test plays out (death, catastrophe). The story itself is authored, so the same choices always give the same arcs. Non-numeric seeds are hashed. With no seed, a random one is written into the URL. |
 | `?debug=1` | Shows each option's effects, flags and requirements, the successor's axis scores, and shield/amplifier strengths. Adds the **Designer tool**. |
 
 Keys `1`–`4` pick options in the arc being decided.
@@ -191,7 +297,7 @@ Keys `1`–`4` pick options in the arc being decided.
 
 **Simulate playthroughs** plays 3000 random runs, seeded by the current seed and
 choosing uniformly among open options. It also counts every distinct path
-through the story exactly: there are 766,233. A walk counts once per distinct
+through the story exactly: there are 591,903. A walk counts once per distinct
 outcome (the flags it leaves), not once per order of visits. It shows:
 
 - who inherits the city (runs per successor) and the verdicts;

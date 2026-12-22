@@ -1,0 +1,281 @@
+# Day 10, fourth season, when Teo does not trust you. v1 dilemma: teo-caught (arrest / trial / deal / punish).
+# Dace argues tonight. The laptop, and something unfinished on it, argue the open court; Teo
+# says nothing at all, as v1 has it. Brandt, sent for, argues the chair. Wren argues charging
+# the one who was caught and keeping the rest in a drawer.
+
+=== day.teo-caught.brief
+@card The fourth season | Teo is caught
+@v1 act
+Three in the morning. Wren's knock, which is two, and then Wren, in a coat, holding yours.
+@v1 prompt
+WREN: The Sergeant has sent a car. His note says to bring a coat, and that it is the boy with the bill.
+WREN: I have taken a liberty. I sent a second car, for the Councillor, with my compliments and no explanation. If he has the sense that I think he has, he will come.
+-> tc.brief.hub
+
+=== tc.brief.hub
+* {once} "Why send for Brandt?" -> tc.brief.why
+* Go down to the car. -> tc.brief.leave
+
+=== tc.brief.why
+WREN: Because by breakfast he will know anyway. I would rather he heard it standing in your courtyard than sitting in his warehouse.
+WREN: And because one of the things you may want to do tonight needs him in the room, and I do not want it ruled out for the lack of a car.
+-> tc.brief.hub
+
+=== tc.brief.leave
+WREN: I am coming with you. There will be papers. At this hour of the night there are always papers.
+@time 20
+-> END
+
+# ---------------------------------------------------------------- the fort: Dace
+
+=== arc.teo-caught.scene
+[seen.tc.dace.open] -> tc.dace.back
+-> tc.dace.open
+
+=== tc.dace.open
+The charge desk, under the one lamp in the fort that is never put out. On it is a laptop, older than the boy who owns it, open, with a police blanket folded beside it as if somebody had thought it might be cold.
+DACE: Ten to three. The warehouse on Dock Street. He was by himself at a table with this open in front of him. He did not run. He shut the lid, and that was all he did.
+[flag.teo_followed] DACE: We had the car on him already. He knew it. He went anyway.
+[flag.teo_betrayed] DACE: After the business with his letters they stopped writing anything down, except him. He writes everything down.
+DACE: He has not said one word. Not his name. But he did not lock this.
+-> tc.dace.hub
+
+=== tc.dace.back
+DACE: Still nothing from him. Plenty from this.
+-> tc.dace.hub
+
+=== tc.dace.hub
+* {once} "What is on it?" -> tc.dace.laptop
+* [heard_laptop] {once} "What do you want to do?" -> tc.dace.tonight
+* [heard_laptop] {white commons 10 teo_draft} "Is there anything on it that is not a list?" -> tc.dace.draft | tc.dace.draft.fail
+    + 1 [seen_teo_cell] You have stood at his cell and been refused
+    + 1 [heard_brandt_offer] Brandt has called him an honest boy
+    + 1 [flag.free_press_law | flag.teo_ignored] You have had something in his writing before
+    + 1 [heard_wren_drawer] Wren has said who was actually in that warehouse
+* {once} "And the boy himself?" -> tc.dace.boy
+* {needs seen_teo_cell: The boy is twenty feet away behind the bars of the second cell. He will not speak. Look at him anyway, before you decide what he is.} "I have decided." -> tc.decide
+* "Keep it open." -> END
+
+=== tc.dace.laptop
+DACE: Lists. Sixty rifles: where they came from, and who drives. A date. Forty-one names, and his own is the last. He has himself down as "printer".
+DACE: And messages. Months of them. Every one of that lot, in their own words, about the day.
+THREAT MODEL 8: Assume sixty rifles and a date. It is all in columns, as tidy as homework.
+@set heard_laptop
+-> tc.dace.hub
+
+=== tc.dace.tonight
+DACE: Go tonight. Now. I can wake twelve men in half an hour. The Councillor is standing at my well, which saves a drive. His lieutenants are in their beds, and the crates are where this says they are.
+DACE: A court takes three weeks to sit. For three weeks they'd know that we know, and they would still have the rifles.
+DACE: It won't look well. I would rather explain an arrest than a funeral.
+NERVE 8: Twelve men, and half an hour. The man they want is already inside the gate.
+@set heard_dace_tonight
+-> tc.dace.hub
+
+=== tc.dace.draft
+Dace turns the laptop a little, and scrolls with one thick finger, more gently than you would have expected.
+DACE: There's this. It isn't sent. It isn't addressed to anybody. I'd say it was meant for those forums.
+It is headed "What I carried". It begins with a printer. It reaches a box that was too heavy to be paper, and the sentence "I carried it anyway", and then it stops, in the middle of a line.
+DACE: Read that out in a court, with the rest, and it hangs the Councillor and half lets the lad off. I'm no lawyer. But I know what a magistrate does with a thing like that.
+COMMONS: He was going to say it where everybody could read it. He had got as far as the hard sentence.
+@set teo_draft
+@xp 12
+-> tc.dace.hub
+
+=== tc.dace.draft.fail
+DACE: It is all lists, sir. Lists and messages. I have been through it twice.
+He has. He was looking for rifles both times.
+-> tc.dace.hub
+
+=== tc.dace.boy
+DACE: Home to his mother, if it were up to me. He was minding a printer.
+DACE: It isn't up to me. That's why I sent the car.
+-> tc.dace.hub
+
+# ---------------------------------------------------------------- the cells: Teo
+
+=== tc.teo
+[seen.tc.teo.open] -> tc.teo.hub
+-> tc.teo.open
+
+=== tc.teo.open
+The second cell. Teo stands at the back of it with his hood down and one hand in the pouch of it, looking at the wall opposite as if it had writing on it. His lip is split. It has been cleaned by somebody.
+He knows that you are there. Nothing about him changes.
+@set seen_teo_cell
+-> tc.teo.hub
+
+=== tc.teo.hub
+* {once} "Teo." -> tc.teo.name
+* {once} "Your laptop is open on the Sergeant's desk." -> tc.teo.laptop
+* {once} {red threshold 9 teo_silence} Say nothing. Sit down on the other side of the bars. -> tc.teo.sit | tc.teo.sit.fail
+    + 1 [seen.tc.teo.name] You have already tried asking
+    + 1 [teo_draft] You have read what he had begun to write
+* Leave him. -> END
+
+=== tc.teo.name
+Nothing. He does not even do you the courtesy of turning his head away.
+[flag.teo_betrayed] TELL 8: You read his letters, and his parents read them over your shoulder. He has nothing left to say to you that you have not already taken.
+[!flag.teo_betrayed & flag.teo_questioned] TELL 8: The last time the two of you were in a building like this one, it was because you had sent for him.
+-> tc.teo.hub
+
+=== tc.teo.laptop
+His eyes go to the charge desk, once, and come back to the wall. He did not lock it. He knows that he did not.
+THRESHOLD 8: He is not protecting the Councillor. He left the lid unlocked. Whatever he is refusing, it is nearer than that.
+-> tc.teo.hub
+
+=== tc.teo.sit
+There is a stool for the turnkey. You sit on it. The lamp hisses. Somewhere a tap drips into the well.
+After a long time he takes one hand out of the pouch and presses the back of it against his lip, and looks at it, and puts it away again.
+He does not speak. But at some point he has stopped looking at the wall and started looking at the floor between you, and that is nearer.
+THRESHOLD: It is his not to say. He has let you sit in it with him. That is not nothing, and it is not a word.
+@set teo_silence
+@xp 12
+-> tc.teo.hub
+
+=== tc.teo.sit.fail
+You sit. After a minute it is plain that you are waiting, and that he can tell, and that waiting is only another way of asking.
+He turns his whole body a quarter towards the wall.
+-> tc.teo.hub
+
+# ---------------------------------------------------------------- the well: Brandt
+
+=== tc.brandt
+[seen.tc.brandt.open] -> tc.brandt.hub
+-> tc.brandt.open
+
+=== tc.brandt.open
+Brandt stands by the well in the courtyard, between two of Dace's men, who are very carefully not holding him.
+BRANDT: Three in the morning. I have been asked to worse parties. Your secretary sends a good car.
+BRANDT: You have my printer in there.
+-> tc.brandt.hub
+
+=== tc.brandt.hub
+* {once} "You know what was on his table." -> tc.brandt.know
+* {once} "Why did you come?" -> tc.brandt.offer
+* [heard_brandt_offer] {red spine 9 brandt_alone} "You left a boy of sixteen alone with that list." -> tc.brandt.alone | tc.brandt.alone.fail
+    + 1 [heard_laptop] You know whose name is last on it
+    + 1 [seen_teo_cell] You have seen his lip
+    + 1 [brandt_carry] He has told you before what he can carry
+* "Stay by the well, Councillor." -> END
+
+=== tc.brandt.know
+BRANDT: I can guess the size of it. He is an honest boy. He writes things down. I told him not to. He said that somebody ought to.
+-> tc.brandt.hub
+
+=== tc.brandt.offer
+BRANDT: Because a car came, and because I should sooner hear it here than read it on a wall.
+BRANDT: Listen. There are forty men who will do something stupid on a certain morning unless somebody they believe tells them not to. That is me. It is nobody else.
+BRANDT: Put me in one of those cells and you have forty men, a date, and a martyr. Put me in the dock and you have me for three weeks, making speeches.
+BRANDT: Or give me a chair. Harbors. Works. Something I can carry back to that room and call a victory. They go home. Nobody is shot. And the boy walks out of that gate with me tonight, and goes back to his mother.
+BRANDT: We do not speak of it afterwards. That is the price. It is cheap.
+SOAPBOX 8: We know that a room will go home for one voice and for no other. He is not lying about that.
+@set heard_brandt_offer
+-> tc.brandt.hub
+
+=== tc.brandt.alone
+BRANDT: I did.
+He looks across the courtyard at the second cell.
+BRANDT: He asked to be of use. Everybody else in this city wanted him to be quiet. I gave him a table and a lamp, and I went home to bed. That is the truth of it, and I do not come out of it well.
+SPINE: He did not reach for an excuse. He also did not offer to change places.
+@set brandt_alone
+@xp 12
+-> tc.brandt.hub
+
+=== tc.brandt.alone.fail
+BRANDT: Alone? He had forty friends. More than he ever had at that school.
+It is said warmly, and it closes like a door.
+-> tc.brandt.hub
+
+# ---------------------------------------------------------------- the gate: Wren
+
+=== tc.wren
+[seen.tc.wren.open] -> tc.wren.hub
+-> tc.wren.open
+
+=== tc.wren.open
+Wren is standing just inside the gate with the seal in one coat pocket and the ledger under her arm. The fort has not offered her a chair, and she would not have taken it.
+WREN: I have read the Sergeant's note, and I have seen who is at the well. May I say the dull thing?
+-> tc.wren.hub
+
+=== tc.wren.hub
+* {once} "Say it." -> tc.wren.drawer
+* [heard_wren_drawer] {once} "That is hard on the boy." -> tc.wren.boy
+* "Later." -> END
+
+=== tc.wren.drawer
+WREN: You have a boy who was caught in a warehouse at night. Any magistrate understands that case. It is over in a morning.
+WREN: You also have forty-one names. Act on them tonight and it is called a coup. Read them in open court and you have the Councillor in the dock for three weeks. Bargain with them and you have made him a minister.
+WREN: Or you charge what you caught, and the list goes into a drawer to which I have the key. Then you know who they are, and they do not know that you know. Nothing happens tonight. In my experience that is usually the best thing that can happen at night.
+KEYRING 8: A drawer and one key. A list that nobody acts on is still a list, and it is still in the drawer.
+@set heard_wren_drawer
+-> tc.wren.hub
+
+=== tc.wren.boy
+WREN: It is. I am aware of it. He is the only one of the forty-one who was actually there.
+WREN: I did not say it was fair. I said it was over in a morning.
+-> tc.wren.hub
+
+# ---------------------------------------------------------------- the charge desk: the decision
+
+=== tc.decide
+The laptop, the blanket, the lamp: three lines on the charge sheet, in Dace's hand. In the courtyard there is a large shape by the well. Across the yard there is a row of bars, with no sound behind them at all.
+@v1 clues
+DACE: Sir?
+* {decide teo-caught/arrest} -> tc.after.arrest
+* {decide teo-caught/trial} -> tc.after.trial
+* {decide teo-caught/deal} -> tc.after.deal
+* {decide teo-caught/punish} -> tc.after.punish
+* Not yet. -> tc.notyet
+
+=== tc.notyet
+DACE: It gets light at six. After that it's a different job.
+-> END
+
+=== tc.after.arrest
+Dace does not need to wake anybody for the first one. He walks out to the well, and Brandt, who has understood, holds out his wrists before he is asked.
+BRANDT: Mind the cuffs, Sergeant. I bruise.
+@fade
+@v1 result
+Teo is let out at the gate in the gray light. Dace hands him the laptop himself. The boy takes it without looking at him, or at you, and walks.
+[heard_dace_tonight] DACE: The Councillor and his six lieutenants, every one in his bed. No shot fired. Nobody has asked me for a warrant, and I have not got one.
+[teo_silence] THRESHOLD: He has still not said one word to you. He passed you at the gate at a distance of two feet.
+SOAPBOX 8: We can hear the word already, from the direction of the docks. It is "coup", and it carries well.
+@time 30
+-> END
+
+=== tc.after.trial
+DACE: Then I'm to keep the whole lot of them fed for three weeks. Right.
+@fade
+Three weeks. The hall is full to the doors. The messages are read out by a clerk with a flat voice, one after another, and he is not allowed to skip the dull ones.
+@v1 result
+Teo gives his evidence standing. He speaks to the court. He does not once look at the bench where you sit.
+[teo_draft] The clerk reads "What I carried" as far as it goes. When he reaches the place where it stops, in the middle of a line, Teo finishes the sentence aloud, from the witness stand, without being asked.
+Brandt, in the dock, listens to his own people's messages with his chin on his fist.
+[brandt_alone] SPINE: "A table and a lamp, and I went home to bed." He says it again, in the dock, in those words. Nobody made him.
+COMMONS 8: Nobody had to take your word for any of it. Forty-one families read it for themselves.
+@time 30
+-> END
+
+=== tc.after.deal
+You walk out to the well. Dace's two men find that they are needed elsewhere. Brandt takes your hand in both of his, in the dark, and then asks for it to be done again under the lamp.
+BRANDT: Works. I'll take Works. I have always thought the drains were a disgrace.
+@fade
+@v1 result
+Teo goes out through the gate at Brandt's side, as promised. He is carrying the laptop. At the corner he stops, and lets the Councillor go on ahead, and takes the other street.
+[heard_wren_drawer] WREN: A minister. Well. I shall have a ledger sent round to him. It is the only thing I know how to do with one.
+[teo_silence] THRESHOLD: He sat in that cell and said nothing while his name was traded for a ministry. He will have heard the well from where he was.
+NERVE 8: No cells, no dock, no funeral. The fort is as quiet at four as it was at two.
+@time 30
+-> END
+
+=== tc.after.punish
+Wren has the form. It is one page. She writes "printer" in the space for occupation, in her neat hand, and then puts the laptop into the ledger bag and buckles it.
+WREN: The second drawer of my table. I shall not label it.
+@fade
+@v1 result
+Brandt is driven home in the same good car. He looks back once at the Fort's gate, through the rear window. Then he faces front.
+At the juvenile court Teo gives his name and his age when asked, and nothing else. They are the first words he has said in your hearing. They are not said to you.
+[teo_draft] COMMONS: "What I carried" is in a drawer, with the last line unfinished. Nobody is going to read it out.
+[brandt_alone] SPINE: A table, a lamp, and home to bed. He has gone home to bed again.
+KEYRING 8: Forty-one names in a drawer, and one key. One of the forty-one is in a courtroom, and the other forty do not know that you can count.
+@time 30
+-> END

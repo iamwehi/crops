@@ -1,0 +1,426 @@
+{
+ "note": "Every image kept for v2. Generated in Niji 8 on nijijourney.com on 2026-12-03. 'raw' is the untouched download, 'locked' the cleaned source of truth, 'game' the file the build loads. Rejected images are in refs/rejected/ with a reason below.",
+ "shared": {
+  "plateParams": "--ar 16:9 --niji 8 --stylize 250 --hd --profile 8i65ueh",
+  "plateNo": "--no text, letters, watermark, logo, people, figures, crowd, sky, horizon, fisheye, vanishing point, snow",
+  "plateTail": "empty, no people, soft bright overcast daylight with gentle soft shadows, painterly anime background art, clean linework, rich detail, the ground fills the whole frame, no sky, no horizon",
+  "characterTail": "facing the viewer, full body from head to shoes, anime character art, soft cel shading, clean linework, isolated on a plain flat light grey background, no floor shadow, even soft studio lighting",
+  "characterParams": "--no text, letters, watermark, logo, scenery, buildings, cropped, chibi, caricature, character sheet, multiple views --chaos 10 --ar 9:16 --niji 8 --stylize 250 --hd --profile 8i65ueh",
+  "styleRefFirst": "https://s.mj.run/FA8oeFP-2xQ (the existing aerial city painting, already in the account library)",
+  "styleRefLocked": "https://cdn.midjourney.com/76b954c8-4927-4781-b090-0b105445df3d/0_3.png (refs/locked/STYLE.png)",
+  "propParams": "--no text, letters, watermark, logo, people, scenery, buildings, ground, floor, street --ar 16:9 --niji 8 --stylize 250 --hd --profile 8i65ueh --sref <styleRefLocked>",
+  "propHead": "game asset sheet, eight separate isometric props arranged in two rows on a plain flat light grey background, each object isolated with wide empty space around it, every object seen from the same high three-quarter isometric angle: ",
+  "propTail": ", painterly anime background art, clean linework, soft even overcast light, no cast shadows"
+ },
+ "kept": [
+  {
+   "id": "STYLE",
+   "locked": "refs/locked/STYLE.png",
+   "raw": "refs/raw/style-a-3.webp",
+   "job": "76b954c8-4927-4781-b090-0b105445df3d",
+   "index": 3,
+   "prompt": "isometric game location plate, an old Mediterranean port city square seen from a high three-quarter isometric angle, orthographic projection, pale limestone assembly hall with a colonnaded loggia and wide steps on the left, a heavy wooden writing desk with papers and a lamp under the arcade, a small stone fountain in the centre of the paved square, a notice wall covered in handbills, shuttered houses with terracotta roofs, rooftop antennas and satellite dishes, iron gas lamps, a tall radio mast behind the hall, empty streets, one small lone figure in a long dark overcoat with the collar turned up and a wide-brimmed hat standing at the foot of the steps seen from behind, soft bright overcast daylight with gentle soft shadows, painterly anime background art, clean linework, rich detail, the ground fills the whole frame, no sky, no horizon",
+   "parameters": "--ar 16:9 --niji 8 --stylize 250 --hd --profile 8i65ueh --no text, letters, watermark, logo, crowd, sky, horizon, fisheye, vanishing point",
+   "references": [
+    "sref: shared.styleRefFirst"
+   ],
+   "why": "Closest to an orthographic plate; every listed element present; the Ruler reads at walking scale."
+  },
+  {
+   "id": "plate-a",
+   "locked": "refs/locked/plate-a.png",
+   "raw": "refs/raw/plate-a-1.webp",
+   "game": "src/v2/assets/plates/a.webp",
+   "job": "58a66710-c7a3-47a9-bbb5-8393a2e67a35",
+   "index": 1,
+   "prompt": "isometric game location plate, an old Mediterranean port city square seen from a high three-quarter isometric angle, orthographic projection, a wide open paved square fills the foreground and centre of the frame, on the left a pale limestone assembly hall with tall wooden doors, a colonnaded loggia and wide steps, a heavy wooden writing desk with papers and a lamp under the arcade, a small stone fountain in the middle of the square, a long notice wall covered in handbills on the right, shuttered houses with terracotta roofs behind, rooftop antennas and satellite dishes, iron gas lamps, a tall lattice radio mast behind the hall, empty square, no people, + shared.plateTail",
+   "parameters": "shared.plateParams + shared.plateNo",
+   "references": [
+    "sref: shared.styleRefLocked"
+   ],
+   "edits": "cropped to 2944x1608 (black bars top and bottom)",
+   "why": "Same scale as the other four plates; arcade, steps, fountain, notice wall, mast. The desk is on the terrace above the arcade."
+  },
+  {
+   "id": "plate-b",
+   "locked": "refs/locked/plate-b.png",
+   "raw": "refs/raw/plate-b-0.webp",
+   "game": "src/v2/assets/plates/b.webp",
+   "job": "dd6bf2af-08fd-477c-b388-4541e0a67d06",
+   "index": 0,
+   "prompt": "isometric game location plate, a market street in an old Mediterranean port city seen from a high three-quarter isometric angle, orthographic projection, wide open paved ground across the foreground and middle of the frame, a row of market stalls with striped canvas awnings along the left, a bread stall with baskets of loaves, crates of fruit and fish, brass scales, a public message board on a post, on the right a stone stair climbing to a narrow upper street of shuttered houses with a green door, above them a flat rooftop crowded with antennas and a small table under a tarpaulin, terracotta roofs, satellite dishes, iron gas lamps, empty streets, no people, + shared.plateTail",
+   "parameters": "shared.plateParams + --no text, letters, watermark, logo, people, figures, crowd, sky, horizon, fisheye, vanishing point",
+   "references": [
+    "sref: shared.styleRefLocked"
+   ],
+   "edits": "cropped to 2944x1608; a stray orange mark in the bottom-right corner removed (ffmpeg delogo)",
+   "why": "Stalls, board, stair, green doors and the antenna roof all on one plate with open ground."
+  },
+  {
+   "id": "plate-c",
+   "locked": "refs/locked/plate-c.png",
+   "raw": "refs/raw/plate-c-0.webp",
+   "game": "src/v2/assets/plates/c.webp",
+   "job": "d904245a-9e19-45f5-a895-dbbe2974804e",
+   "index": 0,
+   "prompt": "isometric game location plate, a banking street in an old Mediterranean port city seen from a high three-quarter isometric angle, orthographic projection, wide open paved street across the foreground and middle of the frame, on the left a grand old stone bank with a deep open arcade of arches and a long wooden teller counter with brass grilles under the arches, a heavy iron service door on the side wall, an iron outside staircase climbing to the flat bank roof, a barred basement grating set in the pavement, at the far right end of the street the base of a modern glass office tower with a revolving door, terracotta roofs, satellite dishes, iron gas lamps, empty street, no people, + shared.plateTail",
+   "parameters": "shared.plateParams + shared.plateNo",
+   "references": [
+    "sref: shared.styleRefLocked"
+   ],
+   "edits": "cropped to 2944x1608",
+   "why": "Counters under the arches, the roof stair, the grating and the glass tower all visible."
+  },
+  {
+   "id": "plate-d",
+   "locked": "refs/locked/plate-d.png",
+   "raw": "refs/raw/plate-d-1.webp",
+   "game": "src/v2/assets/plates/d.webp",
+   "job": "ee4981d1-6ebf-4ebc-9b0b-2fa95fdaf66a",
+   "index": 1,
+   "prompt": "isometric game location plate, a harbour railway yard in an old Mediterranean port city seen from a high three-quarter isometric angle, orthographic projection, wide open gravel and paved ground across the foreground and middle of the frame, two railway tracks running diagonally, a small brick signal box with levers, the end of a station platform with a low door underneath it, on the left an old workshop house with a wide wooden balcony cluttered with instruments, tools and a telescope, across the tracks a cobbled street with a big warehouse with a tall wooden sliding door and a corner laundry with sheets hanging on lines, crates, a hand cart, terracotta roofs, satellite dishes, iron gas lamps, empty, no people, no trains, + shared.plateTail",
+   "parameters": "shared.plateParams + shared.plateNo",
+   "references": [
+    "sref: shared.styleRefLocked"
+   ],
+   "edits": "cropped to 2944x1608",
+   "why": "Balcony with telescope, signal box, tracks with a plank crossing, warehouse doors and the laundry."
+  },
+  {
+   "id": "plate-e",
+   "locked": "refs/locked/plate-e.png",
+   "raw": "refs/raw/plate-e-0.webp",
+   "game": "src/v2/assets/plates/e.webp",
+   "job": "419506b4-62ba-40ce-95b1-c7b0b68aef0e",
+   "index": 0,
+   "prompt": "isometric game location plate, the courtyard of an old stone fort used as a police station in a Mediterranean port city seen from a high three-quarter isometric angle, orthographic projection, a wide open flagstone courtyard fills the foreground and centre of the frame, thick weathered limestone walls, on the left a charge desk with a ledger and a lamp under a stone arch, along the back wall three barred cells in a row with iron bars and plank beds, on the right a record room with an open door and shelves of files and wooden filing cabinets, a heavy riveted iron door, a notice board on a post beside the open fort gate, a well, iron gas lamps, terracotta roof tiles on the wall tops, empty, no people, + shared.plateTail",
+   "parameters": "shared.plateParams + shared.plateNo",
+   "references": [
+    "sref: shared.styleRefLocked"
+   ],
+   "edits": "cropped to 2944x1608; a stray white mark on the flat ground in the bottom-right corner painted over",
+   "why": "Charge desk, three cells, record room with cabinets, iron door and board in one open courtyard."
+  },
+  {
+   "id": "ruler",
+   "raw": "refs/raw/char-ruler-1.webp",
+   "source": "assets/Ruler.png",
+   "game": [
+    "src/assets/figures/ruler.webp",
+    "src/assets/characters/ruler.webp"
+   ],
+   "job": "8ed9535f-5af4-4762-9819-3536cbfd9ac3",
+   "index": 1,
+   "prompt": "full body standing figure of a city ruler whose face is completely hidden in deep shadow under a wide-brimmed dark felt hat, long charcoal overcoat with the collar turned up high, dark gloves, dark trousers, polished boots, a thin chain of office barely visible at the chest, hands at the sides, calm upright posture, androgynous, facing the viewer, full body from hat to boots, + shared.characterTail",
+   "parameters": "shared.characterParams",
+   "references": [],
+   "why": "Symmetric and faceless, so one drawing serves walking toward and away from the camera."
+  },
+  {
+   "id": "wren",
+   "raw": "refs/raw/char-wren-2.webp",
+   "source": "assets/Wren.png",
+   "game": [
+    "src/assets/figures/wren.webp",
+    "src/assets/characters/wren.webp"
+   ],
+   "job": "9db5744a-fd9e-4861-8b79-f36a170be157",
+   "index": 2,
+   "prompt": "full body standing woman in her forties, secretary to a city ruler, short neat dark hair with a streak of grey, sharp tired intelligent eyes, plain well-cut grey suit jacket with a long grey skirt, white high-collared blouse, flat shoes, a thick leather-bound ledger held against her chest with both arms, a pencil behind one ear, standing very straight, neutral composed expression, + shared.characterTail",
+   "parameters": "shared.characterParams",
+   "references": [],
+   "why": "The only one standing straight with the ledger as a shield."
+  },
+  {
+   "id": "vale",
+   "raw": "refs/raw/char-vale-1.webp",
+   "source": "assets/Vale.png",
+   "game": [
+    "src/assets/figures/vale.webp",
+    "src/assets/characters/vale.webp"
+   ],
+   "job": "836eae65-7185-4832-8363-503b7b094f54",
+   "index": 1,
+   "prompt": "full body standing slim man in his fifties, the courteous envoy of a foreign software company, smooth silver-grey hair combed back, clean-shaven, faint polite smile, modern dark navy suit, pale blue shirt, narrow tie with a small silver tie pin, a thin black leather document folder held in one hand, polished black shoes, relaxed exact posture, + shared.characterTail",
+   "parameters": "shared.characterParams",
+   "references": [],
+   "why": "Upright, exact, faintly amused; no fashion pose."
+  },
+  {
+   "id": "ines",
+   "raw": "refs/raw/char-ines-1.webp",
+   "source": "assets/Ines.png",
+   "game": [
+    "src/assets/figures/ines.webp",
+    "src/assets/characters/ines.webp"
+   ],
+   "job": "917f41b8-6954-4a84-aea9-f0356b575d56",
+   "index": 1,
+   "prompt": "full body standing woman in her forties, a dock canteen cook and worried mother, brown hair tied back under a plain kerchief, tired kind face, faded blue dress with rolled sleeves under a stained cream apron, hands clasped tightly in front of her, worn flat shoes, anxious determined expression, + shared.characterTail",
+   "parameters": "shared.characterParams",
+   "references": [],
+   "why": "Straight stance, clasped hands, reads as worried rather than posed."
+  },
+  {
+   "id": "pau",
+   "raw": "refs/raw/char-pau-2.webp",
+   "source": "assets/Pau.png",
+   "game": [
+    "src/assets/figures/pau.webp",
+    "src/assets/characters/pau.webp"
+   ],
+   "job": "87f61d78-28dd-415a-b01b-5f8529a509ab",
+   "index": 2,
+   "prompt": "full body standing man in his late forties, a railway worker and worried father, thin, stooped shoulders, greying stubble, round glasses, dark blue railwayman's jacket over a collarless shirt, a flat cap held in both hands in front of him, worn trousers, heavy boots, anxious gentle expression, + shared.characterTail",
+   "parameters": "shared.characterParams",
+   "references": [],
+   "why": "Stooped, cap in both hands; looks like Teo's father."
+  },
+  {
+   "id": "dunya",
+   "raw": "refs/raw/char-dunya-1.webp",
+   "source": "assets/Dunya.png",
+   "game": [
+    "src/assets/figures/dunya.webp",
+    "src/assets/characters/dunya.webp"
+   ],
+   "job": "64491201-4ba7-401f-a17b-027a2c59037a",
+   "index": 1,
+   "prompt": "full body standing woman in her sixties, a neighbourhood matriarch, grey hair under a patterned red and ochre shawl, sharp amused eyes, weathered face, long dark dress, knitted olive cardigan, a covered cooking pot held under one arm, sturdy shoes, shrewd expression, + shared.characterTail",
+   "parameters": "shared.characterParams",
+   "references": [],
+   "why": "The only one who is clearly in her sixties, with the pot."
+  },
+  {
+   "id": "props-control",
+   "raw": "refs/raw/props-control-1.webp",
+   "game": [
+    "src/v2/assets/props/camera-mast.webp",
+    "src/v2/assets/props/loudspeaker.webp",
+    "src/v2/assets/props/barrier.webp",
+    "src/v2/assets/props/register-desk.webp",
+    "src/v2/assets/props/filing-cabinet.webp",
+    "src/v2/assets/props/padlocked-door.webp",
+    "src/v2/assets/props/van.webp",
+    "src/v2/assets/props/notice-stand.webp"
+   ],
+   "job": "db0ba962-78d9-4b1c-9482-719f01476f1c",
+   "index": 1,
+   "prompt": "shared.propHead + \"a tall iron street mast with a surveillance camera and a small red lamp, a grey loudspeaker horn on a wooden pole, a red and white striped wooden police barrier, a small wooden registration desk with a ledger and a rubber stamp, a tall metal filing cabinet, a heavy wooden door with an iron padlock, a small boxy grey van, a wooden notice stand with pinned pages\" + shared.propTail",
+   "parameters": "shared.propParams",
+   "references": [
+    "shared.styleRefLocked as --sref"
+   ],
+   "edits": "cut into objects with scripts/cutout-sheet.swift, scaled with scripts/install-props.sh",
+   "why": "Eight clean, well separated objects, no lettering on any of them. A small logo-like mark in the top right corner is outside every cutout."
+  },
+  {
+   "id": "props-life",
+   "raw": "refs/raw/props-life-1.webp",
+   "game": [
+    "src/v2/assets/props/crowd-a.webp",
+    "src/v2/assets/props/crowd-b.webp",
+    "src/v2/assets/props/patrol.webp",
+    "src/v2/assets/props/empty-stall.webp",
+    "src/v2/assets/props/boarded-kiosk.webp",
+    "src/v2/assets/props/laundry.webp",
+    "src/v2/assets/props/patched-door.webp",
+    "src/v2/assets/props/plain-door.webp"
+   ],
+   "job": "eee7e963-67b2-432b-b56b-5642255d6f84",
+   "index": 1,
+   "prompt": "shared.propHead + \"a group of three townspeople standing and talking with a shopping basket, a group of two women with market bags and a child, two uniformed police officers in long dark coats and peaked caps standing side by side, an empty wooden market stall with its striped awning folded down and bare crates, a small street kiosk with its shutters closed and boards nailed across, a laundry line between two wooden poles with clothes and a wooden chair with a small radio on it, a heavy wooden door reinforced with three different locks and a plank nailed across the bottom, a plain heavy door in a stone frame with one lock and a small lamp above it\" + shared.propTail",
+   "parameters": "shared.propParams, without 'people' in --no, and 'subjects' for 'props' in the head",
+   "references": [
+    "shared.styleRefLocked as --sref"
+   ],
+   "edits": "cut into objects with scripts/cutout-sheet.swift, scaled with scripts/install-props.sh",
+   "why": "No watermark text, everyone seen from the plates' angle, generic uniforms. The chair and radio are not used."
+  },
+  {
+   "id": "props-city",
+   "raw": "refs/raw/props-city-0.webp",
+   "game": [
+    "src/v2/assets/props/banner.webp",
+    "src/v2/assets/props/kiosk.webp",
+    "src/v2/assets/props/chained-law.webp",
+    "src/v2/assets/props/decree-board.webp",
+    "src/v2/assets/props/handbill-column.webp",
+    "src/v2/assets/props/ash-bucket.webp",
+    "src/v2/assets/props/open-cabinet.webp",
+    "src/v2/assets/props/sealed-boxes.webp"
+   ],
+   "job": "e280f748-36ef-4bc5-a7b5-3544a2f49416",
+   "index": 0,
+   "prompt": "shared.propHead + \"a tall teal fabric banner hanging from an iron pole, a sleek teal metal kiosk terminal closed with a paper seal sticker, a wooden lectern with a very thick book chained to it, a wooden board with several official sheets nailed to it each with a red wax seal, a round advertising column covered in layers of colourful paper handbills, a dented metal bucket full of grey ash, an open grey street utility cabinet showing tidy wiring with a hand-drawn diagram taped inside its door, a stack of three sealed metal equipment boxes with padlocks\" + shared.propTail",
+   "parameters": "shared.propParams",
+   "references": [
+    "shared.styleRefLocked as --sref"
+   ],
+   "edits": "cut into objects with scripts/cutout-sheet.swift, scaled with scripts/install-props.sh",
+   "why": "Plain banner with no emblem; every object whole and apart from its neighbours."
+  },
+  {
+   "id": "props-open",
+   "raw": "refs/raw/props-open-3.webp",
+   "game": [
+    "src/v2/assets/props/sensor-box.webp",
+    "src/v2/assets/props/terminal.webp",
+    "src/v2/assets/props/bench.webp",
+    "src/v2/assets/props/ballot-box.webp",
+    "src/v2/assets/props/page-board.webp",
+    "src/v2/assets/props/sheet-screen.webp",
+    "src/v2/assets/props/lantern.webp",
+    "src/v2/assets/props/tally-sign.webp"
+   ],
+   "job": "ea91b695-7a54-41ee-84c4-264eab18e31f",
+   "index": 3,
+   "prompt": "shared.propHead + \"a small grey sensor box without any lens on a short iron post with a paper card hanging from it, a public reading terminal with a small screen on a wooden lectern, a long plain wooden court bench, a wooden ballot box on a small table with faded paper bunting, a wooden wall board with twelve printed pages pinned side by side, a white bedsheet stretched on a wooden frame as a projection screen with a small projector on a crate, a small blue glass lantern hanging from an iron hook stand, a wooden signboard on a post with a chalk tally\" + shared.propTail",
+   "parameters": "shared.propParams",
+   "references": [
+    "shared.styleRefLocked as --sref"
+   ],
+   "edits": "cut into objects with scripts/cutout-sheet.swift, scaled with scripts/install-props.sh",
+   "why": "The only sheet with no stray numbers or letters in the background and nothing cropped."
+  },
+  {
+   "id": "noor-plain",
+   "source": "assets/variants/noor-plain.png",
+   "raw": "refs/raw/char-noor-repaint-2.webp",
+   "game": [
+    "src/assets/figures/noor-plain.webp",
+    "src/assets/characters/noor-plain.webp"
+   ],
+   "job": "6af6628a-19ea-4b5d-ae65-1e3a15ee2030",
+   "index": 2,
+   "prompt": "Noor, a Sudanese woman in her late thirties, deep brown skin, bright orange patterned headscarf, long loose green dress with long sleeves under a flour-dusted cream apron with a bib, her empty hands folded together in front of her apron, arms relaxed at her sides, carrying nothing, full body standing pose, facing the viewer, anime character art, soft cel shading, clean linework, isolated on a plain flat light grey background, no floor shadow --no text, letters, watermark, logo, basket, bread, bag",
+   "parameters": "editor defaults (Niji 8); no other parameters",
+   "references": [
+    "the existing Noor drawing, job d4acddae-59ed-4e08-bd5a-bcf5162259cd index 1: everything outside the erased arms, hands and basket is that image unchanged"
+   ],
+   "edits": "masked region repaint in the Niji editor (nijijourney.com/edit/<job>?index=<n>, Erase brush over the region, new prompt, Submit edit); cut out with rembg isnet-anime, trimmed and scaled by scripts/install-variants.sh",
+   "why": "The same woman, face, scarf, dress and apron untouched; hands folded, no basket. Shown wherever Noor is away from her stall (a cell, the bank, a desk, her door)."
+  },
+  {
+   "id": "brandt-sash",
+   "source": "assets/variants/brandt-sash.png",
+   "raw": "refs/raw/char-brandt-sash-0.webp",
+   "game": [
+    "src/assets/figures/brandt-sash.webp",
+    "src/assets/characters/brandt-sash.webp"
+   ],
+   "job": "89c9dba7-a89c-4011-b6eb-5499d0379027",
+   "index": 0,
+   "prompt": "Councillor Brandt, a heavyset man in his sixties with a thick red-grey beard, expensive navy three-piece suit, a wide crimson silk minister's sash of office worn diagonally across his chest and belly over the waistcoat, from his shoulder down to the opposite hip, with a narrow gold edge, full body standing pose, anime character art, soft cel shading, clean linework, isolated on a plain flat light grey background --no text, letters, watermark, logo, medal, badge",
+   "parameters": "editor defaults (Niji 8); no other parameters",
+   "references": [
+    "the existing Brandt drawing, job daa71ebd-3a2c-475a-9d78-e72cfeb7e3c0 index 3: everything outside the erased chest and belly is that image unchanged"
+   ],
+   "edits": "masked region repaint in the Niji editor (nijijourney.com/edit/<job>?index=<n>, Erase brush over the region, new prompt, Submit edit); cut out with rembg isnet-anime, trimmed and scaled by scripts/install-variants.sh",
+   "why": "Widest, cleanest sash; face, beard and suit untouched. Shown once Brandt has his deal (the brandt_deal flag)."
+  },
+  {
+   "id": "props-crowd",
+   "raw": "refs/raw/props-crowd-0.webp",
+   "game": [
+    "src/v2/assets/props/crowd-c.webp",
+    "src/v2/assets/props/crowd-d.webp",
+    "src/v2/assets/props/crowd-e.webp",
+    "src/v2/assets/props/crowd-f.webp",
+    "src/v2/assets/props/crowd-g.webp"
+   ],
+   "job": "5189f18e-3464-4875-a980-940d4a6c287e",
+   "index": 0,
+   "prompt": "game asset sheet, four separate crowds arranged in two rows on a plain flat light grey background, each crowd isolated with wide empty space around it, every crowd seen from the same high three-quarter isometric angle: a dense crowd of sixteen townspeople of an old Mediterranean port city standing close together and listening, dockers in flat caps, women in shawls and aprons, clerks in waistcoats, a dense crowd of twelve townspeople standing packed together with a few raised hands, a loose crowd of nine townspeople standing and waiting with folded arms, a small crowd of seven townspeople leaning in to listen, full bodies from heads to shoes, muted earthy clothes, painterly anime background art, clean linework, soft even overcast light, no cast shadows",
+   "parameters": "--no text, letters, watermark, logo, scenery, buildings, ground, floor, street, signs, banners --ar 16:9 --niji 8 --stylize 250 --hd --profile 8i65ueh",
+   "references": [
+    "shared.styleRefLocked as --sref"
+   ],
+   "edits": "cut into five groups with scripts/cutout-sheet.swift masks multiplied by a rembg isnet-anime alpha (the sheet's grey ground is too close to the grey clothes for a colour key alone), stray neighbours trimmed, scaled to half size with scripts/install-props.sh so an adult stands 250 plate pixels",
+   "why": "Round-2 critic: v1's day 4 says 'the crowd behind him is large, and growing' and the square showed two market stand-ins. Index 0 has the four densest groups at the plates' own camera angle."
+  }
+ ],
+ "existing": [
+  {
+   "id": "teo, noor, brandt, hollis, ruth, dace",
+   "source": "assets/*.png",
+   "note": "made before v2 in the same account with the same character recipe; reused unchanged"
+  },
+  {
+   "id": "city map",
+   "source": "assets/crops-city-9451f858-3.png",
+   "game": "src/assets/backdrop/city.webp",
+   "note": "made before v2; used as the travel map"
+  }
+ ],
+ "rejected": {
+  "style-a-0.webp": "white vignette around the edges and a fake signature",
+  "style-a-1.webp": "garbled lettering on the hall; strong perspective",
+  "style-a-2.webp": "power lines across the foreground; fountain cropped",
+  "existing-city-topdown-1.webp": "existing aerial variant in perspective, not a plate (not a v2 generation)",
+  "plate-a-0.webp": "camera much closer than the other plates",
+  "plate-a-2.webp": "fades to white in three corners",
+  "plate-a-3.webp": "camera much closer than the other plates; stray mark top right",
+  "plate-b-1.webp": "too close; no open ground",
+  "plate-b-2.webp": "stray number mark; snow patches",
+  "plate-b-3.webp": "snow; almost no walkable ground",
+  "plate-c-1.webp": "the arcade is seen from behind; no counter visible",
+  "plate-c-2.webp": "white corner; stair covers the service door",
+  "plate-c-3.webp": "the street is a narrow strip between roofs",
+  "plate-d-0.webp": "signal box too small to read; less of Dock Street",
+  "plate-d-2.webp": "a roof fills the left third",
+  "plate-d-3.webp": "a roof fills the foreground; little ground",
+  "plate-e-1.webp": "lettering on the walls; courtyard split by a wall",
+  "plate-e-2.webp": "charge desk stands in the open, away from any arch",
+  "plate-e-3.webp": "courtyard too small; battlements cover the foreground",
+  "char-ruler-0/2/3.webp": "0: asymmetric coat blowing sideways; 2: scenery behind the figure; 3: turned three-quarters",
+  "char-wren-0/1/3.webp": "posed like a fashion plate, not like a secretary",
+  "char-vale-0/2/3.webp": "0 and 3: exaggerated lean and stride; 2: a signature in the image",
+  "char-ines-0/2/3.webp": "0: skirt blowing; 2: reads as blood on the apron; 3: turned away",
+  "char-pau-0/1/3.webp": "0: cap raised like a shield; 1: young and squared-up; 3: face hidden",
+  "char-dunya-0/2/3.webp": "0: eyes closed, face hidden; 2 and 3: read twenty years too young",
+  "props-control-0.webp": "camera mast leans; desk crowded against the edge",
+  "props-control-2.webp": "van and mast overlap their neighbours",
+  "props-control-3.webp": "the barrier has POLICE lettered on it",
+  "props-life-0.webp": "watermark-like text in two corners",
+  "props-life-2.webp": "an officer carries a baton and a holster at the ready: reads as a threat, not a patrol",
+  "props-life-3.webp": "an officer has a rifle on his shoulder",
+  "props-city-1.webp": "banner on a loose base, kiosk on a pedestal: neither sits on a street",
+  "props-city-2.webp": "objects cropped at the top edge",
+  "props-city-3.webp": "the banner carries an emblem",
+  "props-open-0.webp": "the sensor is two camera housings: the opposite of the object",
+  "props-open-1.webp": "ghost letters across the background; objects overlap",
+  "props-open-2.webp": "stray numbers in the background; the sensor has a lens",
+  "char-noor-edit-0.webp": "job 19e88a0e (--edit of the original Noor, 'same woman without the basket'): not the character. Lighter skin, another face, a pin-up figure. The edit model does not keep her; --cref and --oref are refused by Niji 8",
+  "char-noor-edit-1.webp": "job 19e88a0e (--edit of the original Noor, 'same woman without the basket'): not the character. Lighter skin, another face, a pin-up figure. The edit model does not keep her; --cref and --oref are refused by Niji 8",
+  "char-noor-edit-2.webp": "job 19e88a0e (--edit of the original Noor, 'same woman without the basket'): not the character. Lighter skin, another face, a pin-up figure. The edit model does not keep her; --cref and --oref are refused by Niji 8",
+  "char-noor-edit-3.webp": "job 19e88a0e (--edit of the original Noor, 'same woman without the basket'): not the character. Lighter skin, another face, a pin-up figure. The edit model does not keep her; --cref and --oref are refused by Niji 8",
+  "char-noor-plain-0.webp": "job 0312bd04 (the original Noor prompt with 'empty hands folded', no reference): pale skin, another face; flat colour, not the first sheet's rendering",
+  "char-noor-plain-1.webp": "job 0312bd04 (the original Noor prompt with 'empty hands folded', no reference): closest, but an older, different woman in a teal robe with a shawl; a signature mark by the foot",
+  "char-noor-plain-2.webp": "job 0312bd04 (the original Noor prompt with 'empty hands folded', no reference): grey background with large letters in it",
+  "char-noor-plain-3.webp": "job 0312bd04 (the original Noor prompt with 'empty hands folded', no reference): turned three-quarters away; salmon scarf; another person",
+  "char-noor-repaint-0.webp": "job 6af6628a (masked repaint of Noor's arms and basket): on-model, but the hands sit low and the wrists twist; index 2 has the clearer hands",
+  "char-noor-repaint-1.webp": "job 6af6628a (masked repaint of Noor's arms and basket): on-model, but splayed fingers with a white smear across them",
+  "char-noor-repaint-3.webp": "job 6af6628a (masked repaint of Noor's arms and basket): on-model, but the hands dissolve into the apron fold",
+  "char-brandt-sash-1.webp": "job 89c9dba7 (masked repaint of Brandt's chest: a minister's sash): on-model and usable; index 0 has the widest sash with the cleanest edge",
+  "char-brandt-sash-2.webp": "job 89c9dba7 (masked repaint of Brandt's chest: a minister's sash): on-model and usable; index 0 has the widest sash with the cleanest edge",
+  "char-brandt-sash-3.webp": "job 89c9dba7 (masked repaint of Brandt's chest: a minister's sash): on-model and usable; index 0 has the widest sash with the cleanest edge",
+  "char-teo-hood-0.webp": "job 8c719d4a (masked repaint of Teo's head and shoulders: hood up, eyes down): hood and pose are right, but the head was redrawn as someone else, with lighter skin and straight hair instead of his locs. Not the character",
+  "char-teo-hood2-0.webp": "job 90238578 (second try, face left unmasked, only the hood repainted): his own face is kept, but the hood is drawn as a floating hat beside the head and the grin is wrong for the state. Teo's change is carried by the text instead",
+  "char-teo-hood-1.webp": "job 8c719d4a (masked repaint of Teo's head and shoulders: hood up, eyes down): hood and pose are right, but the head was redrawn as someone else, with lighter skin and straight hair instead of his locs. Not the character",
+  "char-teo-hood2-1.webp": "job 90238578 (second try, face left unmasked, only the hood repainted): his own face is kept, but the hood is drawn as a floating hat beside the head and the grin is wrong for the state. Teo's change is carried by the text instead",
+  "char-teo-hood-2.webp": "job 8c719d4a (masked repaint of Teo's head and shoulders: hood up, eyes down): hood and pose are right, but the head was redrawn as someone else, with lighter skin and straight hair instead of his locs. Not the character",
+  "char-teo-hood2-2.webp": "job 90238578 (second try, face left unmasked, only the hood repainted): his own face is kept, but the hood is drawn as a floating hat beside the head and the grin is wrong for the state. Teo's change is carried by the text instead",
+  "char-teo-hood-3.webp": "job 8c719d4a (masked repaint of Teo's head and shoulders: hood up, eyes down): hood and pose are right, but the head was redrawn as someone else, with lighter skin and straight hair instead of his locs. Not the character",
+  "char-teo-hood2-3.webp": "job 90238578 (second try, face left unmasked, only the hood repainted): his own face is kept, but the hood is drawn as a floating hat beside the head and the grin is wrong for the state. Teo's change is carried by the text instead",
+  "props-crowd-1.webp": "job 5189f18e (crowd sheet): seen almost straight down, so the people would lie flat on the plates' three-quarter ground",
+  "props-crowd-2.webp": "job 5189f18e (crowd sheet): same too-steep angle as index 1, and two of the crowds run into each other",
+  "props-crowd-3.webp": "job 5189f18e (crowd sheet): usable angle, but thinner groups than index 0; one sheet is enough"
+ },
+ "count": {
+  "grids": 23,
+  "images": 92,
+  "kept": 19,
+  "rejected": 73
+ }
+}

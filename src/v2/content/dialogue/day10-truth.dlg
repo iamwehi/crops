@@ -1,0 +1,248 @@
+# Day 10, fourth season, when Teo still trusts you. v1 dilemma: teo-truth (arrest / trial / deal).
+# Dace argues tonight, before the date. Teo argues saying it in front of everyone. Wren, and
+# then Brandt himself on the steps, argue that nobody dies and nobody is a martyr.
+# Hidden and kept hidden until v1's own results: what each ending leaves standing.
+
+=== day.teo-truth.brief
+@card The fourth season | Teo tells the truth
+@v1 act
+Midnight. A knock at the loggia door. It is not Wren's knock, which is two. This one is a single knock, and then, after a long while, another.
+@v1 prompt
+Wren arrives nine minutes later with a coat over whatever she sleeps in. The night porter has had the sense to fetch her.
+WREN: I have sent for the Sergeant. I have told him nothing. He is under the arcade and he is not pleased.
+WREN: And there is a man on the hall steps. It is the Councillor. He is alone. He says that he will wait.
+-> tt.brief.hub
+
+=== tt.brief.hub
+* {once} "What would you do?" -> tt.brief.cost
+* {once} "How does Brandt know?" -> tt.brief.know
+* Go back in to the boy. -> tt.brief.leave
+
+=== tt.brief.cost
+WREN: The dull thing. Nobody dies, and nobody becomes a martyr.
+WREN: The Councillor wants a chair. Give him a small one, where I can see him, with a large ledger attached. I have managed worse men than him with a ledger.
+WREN: I know what it is called. I have also buried two Rulers, and neither of them died of a compromise.
+NERVE 8: A cell, a courtroom, or a chair. She has picked the one in which nobody has to be carried anywhere.
+@set heard_wren_chair
+-> tt.brief.hub
+
+=== tt.brief.know
+WREN: The boy crossed an empty square under nine lamps at a quarter to twelve. I should think that half the city knows.
+-> tt.brief.hub
+
+=== tt.brief.leave
+WREN: I will be at my table. I have brought the seal, in case it is wanted. I have also brought the kettle.
+@time 5
+-> END
+
+=== tt.wren
+[heard_wren_chair] WREN: A small chair and a large ledger. I have not changed my mind in the last ten minutes.
+[!heard_wren_chair] WREN: If you want the dull course, ask me for it. Somebody ought to state it tonight.
+-> END
+
+# ---------------------------------------------------------------- the loggia: Teo
+
+=== arc.teo-truth.scene
+[seen.tt.teo.open] -> tt.teo.back
+-> tt.teo.open
+
+=== tt.teo.open
+Teo is standing at the balustrade with his hood down and the laptop shut against his chest, and both arms round it.
+[flag.teo_owned_up] TEO: You told me the car was yours. You could have said no. So.
+[!flag.teo_owned_up & flag.teo_trusts_you] TEO: You told them to ask me. You could have just looked. So.
+[!flag.teo_owned_up & !flag.teo_trusts_you & flag.teo_listened] TEO: You read the whole thing. On the roof. Nobody had. So.
+[!flag.teo_owned_up & !flag.teo_trusts_you & !flag.teo_listened] TEO: You signed it. You actually signed it. So.
+TEO: It isn't weed.
+-> tt.teo.hub
+
+=== tt.teo.back
+TEO: I'm still here. I thought about going. I'm still here.
+-> tt.teo.hub
+
+=== tt.teo.hub
+* {once} "From the beginning." -> tt.teo.start
+* [heard_teo_all] {once} "What do you want to happen now?" -> tt.teo.trial
+* [seen.tt.teo.trial] {red hearth 9 teo_after} "And what happens to you, if you say it in the hall?" -> tt.teo.after | tt.teo.after.fail
+    + 1 [visited.walk-3/teo-roof] He asked you a question on the roof once, and took it back
+    + 1 [heard_dace_tonight] Dace has said the boy goes home
+    + 1 [seen.tp.pau.asked] His father told you what the boy's word is worth
+* [heard_teo_all] {once} "Who knows that you are here?" -> tt.teo.who
+* {needs heard_brandt_offer: The man this is all about is standing on your steps, alone, at midnight. You have not asked him why.} "I have decided." -> tt.decide
+* "Stay here. Nobody will come in." -> END
+
+=== tt.teo.start
+TEO: It was leaflets. I fixed their printer. He answers letters. He answered mine.
+TEO: Then it was carrying boxes. Then one night one of the boxes was too heavy to be paper. I carried it anyway. That's the part. I carried it anyway.
+TEO: There are sixty rifles. There's a date. There are forty-one names, and mine is the last one. They put me down as "printer".
+He opens the laptop and turns it round. It is all there, in columns, as tidy as homework.
+THREAT MODEL 8: Assume sixty rifles and a date. He has brought you the whole of it, and it has his own name in it.
+@set heard_teo_all
+-> tt.teo.hub
+
+=== tt.teo.trial
+TEO: I'll say it. In the hall, with everybody there, with my name. All of it. The box as well.
+TEO: If it's you and the Sergeant in a room, then it's your word. Half this city thinks you would say anything about him. If I say it, and they can read the messages for themselves, and they're his own people's messages, then it isn't you. It's them.
+[locked.teo-truth/trial] TEO: Except I can't, can I. His law. It's "classified digital evidence". Only the Authority may read it, and that's you and him. I looked it up on the way here. He wrote the thing that stops me.
+COMMONS 8: He does not want to be believed. He wants forty-one families to be able to check.
+-> tt.teo.hub
+
+=== tt.teo.after
+TEO: I'm in it. I carried the box. There's a court for that as well.
+TEO: And afterwards I live here. Forty names. I'm at school with two of their kids. One of them lent me a bike pump last week.
+TEO: I know. I thought about it for three weeks. That's what "not yet" was.
+HEARTH: He has worked out what it costs him to the nearest bicycle pump, and he knocked anyway.
+@set teo_after
+@xp 12
+-> tt.teo.hub
+
+=== tt.teo.after.fail
+TEO: Does that matter?
+He pulls the laptop a little closer. Evidently it does, and evidently he is not going to say so.
+-> tt.teo.hub
+
+=== tt.teo.who
+TEO: Nobody. I came round by the fish market.
+He looks at the dark window that gives on the hall steps.
+TEO: I thought nobody.
+-> tt.teo.hub
+
+# ---------------------------------------------------------------- the arcade: Dace
+
+=== tt.dace
+[seen.tt.dace.open] -> tt.dace.hub
+-> tt.dace.open
+
+=== tt.dace.open
+Dace has his tunic buttoned wrong by one, and has not noticed.
+DACE: Your secretary got me out of bed and would not say why. Then I saw who is on the steps.
+-> tt.dace.hub
+
+=== tt.dace.hub
+* {once} "Suppose I told you: rifles on Dock Street, and a date." -> tt.dace.tonight
+* [heard_dace_tonight] {once} "And the boy who brought it?" -> tt.dace.boy
+* "Wait here, Sergeant." -> END
+
+=== tt.dace.tonight
+DACE: Then tonight. Now. Before he is back among them.
+DACE: I can wake twelve men in half an hour. We take him here, on the steps. He has made that easy. We take his lieutenants in their beds, and the crates before it's light.
+DACE: A court takes three weeks to sit. For three weeks they would know that we know, and they would still have the rifles. I don't have a date in my hand. You do. Is it more than three weeks off?
+DACE: It will not look well. I know what it will look like. I would rather explain an arrest than a funeral.
+NERVE 8: Twelve men, half an hour, and one man standing by himself on the steps. He is not wrong that it is easy.
+@set heard_dace_tonight
+-> tt.dace.hub
+
+=== tt.dace.boy
+DACE: Goes home to his mother. He walked in here on his own feet. I'll not forget that.
+[flag.teo_questioned] DACE: I had him in a room once for a great deal less, and got nothing. You have had all of it for the asking. I'll think about that some other night.
+-> tt.dace.hub
+
+# ---------------------------------------------------------------- the steps: Brandt
+
+=== tt.brandt
+[seen.tt.brandt.open] -> tt.brandt.hub
+-> tt.brandt.open
+
+=== tt.brandt.open
+Brandt is alone on the hall steps with no card in his pocket and nobody round him, and his hands behind his back as they always are.
+BRANDT: The boy crossed the Square at a quarter to twelve. One of mine saw him go. I thought I would save your Sergeant the drive.
+-> tt.brandt.hub
+
+=== tt.brandt.hub
+* {once} "You know what he has told me." -> tt.brandt.know
+* {once} "Why are you here?" -> tt.brandt.offer
+* [heard_brandt_offer] {red tell 9 brandt_most} "If you told them to go home, would they?" -> tt.brandt.most | tt.brandt.most.fail
+    + 1 [brandt_carry] He has told you before what he can carry into that room
+    + 1 [heard_teo_all] You know how many names there are
+    + 1 [brandt_lose] You have seen him look for the face that goes with losing
+* {once} "You put a rifle crate in a schoolboy's arms." -> tt.brandt.boy
+* "Stay where you are, Councillor." -> END
+
+=== tt.brandt.know
+BRANDT: I can guess the size of it. He is an honest boy. It is why I liked him. It is why I ought never to have let him near the crates.
+-> tt.brandt.hub
+
+=== tt.brandt.offer
+BRANDT: To be of use before I am arrested. Listen to me.
+BRANDT: There are forty men who will do something stupid on a certain morning unless somebody they believe tells them not to. That is me. It is nobody else. It is certainly not you.
+BRANDT: Put me in a cell tonight and you have forty men, a date, and a martyr. Put me in the dock and you have me for three weeks, making speeches, with the newspapers in the front row.
+BRANDT: Or give me a chair. Harbors. Works. I do not care which. Something I can carry into that warehouse and call a victory. Then they go home. Nobody is shot. Nobody's son goes to a cell. You'll have noticed whose son I mean.
+BRANDT: And we do not speak of tonight. That is the price. It is a cheap one.
+SOAPBOX 8: We know that a room will go home for one voice and for no other. He is not lying about that.
+@set heard_brandt_offer
+-> tt.brandt.hub
+
+=== tt.brandt.most
+BRANDT: Most.
+He says it again, more quietly, and it is not the same word the second time.
+BRANDT: Most. There are four or five I could not swear to. They were mine in the spring.
+TELL: He counted them on his fingers, inside his coat pocket. You saw the cloth move.
+@set brandt_most
+@xp 12
+-> tt.brandt.hub
+
+=== tt.brandt.most.fail
+BRANDT: They would go home if I asked them to walk into the harbor. Don't insult them.
+It is a splendid answer. There is nowhere in it to put a second question.
+-> tt.brandt.hub
+
+=== tt.brandt.boy
+BRANDT: I let a schoolboy hold a door. I have been sorry for smaller things for longer.
+BRANDT: He wanted to be of use. Everybody else in this city wanted him to be quiet. I include you in that, or I don't, as the case may be. You will know which.
+-> tt.brandt.hub
+
+# ---------------------------------------------------------------- the loggia: the decision
+
+=== tt.decide
+The laptop is open on your desk between you. Through the window, on the steps, a large man is standing very still under a lamp.
+@v1 clues
+TEO: Okay. What happens?
+* {decide teo-truth/arrest} -> tt.after.arrest
+* {decide teo-truth/trial} -> tt.after.trial
+* {decide teo-truth/deal} -> tt.after.deal
+* Not yet. -> tt.notyet
+
+=== tt.notyet
+TEO: I can't go home and come back. I can only do this once.
+-> END
+
+=== tt.after.arrest
+Dace needs twenty minutes, not thirty. On the steps Brandt watches the twelve of them come across the Square, and holds out his wrists before he is asked.
+BRANDT: Mind the cuffs, Sergeant. I bruise.
+@fade
+@v1 result
+Teo walks home across the Square in the gray light with his hood up. Nobody stops him. One of Dace's men nods to him, and he does not nod back.
+[heard_dace_tonight] DACE: The Councillor and his six lieutenants, every one in his bed. No shot fired. Nobody has asked me for a warrant, and I have not got one.
+[brandt_most] TELL: Four or five that he could not swear to. Not one of them was among the six.
+[teo_after] HEARTH: He will not have to stand up in the hall. He did not ask to be let off that.
+SOAPBOX 8: We can hear the word already, from the direction of the docks. It is "coup", and it carries well.
+@time 30
+-> END
+
+=== tt.after.trial
+TEO: Okay.
+He shuts the laptop, and opens it again, and checks that it is all still there.
+@fade
+Three weeks. The hall is full to the doors every day. The messages are read out by a clerk with a flat voice, one after another, and he is not allowed to skip the dull ones.
+@v1 result
+Teo gives his evidence standing up, because he says he cannot do it sitting. When he comes to the box that was too heavy he stops. Then he says it, and looks along the second row at a boy he goes to school with.
+Brandt, in the dock, listens to his own people's messages with his chin on his fist. He does not once interrupt.
+[brandt_most] TELL: Most of them walk away. You count the ones who stay in their seats at the end. There are four or five.
+[teo_after] HEARTH: Nobody lends him a bicycle pump this week. One boy does carry his bag down the hall steps, without a word, and gives it back at the bottom.
+COMMONS 8: Nobody had to take your word for any of it. That was the whole of his idea.
+@time 30
+-> END
+
+=== tt.after.deal
+You go down to the steps yourself. Brandt takes your hand in both of his, under the lamp, where the Square can see it done.
+BRANDT: Works. I'll take Works. I have always thought the drains were a disgrace.
+@fade
+@v1 result
+There is a sash now. He wears it over the same coat.
+Teo is still at the balustrade when you come back up.
+TEO: That's it? He gets a ministry.
+TEO: You listened. I never said you would do what I wanted. I know I never said that.
+[heard_wren_chair] WREN: A small chair. I will have the large ledger sent round to him in the morning.
+[brandt_most] TELL: He will stand them down, and most of them will go. He never did give you a number for the others.
+NERVE 8: No cells, no dock, no funeral. The Square is exactly as quiet tonight as it was last night.
+@time 30
+-> END

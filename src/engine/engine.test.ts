@@ -35,7 +35,7 @@ const clone = (): StoryContent => structuredClone(CONTENT);
 
 // The two extremes, played deterministically.
 const CROPS_PATH = ['release', 'open-payments', 'sign', 'elections', 'audit', 'publish', 'comment', 'talk', 'sensors', 'trial', 'simplify', 'ask'];
-const CONTROL_PATH = ['detain', 'back-ruth', 'question', 'rigged', 'certificate', 'deport', 'pass', 'messages', 'build', 'punish', 'grant', 'arrest'];
+const CONTROL_PATH = ['detain', 'question', 'rigged', 'certificate', 'deport', 'pass', 'messages', 'build', 'punish', 'grant', 'arrest'];
 
 describe('rng', () => {
   it('mulberry32 is deterministic and in [0, 1)', () => {
@@ -122,13 +122,26 @@ describe('story structure', () => {
     expect(plannedLength(story)).toBe(12);
   });
 
-  it('every complete run makes exactly 12 decisions, through the acts in order', () => {
+  it('every complete run makes 12 decisions through the acts in order, or 11 if Noor was detained', () => {
     for (const run of samplePaths(3, story, 300)) {
-      expect(run.steps).toHaveLength(12);
+      const detained = run.steps[0]!.option.id === 'detain';
+      expect(run.steps).toHaveLength(detained ? 11 : 12);
       const acts = run.steps.map((s) => s.node.act);
-      expect(acts).toEqual([0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3]);
+      expect(acts).toEqual(detained ? [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3] : [0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3]);
+      expect(run.steps.some((s) => s.arc.id === 'bank-account')).toBe(!detained);
       expect(run.walkaway).not.toBeNull();
     }
+  });
+
+  it('nobody asks for a bank account for a woman in a cell: detaining Noor drops that arc', () => {
+    const run = startRun(1, story);
+    expect(run.current!.actArcs).toEqual(['papers-please', 'bank-account', 'teo-bill', 'brandt-elections']);
+    choose(run, 'detain');
+    expect(run.current!.arcId).toBe('teo-bill');
+    expect(run.current!.actArcs).toEqual(['papers-please', 'teo-bill', 'brandt-elections']);
+    const free = startRun(1, story);
+    choose(free, 'release');
+    expect(free.current!.arcId).toBe('bank-account');
   });
 
   it('the whole act is known when it starts, so the player can preview every arc', () => {
@@ -208,12 +221,12 @@ describe('locks across acts', () => {
     const run = playChoices(1, story, CROPS_PATH.slice(0, 7));
     expect(run.current!.arcId).toBe('teo-parents');
     expect(nodeOptions(run.current!, story).map((o) => o.id)).not.toContain('messages');
-    const control = playChoices(1, story, CONTROL_PATH.slice(0, 7));
+    const control = playChoices(1, story, CONTROL_PATH.slice(0, 6));
     expect(nodeOptions(control.current!, story).map((o) => o.id)).toContain('messages');
   });
 
   it("Brandt's unreadable law makes an open trial impossible", () => {
-    const run = playChoices(1, story, CONTROL_PATH.slice(0, 9));
+    const run = playChoices(1, story, CONTROL_PATH.slice(0, 8));
     const trial = getArc(story, run.current!.arcId).options.find((o) => o.id === 'trial')!;
     expect(lockReason(run.current!.state, trial)).toMatch(/classified/);
   });
@@ -303,6 +316,34 @@ describe('walkaway test', () => {
       if (f.includes('brandt_exposed') || f.includes('brandt_arrested')) expect(w.successorName).not.toBe('Councillor Brandt');
       if (f.includes('hollis_arrested')) expect(w.successorName).not.toBe('Hollis');
     }
+  });
+
+  it('a boy you sent to juvenile court does not inherit the city', () => {
+    const base = { cr: 3, os: 3, pr: 3, se: 3 };
+    expect(walkaway(state({ ...base, flags: ['teo_heard'] }), story, 1).successorName).toBe('Teo');
+    const charged = walkaway(state({ ...base, flags: ['teo_heard', 'teo_punished'] }), story, 1);
+    expect(charged.successor.id).toBe('steward');
+    expect(charged.successorName).toBe('A forgettable councillor');
+    expect(charged.epilogues.find((e) => e.character.id === 'teo')!.text).toMatch(/juvenile court/);
+  });
+
+  it('Brandt takes the chair only by his deal, and never rebels against himself', () => {
+    for (const run of samplePaths(29, story, 3000)) {
+      const w = run.walkaway!;
+      if (w.successorName === 'Councillor Brandt') {
+        expect(w.before.flags).toContain('brandt_deal');
+        expect(w.catastrophe.id).not.toBe('rebellion');
+      }
+      // The rebellion nobody stopped is led by Brandt, so he is not the one it rises against.
+      if (w.before.flags.includes('teo_punished')) {
+        expect(w.catastrophe.id).toBe('rebellion');
+        expect(w.successorName).not.toBe('Councillor Brandt');
+      }
+      expect(w.before.flags).not.toContain('brandt_rules');
+    }
+    // A deal with someone else in the chair still leaves the rebellion possible.
+    const later = new Set(Array.from({ length: 300 }, (_, seed) => walkaway(state({ pr: -5, flags: ['brandt_deal'] }), story, seed).catastrophe.id));
+    expect(later.has('rebellion')).toBe(true);
   });
 
   it('the CROPS path passes and the control path fails, for every seed', () => {
@@ -411,7 +452,7 @@ describe('state', () => {
 describe('snapshot', () => {
   it('number of distinct complete paths', () => {
     // Changes whenever content changes; update deliberately.
-    expect(countPaths(story)).toBe(766233);
+    expect(countPaths(story)).toBe(591903);
   });
 
   it('runs can always be completed from a fresh start', () => {

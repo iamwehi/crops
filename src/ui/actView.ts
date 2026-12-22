@@ -267,9 +267,9 @@ export function renderWalkaway(container: HTMLElement, run: Run, debug: boolean,
       ...(note ? [el('span', { class: 'tile-note', text: note })] : []),
     );
 
-  const replay = el('button', { type: 'button', class: 'primary', text: 'Replay same seed' });
+  const replay = el('button', { type: 'button', class: 'primary', text: 'Play this run again' });
   replay.addEventListener('click', handlers.onReplay);
-  const fresh = el('button', { type: 'button', text: 'New seed' });
+  const fresh = el('button', { type: 'button', text: 'New run' });
   fresh.addEventListener('click', handlers.onNewSeed);
 
   const tyrant = w.successor.axis !== undefined;

@@ -1,0 +1,186 @@
+{
+"ash-bucket": [
+52,
+80
+],
+"ballot-box": [
+165,
+190
+],
+"banner": [
+180,
+330
+],
+"barrier": [
+140,
+150
+],
+"bench": [
+283,
+225
+],
+"boarded-kiosk": [
+195,
+300
+],
+"camera-mast": [
+206,
+520
+],
+"chained-law": [
+133,
+200
+],
+"crowd-a": [
+270,
+270
+],
+"crowd-b": [
+253,
+260
+],
+"crowd-c": [
+542,
+370
+],
+"crowd-d": [
+562,
+377
+],
+"crowd-e": [
+233,
+324
+],
+"crowd-f": [
+323,
+333
+],
+"crowd-g": [
+336,
+344
+],
+"decree-board": [
+172,
+215
+],
+"empty-stall": [
+243,
+250
+],
+"filing-cabinet": [
+102,
+230
+],
+"handbill-column": [
+140,
+250
+],
+"kiosk": [
+147,
+260
+],
+"lantern": [
+106,
+240
+],
+"laundry": [
+251,
+260
+],
+"loudspeaker": [
+200,
+230
+],
+"notice-stand": [
+150,
+260
+],
+"open-cabinet": [
+207,
+210
+],
+"padlocked-door": [
+140,
+290
+],
+"page-board": [
+266,
+290
+],
+"patch-a-layered": [
+477,
+252
+],
+"patch-a-posters": [
+162,
+152
+],
+"patch-a-scraped": [
+984,
+507
+],
+"patch-b-planks": [
+294,
+225
+],
+"patch-b-scraped": [
+253,
+259
+],
+"patch-b-shutters": [
+947,
+176
+],
+"patch-c-door": [
+56,
+118
+],
+"patch-d-posters": [
+174,
+174
+],
+"patch-e-door": [
+240,
+176
+],
+"patched-door": [
+211,
+270
+],
+"patrol": [
+232,
+270
+],
+"plain-door": [
+229,
+280
+],
+"register-desk": [
+183,
+200
+],
+"sealed-boxes": [
+119,
+150
+],
+"sensor-box": [
+113,
+260
+],
+"sheet-screen": [
+254,
+250
+],
+"tally-sign": [
+123,
+215
+],
+"terminal": [
+130,
+200
+],
+"van": [
+428,
+400
+]
+}

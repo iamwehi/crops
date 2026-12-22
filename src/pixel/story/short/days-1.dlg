@@ -1,0 +1,310 @@
+# The pixel game's own short script. Same decrees, same people, far fewer words than v2, but let them talk:
+# people joke, interrupt, complain and change the subject. A talk is three to five lines and one answer.
+# Every day: Wren says what happened and whom to see. The presenter opens one decree; every other
+# one is opened by a talk with somebody in the city (see leads.ts). What a decree does is v1's text.
+
+# ================================================================ day 1: papers, please
+=== day.papers-please.brief
+WREN: Good morning. You have ink on your chin, and Sergeant Dace has arrested a baker. I would deal with the chin first, but he is not a patient man.
+WREN: Her name is Noor. No papers, two children, and by all accounts a very good loaf. He wants your seal on the arrest before the bread goes cold.
+WREN: Hear him out at the market, then hear her. And stop by the bank on your way. Ruth writes everybody down in a book, and she has been dying to tell somebody why.
+WREN: I see that you met something by the lamp last night. The last ruler met them too. I trim the wick, I put it out at dusk, and I do not ask.
+-> END
+
+=== arc.papers-please.scene
+[seen.pp.hub] -> pp.back
+DACE: Morning, sir! Caught her in the act. Twelve loaves, sold through that board over there, and the board hasn't got a license. Not so much as a stamp!
+NOOR: It is a plank, Sergeant. You want a license for a plank.
+DACE: You see what I'm dealing with? I hold her, I take the board down, and by Monday nobody in this market is confused about anything.
+TELL 8: He has not looked at the bread once. He is working quite hard at it.
+-> pp.hub
+=== pp.back
+DACE: Well, sir? I've been standing next to warm bread for an hour. I'm only human.
+-> pp.hub
+=== pp.hub
+[pp_noor & pp_ruth & !seen.pp.press] -> pp.press
+* {decide papers-please/detain} -> arc.papers-please.after.detain
+* {needs pp_noor: First hear Noor, the baker, at her bread stall.} {decide papers-please/release} -> arc.papers-please.after.release
+* {needs pp_ruth: First hear Ruth, the bank manager, on Bank Row.} {decide papers-please/register} -> arc.papers-please.after.register
+* Give me a moment, Sergeant. -> END
+
+=== pp.press
+A boy runs up with a note. It is in Wren's handwriting, and she has pressed so hard that the pen went through.
+WREN: "Put her in the register. I must insist. There are two children who are in no school, because on paper there are no children."
+WREN: "I cannot send a teacher, or a doctor, or a loaf, to somebody I have not written down. Let her go by all means. But write her down first. W."
+DACE: She's never sent ME a note.
+-> pp.hub
+
+=== pp.noor
+[pp_noor] -> pp.noor.again
+@set pp_noor
+NOOR: So you are the new one. You are taller than the last, and he never bought anything either.
+NOOR: Here is my great crime. I pin up a card that says "twelve loaves", and nine people write their names under it. One of the nine was the Sergeant. He likes the seeded ones.
+NOOR: I had papers once, very handsome ones. They are in a country that I left at night, with a child under each arm. Those two are upstairs now, being quiet, and they are never quiet.
+* "And who does your board hurt?" -> pp.noor.board
+* "A rule is a rule, even for good bread." -> pp.noor.rule
+=== pp.noor.board
+NOOR: The baker across the road, a little. His bread is terrible! Otherwise nobody. It is a wall with bread on it. Let me go home, and it will still be a wall tomorrow.
+@doctrine licences
+-> END
+=== pp.noor.rule
+NOOR: Fine. Then hold me, and hold your head up while you do it. But tell me which rule, slowly, so that I can explain it to a six-year-old.
+@doctrine steady-hand
+-> END
+=== pp.noor.again
+NOOR: Still here, still arrested. Take a roll while you think. If the Sergeant asks, you found it.
+-> END
+
+=== pp.ruth
+[pp_ruth] -> pp.ruth.again
+@set pp_ruth
+RUTH: The baker? Oh, for heaven's sake. He'll have her in a cell, he'll lose the key, and I shall have to read about it.
+RUTH: You needn't lock a person up to know where she is. Write her down! Name, face, address, in a nice big register. She sleeps in her own bed, and on Monday you know which door to knock on.
+RUTH: I have four thousand people in mine. I say good night to it. That was a joke. Mostly.
+THREAT MODEL 8: A list of doors to knock on. It will work just as well for whoever has it after you.
+* "A name in a book never hurt anybody." -> pp.ruth.yes
+* "And who else gets to read this book?" -> pp.ruth.no
+=== pp.ruth.again
+RUTH: Name, face, address. It takes four minutes. I have timed it.
+-> END
+
+=== pp.ruth.yes
+RUTH: Thank you! Twenty-six years I've been saying so, and you are the first person to agree before lunch.
+@doctrine name-to-knock-on
+-> END
+=== pp.ruth.no
+RUTH: Whoever is entitled to. And who is entitled does change from time to time, now that you say it aloud. I wish you hadn't.
+-> END
+
+=== pp.dunya
+[pp_dunya] -> pp.dunya.again
+@set pp_dunya
+DUNYA: Her two are at my table, eating my soup, and they said "thank you". Both of them! Children that polite are frightened out of their wits.
+DUNYA: You go and fix it. I can't have manners like that in my kitchen. It upsets the cat.
+-> END
+=== pp.dunya.again
+DUNYA: They have washed the bowls. Nobody asked them to! Go and fix it, I said.
+-> END
+
+=== pp.street
+[pp_street] -> pp.street.again
+@set pp_street
+BAKER: I paid for my stamp, and she didn't, and that's all I'm saying on the matter.
+FISHSELLER: He's been saying it since six o'clock.
+BAKER: It's very good bread! That's what makes me so angry!
+-> END
+=== pp.street.again
+FISHSELLER: Don't start him off again, I beg you.
+-> END
+
+=== pp.onlookers
+[pp_onlookers] -> pp.onlookers.again
+@set pp_onlookers
+WOMAN: Hush, that's the new one. Look at the hat! I bet you a mackerel it's all over by lunch.
+They are waiting to see what sort of ruler you are. So, a little, are you.
+@doctrine the-room
+-> END
+=== pp.onlookers.again
+WOMAN: Not yet? I've got a mackerel riding on this!
+-> END
+
+# ================================================================ day 2: an account of her own
+=== day.bank-account.brief
+WREN: Good news first. Noor has found proper work at the harbor, counting crates at night. The paymaster says that she corrected his sums in the interview.
+WREN: Now the rest of it. He pays into bank accounts, and the bank will not open one for her. Ruth has a form about it. Ruth has a form about most things.
+WREN: Start with Ruth, at her counter. Then find Noor, under the arcade, and come back up and ask me what your seal can do. It is quicker than any form, and that is exactly what worries me.
+-> END
+
+=== arc.bank-account.scene
+[seen.ba.hub] -> ba.back
+RUTH: Before you say a word, I like her! She was perfectly civil. But there are eleven boxes on this form, and she can fill in two of them, and one of those is "Name".
+RUTH: You think I'm fussy. I once opened an account for a man with one box filled in and a beautiful coat. Forty families had their savings in what he did next.
+RUTH: It isn't personal. It's the rules. I wrote four of them myself, the week after the coat.
+HEARTH 8: She can still tell you which Friday it was, and what the weather did.
+-> ba.hub
+=== ba.back
+RUTH: Back again? I've sharpened the pencil. That's as far as I can go without a decision.
+-> ba.hub
+=== ba.hub
+[ba_noor & ba_wren & !seen.ba.press] -> ba.press
+* {decide bank-account/back-ruth} -> arc.bank-account.after.back-ruth
+* {needs ba_wren: First ask Wren, your secretary, at your desk.} {decide bank-account/order} -> arc.bank-account.after.order
+* {needs ba_noor: First hear Noor, the baker, under the arcade.} {decide bank-account/open-payments} -> arc.bank-account.after.open-payments
+* Keep the pencil sharp. -> END
+
+=== ba.press
+RUTH: Wait. Before you decide. Order me to do it. Please! I can't sign for her, it's against four of my own rules. But if YOU sign, then I only did as I was told.
+RUTH: She starts tonight. The rent is due on Friday. That network on the envelope is very pretty, and it will be ready in the spring. Where does she sleep until the spring?
+RUTH: One line. I have the form here. I have already filled in your name.
+-> ba.hub
+
+=== ba.noor
+[ba_noor] -> ba.noor.again
+@set ba_noor
+NOOR: "Years at previous address." What do I write? "Eleven, and then it was on fire"? There is only room for a number.
+NOOR: Do you know what is funny? I do not even want her bank. I want to be paid! Everybody talks as if those were the same thing.
+She turns over an envelope and draws dots, then lines between the dots, very fast. It is a network that anybody can join, with nobody in the middle to say no.
+* "That looks expensive." -> ba.noor.cost
+* "Where does a baker learn to draw that?" -> ba.noor.where
+=== ba.noor.cost
+NOOR: Horribly! Once. And then it costs nothing, for everybody, for good. The bank will hate it, and she will tell you so on a form.
+-> END
+=== ba.noor.where
+NOOR: At work. Before the bread. It was a very dull office, you would not have liked it. Is that the time?
+TELL 8: She has folded the envelope smaller and smaller while she said that. It is the size of a stamp now.
+-> END
+=== ba.noor.again
+NOOR: Keep the envelope. I have more envelopes than I have money, and that is rather the whole problem.
+-> END
+
+=== ba.wren
+[ba_wren] -> ba.wren.again
+@set ba_wren
+WREN: The seal? You write one line, "Open the account", and you lean on it. The bank must obey, and she is paid by Friday. I could have the wax warm in a minute.
+WREN: No meeting, no form, no argument. The last ruler was so fond of it that we ran out of wax in March.
+KEYRING 8: The hand that can order an account open can order one shut, and just as fast.
+-> END
+=== ba.wren.again
+WREN: One line and some wax. I will be here, with the wax, having my doubts.
+-> END
+
+# ================================================================ day 3: the boy's bill
+=== day.teo-bill.brief
+WREN: There is a boy at the foot of the steps. He has been there since seven, he has ironed his own shirt, and he has missed a bit at the back. Please don't mention it.
+WREN: His name is Teo, he is sixteen, and he has written a law. I read it. It is better than most of what crosses this desk, and I include what you signed on Tuesday.
+WREN: Dace thinks somebody put him up to it. And before you sign anything about who may write on walls, go and ask Dunya at the market about her onions. Bring time.
+WREN: You asked me what they are, the things at night. I do not know. But I listened at the window, and one of them was reciting the salt tax. We have not had a salt tax for thirty years.
+-> END
+
+=== arc.teo-bill.scene
+[seen.tb.hub] -> tb.back
+TEO: Okay. Hi. Excellency. Sir. So it's six clauses, it was nine but three were just me being angry.
+TEO: Anybody can publish anything, no license. If it's a lie and it hurts you, you go to court, and only a court can take it down. Not Dace. Not even you. Sorry. That's sort of the point.
+TEO: I know I'm sixteen, everybody keeps telling me like it's news. It's still right, though.
+-> tb.hub
+=== tb.back
+TEO: Did you read it? You can say if it's bad. It isn't, but you can say.
+-> tb.hub
+=== tb.hub
+[tb_dunya & tb_dace & !seen.tb.press] -> tb.press
+* {decide teo-bill/sign} -> arc.teo-bill.after.sign
+* {needs tb_dunya: First hear Dunya, who sells onions, at the upper market.} {decide teo-bill/file} -> arc.teo-bill.after.file
+* {needs tb_dace: First hear Sergeant Dace, under the arcade.} {decide teo-bill/question} -> arc.teo-bill.after.question
+* Let me read it once more. -> END
+
+=== tb.press
+Wren has come across the terrace. She never comes across the terrace.
+WREN: File it. I am asking you as a favor, and I have not asked for one in nineteen years. Not "no". Only "not this season".
+WREN: There was a baker here before Noor. Somebody wrote on a wall that he put chalk in the flour. It was a lie, and the court said so, seven weeks after they had burned down his shop.
+TEO: That's... okay, that's actually a fair point. I still think I'm right. But that's really horrible.
+-> tb.hub
+
+=== tb.dunya
+[tb_dunya] -> tb.dunya.again
+@set tb_dunya
+DUNYA: Smell that. Go on, smell it! Is that a rotten onion? No! But somebody wrote ROTTEN ONIONS on the board, with my name and a little drawing, and it hung there for nine days.
+DUNYA: Nine days I stood here with the best onions in the city, and people crossed the road. Under your boy's law it hangs until a judge has time for onions. When does a judge have time for onions?
+DUNYA: He's a sweet boy. He carries my crates. Thank him nicely, and put it in a very deep drawer.
+SPINE 8: It was one bad week, and she is still furious. She has also just told you all of it, at the top of her voice, without a license.
+-> END
+=== tb.dunya.again
+DUNYA: You have heard about the onions. Now buy an onion.
+-> END
+
+=== tb.dace
+[tb_dace] -> tb.dace.again
+@set tb_dace
+DACE: Six clauses, sir, and every comma where it should be. When I was sixteen I couldn't spell "clause". Somebody's behind that lad.
+DACE: Let me have him for an afternoon. A chair, a table, a few questions. I'd give him a sandwich.
+* "He is sixteen, Sergeant!" -> tb.dace.no
+* "Behind him? Who?" -> tb.dace.who
+=== tb.dace.no
+DACE: Then it'll be a short afternoon and a small sandwich.
+-> END
+=== tb.dace.who
+DACE: If I knew that, sir, I wouldn't need the afternoon. That's the whole beauty of an afternoon.
+THRESHOLD 8: You open a file to ask one question. Nobody has ever told you how one gets closed.
+-> END
+=== tb.dace.again
+DACE: Ham, if he likes ham. I'm not a monster, sir.
+-> END
+
+# ================================================================ day 4: elections
+=== day.brandt-elections.brief
+WREN: Do you hear that? That is Councillor Brandt. He is not using a megaphone. He has never needed one.
+WREN: He wants elections, he wants them now, and he has brought four hundred people to want them with him. Some of them have brought lunch.
+WREN: Dace is over by the radio mast, counting heads. Ruth is at the bank, counting something else. I would see them both before you go down there and open your mouth.
+WREN: Oh, and the harbor master counts nine gray ships across the strait. The empire's. They are not doing anything. They have been not doing anything since Sunday.
+-> END
+
+=== arc.brandt-elections.scene
+[seen.be.hub] -> be.back
+BRANDT: There you are at last! My friends, look who has come down the stairs! We were beginning to think that they had taken the stairs away!
+BRANDT: These good people have one question, and it is a short one. When do THEY get to choose? Not "soon". Not "in due course". I have a calendar here, and I have brought a pencil!
+BRANDT: I shall win, of course. I shall be magnificent. But that is not the point. Name the day!
+SOAPBOX 8: They cheer when he says "choose". They only clap when he says "I".
+-> be.hub
+=== be.back
+BRANDT: Still thinking? Take your time! Somebody has brought a cake!
+-> be.hub
+=== be.hub
+[be_ruth & be_dace & !seen.be.press] -> be.press
+* {decide brandt-elections/elections} -> arc.brandt-elections.after.elections
+* {needs be_ruth: First hear Ruth, the bank manager, on Bank Row.} {decide brandt-elections/refuse} -> arc.brandt-elections.after.refuse
+* {needs be_dace: First hear Sergeant Dace, by the radio mast.} {decide brandt-elections/rigged} -> arc.brandt-elections.after.rigged
+* Enjoy the cake, Councillor. -> END
+
+=== be.press
+Wren has come down the steps behind you, and she speaks without moving her lips.
+WREN: Refuse him. I asked the man what he will do if he loses. He laughed. He said, "My dear Wren, I shall not lose. If I do, it was stolen."
+WREN: You would be giving a vote to four hundred people whose leader will accept only one answer. With nine ships across the water! Say no today, and ask me again when they have gone.
+BRANDT: What is she telling you? Is it about the cake?
+-> be.hub
+
+=== be.ruth
+[be_ruth] -> be.ruth.again
+@set be_ruth
+RUTH: Can you hear him from here? I can hear him from here. Every time that man says "the people", eleven of them come in and take their savings out.
+RUTH: They put it in mattresses! I had a gentleman this morning ask me what the bank pays on a mattress.
+RUTH: Tell him no. Kindly, firmly, no. Say that the city needs a steady hand, and it will have one by lunchtime, and I can stop counting things twice.
+-> END
+=== be.ruth.again
+RUTH: Fourteen now. Fourteen mattresses! Do go and tell him no.
+-> END
+
+=== be.dace
+[be_dace] -> be.dace.again
+@set be_dace
+DACE: Four hundred and six, sir, and a dog. Not one broken window. I almost wish there was, I'd know what to do.
+DACE: But here's a thought, and I'll only say it the once. This mast behind me is the only radio in the city. One mast, one switch.
+DACE: Hold your election! Let him shout till he's blue. Just don't put him on the air. Nobody gets arrested, and everybody still gets a vote.
+* "And they would believe the result?" -> be.dace.believe
+* "Who has the key to the switch?" -> be.dace.who
+=== be.dace.believe
+DACE: They'd hear it, sir, every hour, with music. In my experience that's most of the way to believing.
+-> END
+=== be.dace.who
+DACE: You do. Bottom drawer, under the string. Whoever sits at that desk has it, and it's never once been changed.
+-> END
+=== be.dace.again
+DACE: Four hundred and nine now, sir. The dog's brought friends.
+-> END
+=== be.crowd
+[be_crowd] -> be.crowd.again
+@set be_crowd
+WOMAN: When do we get to choose, then? I'm not being rude, I only want to know when to take the washing in.
+There are more of them than there were when you came down the steps.
+-> END
+=== be.crowd.again
+WOMAN: No answer yet? I'll leave the washing out, then.
+-> END
+
+=== be.townsfolk
+[be_townsfolk] -> be.townsfolk.again
+@set be_townsfolk
+WOMAN: Him? I can't stand him! He talked through my sister's whole wedding. But he's asking the right question, so I came to be counted.
+-> END
+=== be.townsfolk.again
+WOMAN: Still here. Still being counted. My feet are killing me.
+-> END
+

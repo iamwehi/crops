@@ -1,0 +1,550 @@
+# Day 1, first season. v1 dilemma: papers-please (detain / release / register).
+# Dace argues detain, with the stallholders at his back. Noor argues release.
+# Wren argues the register at the desk; the fish seller argues it in the street.
+# Hidden and kept hidden here: where Noor worked before, and anything a decision does later.
+
+=== day.papers-please.brief
+@card The first season | Who gets heard
+Morning. The desk stands on the terrace of the old assembly hall because the roof inside leaks, and because whoever carried it out never carried it back. From here you can see most of what you are responsible for.
+@v1 act
+A woman in a gray suit stands by the terrace lamp, a few steps from the desk, with a ledger open on her forearm.
+WREN: Good morning. I am Wren. I keep the office: the post, the seal, and the list of people who are waiting for you.
+WREN: The list has one name on it today. Tomorrow it will have more. That is how you will know it is going well.
+TELL 9: The seal is on your side of the desk and the ink is on hers. She has set a desk for someone before.
+-> brief.hub
+
+=== brief.hub
+* {once} "Who is waiting?" -> brief.matter
+* [seen.brief.matter] {once} "What does the rule say, exactly?" -> brief.rule
+* [seen.brief.matter] {once} "Why a register?" -> brief.register
+* [seen.brief.matter] {once} "Tell me about the sergeant." -> brief.dace
+* {once} "What happens if I get it wrong?" -> brief.monday
+* [seen.brief.matter] Go down to the market. -> brief.leave
+* [!seen.brief.matter] Look at the city a moment longer. -> brief.city
+
+=== brief.city
+Roofs the color of bread crust, all the way down to the water. Antennas on every one of them, combed the same way by the wind. Somewhere under them a market is opening without asking you.
+COMMONS 8: Every antenna was put up by somebody who wanted to hear something. A few of them are pointed at each other.
+NERVE 9: Count the doors as well. Every roof has one, and you do not know who is behind any of them.
+WREN: It will still be there after you have read the list.
+-> brief.hub
+
+=== brief.matter
+She turns the ledger so that it faces you. One entry, in a small upright hand.
+@v1 prompt
+WREN: He is holding her at her stall until you come. He would rather not walk her up to the fort through the whole market if you are only going to send her back down.
+WREN: There are three things you can do with her. He wants the first. She will want the second. I have pencilled a third in the margin: write her down, and send her home.
+HEARTH 8: Two children. It is morning. Somebody is giving them breakfast, or nobody is.
+FINE PRINT 9: "The rule is clear" is a summary. It is not the rule.
+@task hear-both Hear them out: Dace and Noor are both at the market. Nobody has asked her anything yet.
+-> brief.hub
+
+=== brief.rule
+WREN: Anything put up in public for strangers to read carries a licensed printer's stamp. Notices, bills, price cards. The printer on Bank Row holds the license and keeps a copy of everything he stamps.
+WREN: It was written for handbills. Nobody was thinking about a cork board and a baker.
+FINE PRINT 8: It does not say handbills. It says "anything". Whoever drafted it had been burned once and left room.
+YOU: And the penalty?
+WREN: The notice comes down. Whoever posted it is held until the magistrate sits, which is Thursdays. He sat yesterday.
+-> brief.hub
+
+=== brief.register
+Wren closes the ledger on her finger to keep the place.
+WREN: I would not put a baker in a cell for a week. I would not tell forty stallholders who paid for their stamps that stamps are optional, either.
+WREN: So: name, face, where she sleeps. She goes home tonight, the sergeant has something to show for his morning, and the next time someone with no papers stands in front of you, you are not starting from nothing.
+WREN: She has been waiting eleven months for an office to tell her she exists. I looked. A register would at least be an answer.
+KEYRING 9: She is right that you cannot run a city on what you happen to remember.
+THREAT MODEL 9: Assume the book is opened by somebody who is not Wren. She has told you who writes in it. She has not told you who reads it.
+* "It sounds like the kind option." -> brief.register.kind
+* "It sounds like the option where nobody has to decide anything." -> brief.register.sharp
+* Say nothing. -> brief.hub
+
+=== brief.register.kind
+WREN: It is the tidy option. I try not to confuse the two. But tidy is what lets the kind things happen on time.
+-> brief.hub
+
+=== brief.register.sharp
+The corner of her mouth moves. It is not offense.
+WREN: Somebody always decides. With a register it is a clerk, at a desk, in daylight, the same way each time. I prefer that to a sergeant in a market or a ruler in a mood.
+SPINE 8: That was about you, to your face, and she did not lower her voice for it.
+-> brief.hub
+
+=== brief.dace
+WREN: Thirty years on the same streets. He has never taken a coin, which is why the stallholders both trust him and avoid him.
+WREN: He will tell you he only wants to be told what the rule is. That is true. He will also keep asking until the rule is the one he wanted.
+HEARSAY 9: They say he has had bread off that board himself. They say it quietly, and only since this morning.
+-> brief.hub
+
+=== brief.monday
+WREN: Then it is wrong on Monday, and the city opens anyway. The lamps are lit, the bread is baked, the trains are late by the usual amount. Somebody has to be the part that does not flinch. I had assumed it would be you.
+@doctrine steady-hand
+NERVE 8: You could be that. It would be restful to be that.
+-> brief.hub
+
+=== brief.leave
+WREN: Take the hall stair, not the square. If you cross the square they will stop you about the fountain.
+She is already writing something down. It may be about you.
+@time 15
+-> END
+
+# ---------------------------------------------------------------- Wren, if you come back up
+
+=== amb.wren
+[arc.teo-bill] -> tb.wren
+[arc.brandt-elections] -> be.wren
+[arc.noor-castellan] -> nc.wren
+[arc.castellan-favor] -> cf.wren
+[arc.brandt-law] -> bl.wren
+[arc.teo-parents] -> tp.wren
+[arc.teo-truth] -> tt.wren
+[done.papers-please] -> amb.wren.later
+WREN: She is still at the stall, and he is still standing next to her. I would not leave the two of them like that much longer.
+-> END
+
+=== amb.wren.later
+Wren looks up from the ledger, sees that you have not come about anything on the list, and looks down again.
+-> END
+
+# ---------------------------------------------------------------- the market: Dace
+
+=== arc.papers-please.scene
+[seen.pp.dace.open] -> pp.dace.back
+-> pp.dace.open
+
+=== pp.dace.open
+The market has made a hole around them the width of a cart. Inside it: a heavy man in a pressed uniform, and a woman in an orange headscarf with a basket of bread on her hip.
+He has not put the cuffs on her. They are still on his belt, and he keeps one hand over them like something he has been asked to mind.
+DACE: Sir. Sergeant Dace. I'd have brought her up, but I didn't like to walk her past the school with these on if it was only to walk her back.
+TELL 8: He looked up the stair when he said "school". He knows which window hers are at.
+DACE: She's given me no trouble. I want that noted.
+@set met_dace
+-> pp.dace.hub
+
+=== pp.dace.back
+DACE: Sir.
+[heard_noor & !heard_dace] He glances at Noor, then at you, the way a man does when he knows he has been discussed.
+-> pp.dace.hub
+
+=== pp.dace.hub
+* {once} "What has she done?" -> pp.dace.case
+* [seen.pp.dace.case] {once} "Forty stallholders. Tell me about them." -> pp.dace.forty
+* [seen.pp.dace.case] {once} "What is the harm in a board?" -> pp.dace.harm
+* [seen.pp.dace.case] {once} "And a week in a cell is the right answer to that?" -> pp.dace.week
+* [seen.pp.dace.case] {white soapbox 10 dace_who} "You have walked past that board for years. Why this morning?" -> pp.dace.who | pp.dace.who.fail
+    + 1 [saw_board] You have read what is on the board
+    + 1 [heard_dunya_morning] Dunya saw who spoke to him first thing
+    + 1 [heard_noor_board] Noor told you how the board came to be
+* [seen.pp.dace.case] {once} "My secretary would write her name in a book and send her home." -> pp.dace.register
+* [seen.pp.dace.case] {needs heard_noor: You have not heard her. She is standing four feet away.} "I have heard enough." -> pp.decide
+* "Wait here." -> END
+
+=== pp.dace.case
+DACE: Two things, and I'd keep them apart if I were you, sir, because people will try to make them one thing.
+DACE: First. No papers. Not expired, not lost. None. I asked where she is registered and she said, quite politely, nowhere.
+DACE: Second. That board. She pins up a card, so many loaves, such a day, and people write their names under it. No stamp. No printer's copy. Nothing that says who put it there, except that everyone knows.
+FINE PRINT 8: Two rules. The first is about her. The second is about a board, and nine other people have written on it.
+DACE: The rule on notices is clear. I didn't write it. I'd like to be told whether it is still the rule.
+@set heard_dace
+-> pp.dace.hub
+
+=== pp.dace.forty
+DACE: Every price card in this street has a stamp in the corner. That's a morning's takings, each season, to the printer on Bank Row. The fish, there, pays hers a little at a time. I know because I've stood here while she counted it out.
+He does not point. The three people in front of the fish stall have stopped pretending to talk about anything else.
+DACE: They're not cruel people. They'd give her the bread off their own tables. But they're doing sums, sir. If she doesn't need a stamp, what was theirs for? Ask them. They'll tell you to your face. It's what I like about them.
+SOAPBOX 8: We paid. We want it to have meant something. That is all that is at your back, and it is not small.
+@set heard_forty
+-> pp.dace.hub
+
+=== pp.dace.harm
+DACE: This board? Bread. Rooms. A lost cat.
+DACE: Three winters back a card went up on a board like it by the harbor. Dock work, good wages, a small deposit for the boots. Thirty men paid. There was no work and no boots and no name on the card, so there was nobody for me to go and find.
+DACE: The porter there, by the fish. He was one of the thirty. He'd still like his deposit.
+DACE: That's what the stamp is, sir. It isn't permission. It's a name I can knock on the door of.
+THREAT MODEL 8: Assume a swindler reads the same wall the baker does. A wall that cannot say who she is cannot say who he is.
+@doctrine name-to-knock-on
+@set heard_harm
+-> pp.dace.hub
+
+=== pp.dace.week
+He looks at her properly, and then away.
+DACE: No, sir. I don't think it is. I think it's the answer the rule gives, and if I start choosing which answers I like, I'm not a sergeant, I'm a large man in a market.
+DACE: And I'll say this for a week: it teaches. Not only her. One week, and every card in this street has a stamp on it by Friday, and I never have to do this again.
+DACE: You're allowed to choose. That's what you're for. I'd only ask that when you've chosen, you say it loud enough that they hear it was you.
+NERVE 9: He has put people in for longer on less. That was him being gentle with you.
+@set heard_week
+-> pp.dace.hub
+
+=== pp.dace.who
+The cuffs turn once in his hand.
+DACE: The baker with the blue stamp came to me at six. Not shouting. He had his receipts with him: stall, stamp, oven inspection. He said, "Either that rule is for all of us, Sergeant, or I'd like my money back." And he stood there until I answered.
+DACE: I've walked past that board every day she's had it, sir. I've had bread off it. After he'd asked me, I couldn't walk past it any more. That's all that changed.
+TELL 8: That cost him. The rule was asleep until one honest man asked another a fair question.
+@set dace_admitted
+@xp 12
+-> pp.dace.hub
+
+=== pp.dace.who.fail
+DACE: A breach was observed, sir. I observed it.
+It is the voice he uses for magistrates. You will not get behind it by pushing.
+SOAPBOX: We just watched you ask him why he does his job. Find something he cannot hear as an accusation, and ask again.
+-> pp.dace.hub
+
+=== pp.dace.register
+@set dace_on_register
+DACE: Would she.
+You can watch him turn it over. He does not hide his working.
+DACE: It'd do, for the papers. I'd know who she is and where. I could stop asking. And it's more than the office has managed for her in a year, I'll say that.
+DACE: It does nothing about the board, mind. And you'd want to think who keeps the book. I've seen what's in my own station's drawers. I wouldn't call them locked.
+KEYRING 8: A policeman has just told you that his own drawers do not lock.
+-> pp.dace.hub
+
+# ---------------------------------------------------------------- the market: the decision
+
+=== pp.decide
+The market is not pretending to work any more. The hole around you has edges now, and faces along the edges.
+DACE: Sir?
+* {decide papers-please/detain} -> pp.after.detain
+* {decide papers-please/release} -> pp.after.release
+* {decide papers-please/register} -> pp.after.register
+* Not yet. -> pp.notyet
+
+=== pp.notyet
+DACE: We'll be here.
+-> END
+
+=== pp.after.detain
+Dace nods once. He puts the cuffs on now, and he is careful about it, and it makes no difference to how they look.
+Noor holds the basket out sideways without turning her head. The girl from the next stall takes it, and the glasses when Noor hands them over, and carries both up the stair to where Dunya is standing.
+NOOR: Thursday. I will count them.
+@v1 result
+A constable strips the cards into a sack and nails two planks across the cork. It takes eight nails. Nobody in the market talks while he does it.
+Behind you, somebody claps. Twice, not loudly. Then a second pair of hands. The baker with the blue stamp does not clap. He looks at his receipts, and puts them away.
+SOAPBOX 8: That was for us, and you gave it to us. The ones who paid for their stamps are standing a little straighter. We will remember that it was easy.
+@doctrine the-room
+HEARTH 8: A week of breakfasts at somebody else's table.
+DACE: Thank you, sir. It's a hard thing, but it's a clear thing. One week, and the whole street knows the rules again. Her as well.
+@time 40
+-> END
+
+=== pp.after.release
+For a moment nothing moves. Then Dace takes his hand off the cuffs, and it takes him a moment to find anywhere else to put it.
+DACE: Then I don't know what I'm for in this street, sir. I'll walk it tomorrow, same as ever. I just won't know.
+@v1 result
+Noor does not thank you. She shifts the basket to her other hip and says, to the air between you:
+NOOR: Tuesday's are sold. I have six for today.
+She goes up the stair. The hole in the market closes behind her as if it had never been there.
+The fish seller unpins the stamped card from her own stall, looks at the stamp for some time, and drops it in the ice. The porter watches her do it.
+PORTER: So the next card that goes up with no name on it. That's nobody's as well, is it?
+Nobody answers him. He was not asking the market.
+SOAPBOX 8: Nobody claps. Some of us are glad. All of us are counting what we paid.
+@time 30
+-> END
+
+=== pp.after.register
+DACE: There's no register, sir.
+YOU: There is now.
+He finds a page at the back of his own notebook and rules a line across the top with the edge of his hand.
+DACE: Name.
+Noor gives it. She spells it. She gives the street, and the door, and which stair. When he asks for the children she gives their ages and not their names, and Dace, after a moment, writes the ages.
+DACE: Last employer.
+She answers in four words. He copies them the way a man copies a serial number, and goes on to the next line. He does not ask why she left. It is not one of his questions.
+He asks her to take her glasses off, for the description. She does. Without them she looks at nothing in particular, steadily, until he has finished.
+@v1 result
+[seen.pp.noor.list.asked] NOOR: Eleven months. And then one morning.
+THRESHOLD 8: She answered every question exactly and added nothing to any of them. People are not born doing that.
+[dace_on_register] KEYRING: One page, at the back of a notebook, on its way to a drawer he told you does not lock.
+[!dace_on_register] KEYRING 8: One page, at the back of a sergeant's notebook. That is where the register lives tonight.
+DACE: That'll do me, sir. That's all I ever wanted, a name to it.
+Noor puts her glasses back on and picks up the basket. The market lets her through. The fish seller nods to her, one stallholder to another, and Noor, after a moment, nods back.
+@time 40
+-> END
+
+# ---------------------------------------------------------------- the market: Noor
+
+=== pp.noor
+[seen.pp.noor.open] -> pp.noor.back
+-> pp.noor.open
+
+=== pp.noor.open
+Flour to the elbows. Glasses. A basket of loaves on her hip: the reason for all of this, still warm enough to smell.
+She looks at your coat first, then your hands, then you.
+NOOR: You are the one he was waiting for.
+YOU: I am.
+NOOR: Then I will tell you what I told him. I bake at night. I sell in the morning. I have hurt nobody. I think that is everything I am required to say.
+FINE PRINT 8: It is everything she is required to say. She knows where that line runs to the inch.
+@set met_noor
+-> pp.noor.hub
+
+=== pp.noor.back
+NOOR: Yes?
+-> pp.noor.hub
+
+=== pp.noor.hub
+* {once} "Tell me about the board." -> pp.noor.board
+* {once} "He says you have no papers." -> pp.noor.papers
+* [seen.pp.noor.papers] {once} "If your name went into a register, and you went home tonight. Would that be acceptable?" -> pp.noor.list
+* [heard_forty | heard_street] {once} "The others paid for a stamp. Why should you not?" -> pp.noor.stamp
+* {once} {red hearth 9 noor_children} "Where are your children now?" -> pp.noor.children | pp.noor.children.fail
+    + 1 [heard_dunya] Dunya has told you they are with her
+    + 1 [seen.pp.noor.board] You let her explain the board first
+* {once} "Where did you live before here?" -> pp.noor.before
+* [!has.loaf & noor_open] "How much for one of those?" -> pp.noor.loaf
+* "That is all for now." -> pp.noor.bye
+
+=== pp.noor.board
+NOOR: It is cork, and four pins. I write: twelve loaves, Tuesday. People who want one write their name. On Tuesday I know how much to bake and I do not waste flour, and they know there will be bread.
+NOOR: Other people saw that it worked, so now there are rooms on it, and a man who mends radios, and a cat. I did not ask them. I did not stop them. It is a wall. People write on walls.
+YOU: The rule says a notice needs a stamp.
+NOOR: The stamp costs more than the twelve loaves. And then the printer has a copy of who buys my bread. Why does a printer need to know who buys my bread?
+@doctrine licences
+COMMONS 8: Four pins, and the street moved in. Nobody is in charge of it. Nobody can be made to answer for it, either.
+TELL 9: She asked about the printer's copy before you had finished your sentence. She has had that answer ready for longer than she has had the board.
+@set heard_noor
+@set heard_noor_board
+@done hear-both
+-> pp.noor.hub
+
+=== pp.noor.papers
+NOOR: That is correct.
+YOU: Why not?
+NOOR: Papers are what you get when an office decides you exist. I asked the office eleven months ago. It is still deciding. In the meantime my children have continued to exist, so I have continued to bake.
+FINE PRINT 8: Then there is a file somewhere with her name on it and no answer. The city has written her down once already, and lost the page.
+@set heard_noor
+-> pp.noor.hub
+
+=== pp.noor.stamp
+NOOR: Because I do not have a morning's takings to give a printer. They had it. I do not say it was easy for them.
+NOOR: The baker with the blue stamp is angry, and he is right to be angry with somebody. He paid a man to look at his oven. Nobody has looked at mine. I would let them. Nobody asks to see the oven. They ask to see papers.
+SOAPBOX 9: She would not say that to us. We would hear "they could afford it" and stop listening there.
+@set heard_noor
+-> pp.noor.hub
+
+=== pp.noor.list
+She does not move.
+NOOR: A register.
+NOOR: You are asking me if it is acceptable. So I may say no?
+* "No. I am asking what it would cost you." -> pp.noor.list.cost
+* "It keeps you out of a cell." -> pp.noor.list.cell
+* "You asked an office to write you down. This would be that." -> pp.noor.list.asked
+
+=== pp.noor.list.cost
+NOOR: A cell is a week, and then it is finished. A list is not finished. A list is very patient. It waits in a drawer until somebody needs it for something, and it does not care who.
+NOOR: I do not say this about you. I say it about drawers.
+TELL 9: She has said it about someone, once. She is not going to tell you who.
+@set heard_noor
+@set heard_noor_list
+-> pp.noor.hub
+
+=== pp.noor.list.cell
+NOOR: Yes. It does that.
+She looks at the bread. On that subject she has finished.
+@set heard_noor
+@set heard_noor_list
+-> pp.noor.hub
+
+=== pp.noor.list.asked
+This time she takes longer than she means to.
+NOOR: Yes. I asked. With a line in a book I can sign for flour by the sack and not buy it by the scoop. I can rent an oven that somebody has looked at.
+NOOR: I wanted to be written down by an office that also writes down what it owes me. That is papers. What you are describing is the first half.
+HEARTH 8: Flour by the sack. An oven with a flue. She has priced the first half, and she has not said it is worth nothing.
+@set heard_noor
+@set heard_noor_list
+-> pp.noor.hub
+
+=== pp.noor.children
+Something in her shoulders comes down a finger's width.
+NOOR: With Dunya, up the stairs. She had them at the window so they would not see. They saw. The small one waved at the sergeant. He waved back. He is not a bad man, you know. That is what makes it so tiring.
+NOOR: If it is the cell: the big one can light the oven but must not. Dunya knows. Tell Dunya I said she knows.
+@set noor_open
+@set heard_noor
+@xp 10
+HEARTH 8: She has made arrangements through you, as if you were a neighbor. It is not trust. You were what there was to hand.
+-> pp.noor.hub
+
+=== pp.noor.children.fail
+NOOR: They are well. Is that also for the city to write down?
+She turns the basket so that it is between you.
+HEARTH: You asked it like a question on a form. She has been asked it on a form.
+-> pp.noor.hub
+
+=== pp.noor.before
+NOOR: Somewhere with better records.
+That is the whole answer, and she waits until you have understood that it is.
+THRESHOLD 9: She would rather be asked about bread.
+-> pp.noor.hub
+
+=== pp.noor.loaf
+NOOR: For the Ruler?
+She considers the price as she would for anyone. Then she lifts the cloth and gives you one.
+NOOR: You pay Tuesday, like everybody. Write your name on the board. If there is a board.
+@item loaf A small loaf
+-> pp.noor.hub
+
+=== pp.noor.bye
+NOOR: I will be here. He has seen to that.
+-> END
+
+# ---------------------------------------------------------------- the market: Dunya, on the stair
+
+=== pp.dunya
+[seen.pp.dunya.open] -> pp.dunya.hub
+-> pp.dunya.open
+
+=== pp.dunya.open
+An older woman on the upper stair with a cooking pot on her hip, in the attitude of someone who has watched a great many things from exactly this spot. The door behind her is shut. Behind it, two children are being very quiet.
+DUNYA: So you came down yourself. Well. That's something. The last time one of you came down this street it was to open the drain, and it was the wrong drain.
+@set met_dunya
+-> pp.dunya.hub
+
+=== pp.dunya.hub
+* {once} "You are looking after her children." -> pp.dunya.children
+* {once} "Do you use the board?" -> pp.dunya.board
+* {once} "Were you here this morning, when it started?" -> pp.dunya.morning
+* [seen.pp.dunya.board] {once} "You paid for a stamp. She did not. Does that sit well?" -> pp.dunya.stamp
+* [noor_open] {once} "Noor says to tell you that you know. About the oven." -> pp.dunya.oven
+* "Thank you." -> END
+
+=== pp.dunya.children
+DUNYA: Somebody is. This morning it's me. I've told them their mother is talking to the sergeant about bread, which is true.
+DUNYA: I can do a morning. I can do a week if I must. I've done longer for worse reasons. But I'm sixty-three and the small one bites.
+@set heard_dunya
+-> pp.dunya.hub
+
+=== pp.dunya.board
+DUNYA: Everybody uses the board. I found my lodger on the board. The sergeant's had bread off the board, and you can tell him I said so.
+DUNYA: Before the board, if you wanted to know anything in this street you asked at the pump, and then it was whoever had the pump that morning who decided what the street knew. I like the board better. The board doesn't have a sister-in-law.
+HEARSAY 8: They say the pump was worse. They also say the pump never sold anybody a pair of boots.
+@set heard_dunya
+-> pp.dunya.hub
+
+=== pp.dunya.morning
+DUNYA: I'm here every morning. That's what the rail is for.
+DUNYA: Six o'clock, the baker with the blue stamp walks up to Dace with a fistful of paper. No shouting. I couldn't hear a word, and I tried. They stood there the time it takes to boil an egg. Then Dace went and stood by her stall, and he's been there since.
+DUNYA: Whatever was said, it wasn't a lie. You can't move Dace with a lie. You can only move him with something true, and that's worse.
+@set heard_dunya
+@set heard_dunya_morning
+-> pp.dunya.hub
+
+=== pp.dunya.stamp
+DUNYA: No. It doesn't. Eleven seasons I've paid that printer, for a card that says ONIONS. If hers is free then I've been a fool eleven times.
+DUNYA: And I'll have her children tonight if you take her, and I'll have them gladly. Both of those. You're the Ruler. You work out how both of those can be true. I just live here.
+@set heard_dunya
+-> pp.dunya.hub
+
+=== pp.dunya.oven
+DUNYA: Did she say that. Then she thinks it's the cell.
+She shifts the pot to her other hip.
+DUNYA: The big one can light that oven better than I can, and if he does, the room goes up, because the flue's held on with wire. That's what I know. And that's what an inspector would find if anybody sent one, and then she'd have a clean record and no oven.
+HEARTH 9: A wired flue under the room where two children sleep. The baker with the blue stamp is not wrong about that part.
+@set heard_dunya
+@set heard_oven
+-> pp.dunya.hub
+
+# ---------------------------------------------------------------- the market: the stallholders
+
+=== pp.street
+[seen.pp.street.open] -> pp.street.hub
+-> pp.street.open
+
+=== pp.street.open
+Three of them, a few steps off from the sergeant: the fish seller, who has left her stall and not her apron; a man in a baker's cap with a fold of paper in his breast pocket; and a porter with a string bag who is plainly here for the other two.
+They stop talking when you are close enough to hear what they were saying, which means it was about you.
+FISHSELLER: We've nothing against her. Put that down first.
+-> pp.street.hub
+
+=== pp.street.hub
+* {once} "What do you want done with her?" -> pp.street.want
+* {once} "What did the stamp cost you?" -> pp.street.cost
+* [heard_harm] {once} "The sergeant says you paid for a pair of boots." -> pp.street.boots
+* [dace_admitted] {once} "You went to the sergeant at six this morning." -> pp.street.baker
+* "Good day." -> END
+
+=== pp.street.want
+FISHSELLER: Done with her? Nothing done with her. Write her down like the rest of us and let her bake.
+FISHSELLER: I'm in the stall book. I'm in the printer's book, a little more each month. I'm in the harbor master's book for the ice. Nobody ever came for me out of a book. They come for you when you're not in one.
+BAKER: A cell's no use to me. I can't sell against a woman in a cell. The whole street would buy from her children. I want her on the same page I'm on. That's all I want.
+KEYRING 9: Three books with her name in them, kept by three people who do not talk to each other. She has never had to picture them on one desk.
+@set heard_street
+-> pp.street.hub
+
+=== pp.street.cost
+BAKER: Stall, by the season. Stamp, by the season. Oven inspection once a year, and he finds something every year, because that is what he is for.
+He takes the fold of paper out and does not unfold it. He knows what it says.
+BAKER: She bakes in a room, at night. Nobody has looked at that oven. Her loaf is a third under mine and I can't tell you it's worse. So you tell me what I bought.
+SOAPBOX 8: We would cheer if he said that louder. He knows it, and he has not said it louder.
+@set heard_street
+-> pp.street.hub
+
+=== pp.street.boots
+PORTER: Eleven days' wages. I never saw a boot.
+PORTER: I read that card myself. Good paper, nice hand. I thought, somebody will have checked. Thirty of us stood there thinking somebody will have checked.
+PORTER: I like her bread. I've my name on her card for Tuesday. But I know which door is hers, and that's the only reason it's there.
+COMMONS 9: Thirty readers, and nowhere on that card to write "there is no ship". On hers they write underneath.
+@set heard_street
+-> pp.street.hub
+
+=== pp.street.baker
+The baker looks at Dace's back, and then at you.
+BAKER: He told you. Well, he would. I didn't ask him to arrest anybody. I asked him a question he couldn't answer, and I think that frightened him more than it did me.
+BAKER: If you let her go and say nothing, my card comes down tomorrow. So does the fish. Then you've no rule at all and you never said so. I'd rather you said so.
+SPINE 9: That was not a threat. He told you what he will do, beforehand, where you could hear it.
+@set heard_street
+-> pp.street.hub
+
+=== pp.onlookers
+[seen.pp.onlookers.open] -> pp.onlookers.back
+-> pp.onlookers.open
+
+=== pp.onlookers.open
+Two women with their shopping done and no intention of going home, and a small boy holding the taller one's skirt. The boy is the only person in the market looking straight at Noor.
+CHILD: Is the bread lady in trouble?
+The shorter woman says "hush", and looks at you to see what the answer is.
+HEARTH 8: He will ask again at supper. Whatever you do this morning is what she tells him.
+-> END
+
+=== pp.onlookers.back
+They make room for you and say nothing. The boy has found the fish more interesting.
+-> END
+
+# ---------------------------------------------------------------- the market: things to look at
+
+=== look.b.board
+[flag.speech_licensing] -> look.b.board.gone
+A cork board on two posts. The cards overlap like roof tiles.
+"12 LOAVES, TUESDAY", in a square, careful hand, and under it nine names in nine different pencils. One of the names is "Sgt D.", crossed out, then written in again.
+A room to let, no questions. A man who mends radios. A drawing of a cat, with a reward that has been raised twice. A timetable for the harbor trains, copied out by someone who did not trust the printed one.
+Not one of them has a stamp.
+@set saw_board
+SCHEMATIC 8: No index, no owner, no lock. A card goes up. When it is stale, whoever notices takes it down. The only moving part is whoever happens to be passing.
+FINE PRINT 9: Nine names under the bread. Each of those people has posted an unstamped notice, if you read the rule the way the sergeant has to.
+-> END
+
+=== look.b.board.gone
+Two planks nailed across bare cork. Paler squares show where the cards kept the sun off. On the upper plank somebody has started a list in pencil and been stopped, or thought better of it.
+-> END
+
+=== look.b.bread
+The stall with the blue stamp: long loaves stacked like firewood, round ones in baskets, and a price card with the stamp in its corner. The chalked price is a third above what is under Noor's cloth.
+[!done.papers-please] Nobody is serving. Its baker is over by the sergeant with a fold of paper in his pocket.
+[opt.noor-castellan/pay-castellan] Noor's pitch beside it is kept by a girl of fourteen now. At noon Noor comes by in a gray suit, buys one loaf, and remarks on the weather.
+-> END
+
+=== look.b.scales
+The market scales, brass, on their own stone. The pans are chained so nobody can walk off with them, and worn bright where forty hands a day settle forty arguments.
+SCHEMATIC 8: Both pans hang in the open at eye height. Whoever built it expected to be doubted, and put the proof where a child can see it.
+-> END
+
+=== look.b.fish
+Mackerel on ice, a bucket, a board with a groove worn into it the shape of one knife. The price card has its stamp, and beside the stamp six small pencil ticks. Instalments.
+-> END
+
+=== look.b.door
+[arc.castellan-favor] -> cf.noor
+[!flag.noor_deported & !flag.noor_hired & (flag.migrant_registry | (flag.noor_detained & act > 1))] -> amb.noor.door
+A green door at the top of the stair, and a chair beside it where somebody sits in the evenings. There is flour on the handle.
+THRESHOLD 8: Nobody has asked you in.
+-> END
+
+=== look.b.roof
+A flat roof crowded with antennas: somebody's whole education in bent wire. A table, a bottle, two plates. Nobody is up there this morning.
+HEARSAY 8: They have a name for whoever lives under that. They stop saying it when you are near enough to hear.
+-> END

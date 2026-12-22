@@ -6,7 +6,10 @@
     "prompt": "Years after your death, Brandt's rebellion finally comes out of the warehouses. In a single night his people take the harbor, the radio tower and the treasury. The city has to decide who it believes, and who it will fight for.",
     "requires": [
       {
-        "noFlag": "brandt_exposed"
+        "noneOf": [
+          "brandt_exposed",
+          "brandt_rules"
+        ]
       }
     ],
     "certainIf": [

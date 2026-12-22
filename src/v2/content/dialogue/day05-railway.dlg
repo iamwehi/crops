@@ -1,0 +1,280 @@
+# Day 5, second season. v1 dilemma: railway-audit (audit / certificate / secretly).
+# Hollis argues the audit and, lower, the locked room. Vale argues the certificate and what it
+# insures. Wren argues what a lawsuit costs. Hidden and kept hidden here: anything about a
+# door in Castellan's other software, and what a locked room becomes.
+
+=== day.railway-audit.brief
+@card The second season | Hollis and the railway
+@v1 act
+The ledger has a timetable pinned into it this morning, with three trains crossed through in red.
+@v1 prompt
+WREN: Nobody was hurt. The third time, the eight-ten for the harbor stood on the viaduct for two hours with a goods train a quarter of a mile behind it. The signalman stopped the goods train by leaning out of his window with a lamp.
+WREN: Mr Vale, for Castellan, is at the yard. So is the engineer. They arrived separately and have not yet spoken to each other.
+-> ra.brief.hub
+
+=== ra.brief.hub
+* {once} "What would you do?" -> ra.brief.cost
+* {once} "Who is Hollis?" -> ra.brief.hollis
+* {once} "Who is Vale?" -> ra.brief.vale
+* Go to the Harbor Yard. -> ra.brief.leave
+
+=== ra.brief.cost
+WREN: Read the contract before you let anybody read the code. I have. Clause nine: if the city inspects the software, or lets it be inspected, Castellan may claim a year's fees as damages, and every warranty lapses the same day.
+WREN: A year's fees is the harbor school and the new pumps. Castellan will send a certificate this afternoon if you ask for one. It costs nothing, the trains run, and whatever is wrong in the box is theirs to answer for and not yours.
+KEYRING 8: At present one company holds the key and the blame together. She is proposing that you leave both where they are.
+COMMONS 9: Three failures in a month, and the only people allowed to look are the people who wrote it.
+-> ra.brief.hub
+
+=== ra.brief.hollis
+WREN: The best engineer the city has, by the account of everyone who has dismissed him. The Water Board let him go for shutting off a district to prove that a valve was failing. The valve was failing.
+WREN: He is not on anybody's payroll. He has been at that signal box for nine days because nobody has told him to stop.
+-> ra.brief.hub
+
+=== ra.brief.vale
+WREN: Castellan's envoy. He will not lie to you. I have tested it. He will also not tell you anything you have not asked for, in so many words, and you will find you admire how seldom he needs to.
+-> ra.brief.hub
+
+=== ra.brief.leave
+WREN: Mind the tracks. The signals are, as we have established, not to be relied on.
+@time 25
+-> END
+
+# ---------------------------------------------------------------- the yard: Hollis
+
+=== arc.railway-audit.scene
+[seen.ra.hollis.open] -> ra.hollis.back
+-> ra.hollis.open
+
+=== ra.hollis.open
+A signal box on a brick base, and at the foot of it, bent to the open hatch, an old man in a coat that is mostly pockets. Goggles pushed up into white hair. A stethoscope is pressed to the gray cabinet bolted inside.
+[visited.walk-1/freight-yard] HOLLIS: You. The one who came down at night and did not ask a stupid question. Good. Hold this.
+[!visited.walk-1/freight-yard] HOLLIS: Don't speak. Wait. There. No. That was the eighth. Hold this.
+He hands you a pocket watch without looking to see who you are.
+HOLLIS: Every ninth train it clicks wrong. Three times this month wrong was enough to matter. I can hear that it's wrong. I am not permitted to read why.
+TELL 8: He is seventy, he has been down on that gravel since first light by the look of his knees, and he has not once looked at your face. He is looking at the only thing here that interests him.
+-> ra.hollis.hub
+
+=== ra.hollis.back
+HOLLIS: Still clicking. Still wrong.
+-> ra.hollis.hub
+
+=== ra.hollis.hub
+* {once} "What do you want from me?" -> ra.hollis.audit
+* [heard_hollis_audit] {once} "The contract forbids it." -> ra.hollis.contract
+* {white schematic 10 hollis_ninth} "Give me the stethoscope." -> ra.hollis.listen | ra.hollis.listen.fail
+    + 1 [heard_hollis_audit] He has told you what to listen for
+    + 1 [seen.look.d.signal] You have watched the signalman work the frame
+    + 1 [visited.walk-1/freight-yard] You stood here once before, at night
+* [heard_hollis_audit] {once} "Is there a way to do this without a lawsuit?" -> ra.hollis.secret
+* [heard_vale_insure] {once} "Castellan says a certificate insures the city. An audit ends that." -> ra.hollis.insure
+* [heard_vale_valve] {once} "Tell me about the Water Board." -> ra.hollis.valve
+* {needs heard_hollis_audit: He has not yet said what he is asking for.} "I have decided." -> ra.decide
+* "Keep listening." -> END
+
+=== ra.hollis.audit
+HOLLIS: Let me open it. That's all. The cabinet has six screws. Behind the screws is a program, and the program belongs to Castellan, and the contract says nobody may read it, including the city that runs its trains on it.
+HOLLIS: Give me a week and a table on the platform. I read it there, in daylight. Whatever I find I chalk on the wall where the signalmen can see it, and the driver, and the boy who sells tea. Then I mend it, and I chalk that too, so the next fool can check the mending.
+HOLLIS: I don't want to be trusted. I've been trusted. It's no use to anybody. I want to be checked.
+COMMONS 8: A table on the platform. He has thought about who needs to be able to see it, and the list began with the tea boy.
+@set heard_hollis_audit
+-> ra.hollis.hub
+
+=== ra.hollis.contract
+HOLLIS: The contract forbids looking. Think about what kind of thing you have to be selling before you write that in.
+HOLLIS: I'm not being fair. There's a decent reason, they'll give it to you: a burglar reads the same pages I do. True. He does. He also doesn't wait for a contract. The only people that clause has ever stopped are the ones who'd have told you what they found.
+THREAT MODEL 8: Assume the burglar. He is right that a clause has never stopped one. Vale is right that a chalked wall is a gift to one. Both of those are true at once.
+-> ra.hollis.hub
+
+=== ra.hollis.listen
+You get down at the hatch. It is as uncomfortable as it looks. The cabinet hums against the stethoscope, and then a train takes the points beside you and the hum breaks into clicks.
+Seven of them fall like a clock. The eighth also. On the ninth there are two clicks where there should be one, very close, like a man starting to speak and stopping.
+HOLLIS: You heard it. Don't tell me you didn't, your face moved.
+HOLLIS: The relay's sound. I've had it out. It does twice what it's told once, which means it is being told twice. Something behind those screws loses count when two trains ask for the same piece of track. That is not iron. That's a sentence somebody wrote.
+SCHEMATIC: The metal is innocent. The fault is in the part that nobody here is allowed to read.
+@doctrine many-eyes
+@set hollis_ninth
+@xp 12
+-> ra.hollis.hub
+
+=== ra.hollis.listen.fail
+You get down at the hatch. A train goes by. There is a great deal of clicking.
+HOLLIS: No. You were counting the wheels. Everybody counts the wheels.
+SCHEMATIC: You listened for something loud. He has been listening for nine days for something that is slightly too often.
+-> ra.hollis.hub
+
+=== ra.hollis.secret
+He comes out from under the box for this. He sits up. It takes a while.
+HOLLIS: Yes. There is.
+HOLLIS: There's a store room under the platform with a good door. Give me the key to that and a month, and a second cabinet to practice on. I take theirs apart at night, I learn what it says, I write my own that says it properly. One morning the ninth click is gone. Castellan never knows. Nobody sues anybody.
+HOLLIS: I'd enjoy it. I'll be honest, I'd enjoy it more. Nobody leaning over my shoulder.
+He hears himself.
+HOLLIS: Which is the thing I've just told you is wrong with theirs. Yes. I know. I'm offering it anyway. The trains would run.
+KEYRING 8: One room, one key, one old man. That is simple to guard. It is also everything, behind one door.
+SPINE 9: He told you what is wrong with his own offer before you could. He would still take it.
+@set heard_hollis_secret
+-> ra.hollis.hub
+
+=== ra.hollis.insure
+HOLLIS: Insures. Ha. Ask him for how much.
+HOLLIS: No, that's cheap of me. He's right that if I open it, it's ours. If I open it and I'm wrong, and a train goes into the harbor next spring, there's no company to send the bill to. There's me, and I've forty pounds and a stethoscope.
+HOLLIS: I'd still rather own a thing I can read than rent one I can't. But I'm not the one who pays if I'm wrong. You should weigh that. I do, most nights.
+-> ra.hollis.hub
+
+=== ra.hollis.valve
+HOLLIS: He told you that. Of course he did. It's true.
+HOLLIS: The valve on the east main was going. I wrote to the Board four times. So I shut the district off for an afternoon to show them the pressure curve. Eleven streets with no water, in July. A woman had to carry a bucket up five floors to a man with a fever.
+HOLLIS: I was right about the valve. I think about the bucket more than I think about the valve.
+HEARTH 8: Five floors, in July. He has kept that for years and nobody made him.
+-> ra.hollis.hub
+
+# ---------------------------------------------------------------- the platform: Vale
+
+=== ra.vale
+[seen.ra.vale.open] -> ra.vale.hub
+-> ra.vale.open
+
+=== ra.vale.open
+A man in a dark suit stands on the platform end, exactly where the shade begins, with a slim folder in one hand. He has not sat on the bench. He has not put the folder down on it either.
+VALE: Good morning. Vale, for Castellan Systems. I am sorry about the eight-ten. I was on it.
+THRESHOLD 8: That was true and he said it first. He would like you to remember that he said it first.
+-> ra.vale.hub
+
+=== ra.vale.hub
+* {once} "The signals have failed three times." -> ra.vale.failed
+* {once} "Why may nobody read the code?" -> ra.vale.why
+* {once} "What exactly does a certificate give me?" -> ra.vale.insure
+* [heard_vale_insure] {once} {red fineprint 9 vale_cap} "Insured for how much? Show me the clause." -> ra.vale.cap | ra.vale.cap.fail
+    + 1 [seen.ra.brief.cost] Wren has read you clause nine
+    + 1 [seen.ra.hollis.insure] Hollis told you to ask
+* {once} "What do you make of the engineer?" -> ra.vale.valve
+* "Thank you, Mr Vale." -> END
+
+=== ra.vale.failed
+VALE: Three times. We have the logs. Our engineers believe it is a relay, which is ironmongery, and yours to maintain. I say "believe" because I was asked to be exact with you.
+[hollis_ninth] YOU: The relay does twice what it is told once. I have listened to it.
+[hollis_ninth] VALE: Then you are better informed than my engineers were on Friday, and I shall tell them so. I did say "believe".
+-> ra.vale.hub
+
+=== ra.vale.why
+VALE: Because the same program runs the signals in eleven other cities. A fault that is published here is a fault that is published there, on the same morning, before any of them has mended it.
+VALE: Mr Hollis would chalk it on a wall. I do not doubt his intentions. A wall cannot choose who reads it.
+VALE: And, since you will ask: yes, it also protects our price. Both things are true. I am not paid to pretend that only the first is.
+THREAT MODEL 8: Assume eleven other cities, and somebody on a platform in each with a notebook. That part of his answer is not a pretext.
+-> ra.vale.hub
+
+=== ra.vale.insure
+VALE: A signed statement from our chief engineer that the system is safe to operate, renewed quarterly. While it stands, a failure of the software is Castellan's failure. We pay for it. That is what you are buying: someone to send the bill to.
+VALE: If the city opens the cabinet, the statement lapses that day. I am not threatening you. It is how the paper is written, and it was written before either of us had this job.
+VALE: You would own what Mr Hollis found. You would also own what he did not find.
+NERVE 8: Somebody to send the bill to. On the morning a train is in the harbor, that is worth having.
+@doctrine send-the-bill
+@set heard_vale_insure
+-> ra.vale.hub
+
+=== ra.vale.cap
+He opens the case. He does not hesitate, and he does not hurry.
+Clause fourteen: "The Vendor's liability under any certificate shall not exceed the fees paid in the twelve months preceding the claim."
+VALE: One year's fees. Yes.
+YOU: A train in the harbor costs more than a year's fees.
+VALE: Considerably more. You asked what a certificate gives you. It gives you somebody to send the bill to. I did not say they would pay all of it. You have now asked, and so I have now said.
+FINE PRINT: The shield he is selling covers about a fortnight of a real disaster. He never said otherwise. He was never asked.
+@set vale_cap
+@xp 12
+-> ra.vale.hub
+
+=== ra.vale.cap.fail
+VALE: The schedule of cover is in the annex. I can have a summary sent to your secretary by four.
+A summary. He is entirely willing. He has simply answered the question you asked, at the size you asked it.
+FINE PRINT: "How much" got you a summary. A clause number would have got you the clause.
+-> ra.vale.hub
+
+=== ra.vale.valve
+VALE: I think he is very probably right about the relay. He is usually right.
+VALE: He was right about a valve, once, at the Water Board. He proved it by turning off the water to eleven streets. I mention it because you asked me what I make of him, and that is what I make of him: a man who is right, and who will show you.
+VALE: Castellan has two hundred engineers and none of them is as good. All of them have somebody who reads their work before it reaches a railway.
+HEARSAY 8: They say the Water Board gave him a clock when it dismissed him. They say he took it apart at the ceremony.
+@set heard_vale_valve
+-> ra.vale.hub
+
+# ---------------------------------------------------------------- the yard: the decision
+
+=== ra.decide
+Hollis has got to his feet, which he does in sections. Along the platform Vale has turned to face you both, and has not come any closer.
+@v1 clues
+HOLLIS: Well?
+* {decide railway-audit/audit} -> ra.after.audit
+* {decide railway-audit/certificate} -> ra.after.certificate
+* {decide railway-audit/secretly} -> ra.after.secretly
+* Not yet. -> ra.notyet
+
+=== ra.notyet
+HOLLIS: It'll click again in forty minutes. I'll be here.
+-> END
+
+=== ra.after.audit
+HOLLIS: Six screws.
+He has the first one out before you have finished the sentence. On the platform Vale opens his case, takes out an envelope that was already addressed, and walks it down to you himself.
+VALE: Notice under clause nine. I am sorry. I should like it noted that I am sorry, and that it was in the case before I left the tower.
+@fade
+A week. A trestle table on the platform, a lamp, the cabinet open like a cupboard. Every morning there is more chalk on the wall, and a few more people reading it on their way to a train.
+@v1 result
+[hollis_ninth] HOLLIS: Bug two was your ninth click. It was counting from one in a place where it should have counted from nought. A child's mistake. It has been in eleven cities for six years.
+The signalman has copied all four onto the inside of his box, in his own hand, under the lever each one belongs to.
+[vale_cap] FINE PRINT: The suit is for a year's fees. So was the cover. You have exchanged one year's fees for another, and can now read what you own.
+COMMONS 8: The tea boy found a fifth. It was a spelling mistake. Hollis chalked it up with the boy's name beside it.
+@time 30
+-> END
+
+=== ra.after.certificate
+Vale takes two sheets from the case. They were lying together.
+VALE: The certificate. And the quarter's account. I will tell our engineers about the relay this afternoon, in the terms you have used.
+@v1 result
+The door is the signal box's. It is a small door, and the whole box rings.
+Up in the box the signalman takes his lamp down from its hook, trims it, and hangs it nearer the window.
+[hollis_ninth] SCHEMATIC: You heard two clicks where one belonged. You hold a sheet of paper saying that you did not.
+[vale_cap] FINE PRINT: One year's fees. That is the size of what you are holding.
+NERVE 8: The trains will run this afternoon. If one of them does not, there is an address for the letter.
+@time 30
+-> END
+
+=== ra.after.secretly
+Hollis looks along the platform at Vale, and then, very ostentatiously, at nothing.
+HOLLIS: Then I was never here. I've been never here for nine days. I'm good at it.
+You tell Vale that the city will consider its position. It is true, and he accepts it as true, and he goes.
+@fade
+A month. The store room under the platform has a new padlock, and at night a line of light under the door.
+@v1 result
+[hollis_ninth] One morning you stand under the box with his watch in your hand and count nine trains. The ninth clicks once.
+The signalman asks who mended it. He is told: maintenance. He asks what was wrong. He is told: it is mended.
+[heard_hollis_secret] SPINE: "Nobody leaning over my shoulder." He named what was wrong with it before he began. Then he began.
+KEYRING 8: One room, one key, on the belt of a man of seventy who forgets to eat.
+@time 30
+-> END
+
+# ---------------------------------------------------------------- the yard: things to look at
+
+=== look.d.balcony
+A wooden balcony over the yard, sagging slightly under its load: a lathe, a telescope, a kettle, and several things that have been taken apart to see whether they would go back together.
+-> END
+
+=== look.d.signal
+The signal box: a glass room on a brick base, with twenty-four levers in a row and a man who knows each one by its weight. He pulls, looks down the line, and only then lets go.
+SCHEMATIC 8: He does not believe the lever until he has seen the arm move. That habit was built in before anything here had a program in it.
+-> END
+
+=== look.d.tracks
+Four roads of rail, bright on top and brown at the sides, converging on a set of points that has been oiled this morning. Between the sleepers, a great many pencil stubs and one glove.
+-> END
+
+=== look.d.warehouse
+A warehouse door across the tracks on Dock Street: green, double, with a smaller door let into it. Somebody has swept the step.
+-> END
+
+=== look.d.laundry
+The laundry on the corner. Sheets go in gray at this end and come out white at the other, and the woman who runs it can tell you which houses have a new baby and which a new lodger.
+HEARSAY 8: They say she has never repeated anything. They say it because of how much she must know.
+-> END
+
+=== look.d.platform
+The end wall of the platform, whitewashed, with the timetable pasted on it. The eight-ten has been corrected in pencil by several different passengers, none of whom agree.
+-> END

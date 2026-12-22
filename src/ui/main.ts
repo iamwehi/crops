@@ -1,5 +1,5 @@
 import { loadStory } from '../content';
-import { parseSeed } from '../engine/rng';
+import { dropSeed } from './url';
 import { choose, finalState, isFinished, plannedLength, startRun, type Run } from '../engine/tree';
 import type { GameState } from '../engine/types';
 import { stageView } from '../stage/model';
@@ -39,8 +39,8 @@ function $(id: string): HTMLElement {
   return node;
 }
 
-function randomSeed(): string {
-  return String(crypto.getRandomValues(new Uint32Array(1))[0] ?? 1);
+function randomSeed(): number {
+  return crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
 }
 
 function urlWith(changes: Record<string, string | null>): string {
@@ -49,25 +49,18 @@ function urlWith(changes: Record<string, string | null>): string {
     if (v === null) params.delete(k);
     else params.set(k, v);
   }
-  return `${location.pathname}?${params.toString()}${location.hash}`;
+  const query = params.toString();
+  return `${location.pathname}${query ? `?${query}` : ''}${location.hash}`;
 }
 
 let debug = false;
-let seedRaw = '';
 let run: Run;
 
-/** Read seed + debug from the URL; write a fresh seed back if none is given. */
-function loadFromUrl(): void {
-  const params = new URLSearchParams(location.search);
-  debug = params.get('debug') === '1';
-  const raw = params.get('seed');
-  if (raw && raw.trim()) {
-    seedRaw = raw.trim();
-  } else {
-    seedRaw = randomSeed();
-    history.replaceState(null, '', urlWith({ seed: seedRaw }));
-  }
-  run = startRun(parseSeed(seedRaw), story);
+/** A fresh run; only `debug` is read from the URL. */
+function begin(): void {
+  dropSeed();
+  debug = new URLSearchParams(location.search).get('debug') === '1';
+  run = startRun(randomSeed(), story);
 }
 
 /** States to chart: one per decision, plus the city after the catastrophe once you're dead. */
@@ -94,9 +87,8 @@ function stepLabels(r: Run): string[] {
 }
 
 function renderHeader(): void {
-  const seedLink = el('a', { href: urlWith({}), class: 'seed', title: 'Link to this seed', text: `seed ${seedRaw}` });
-  const newSeed = el('a', { href: '#', text: 'New seed' });
-  newSeed.addEventListener('click', (e) => {
+  const newRunLink = el('a', { href: '#', text: 'New run' });
+  newRunLink.addEventListener('click', (e) => {
     e.preventDefault();
     newRun();
   });
@@ -105,7 +97,7 @@ function renderHeader(): void {
     text: debug ? 'Debug on' : 'Debug off',
     class: debug ? 'debug-on' : '',
   });
-  $('meta').replaceChildren(seedLink, newSeed, debugLink);
+  $('meta').replaceChildren(newRunLink, debugLink);
 }
 
 // The 3D stage loads after the page (three.js is a separate chunk) and is
@@ -208,9 +200,7 @@ function replay(): void {
 }
 
 function newRun(): void {
-  seedRaw = randomSeed();
-  history.pushState(null, '', urlWith({ seed: seedRaw }));
-  run = startRun(parseSeed(seedRaw), story);
+  run = startRun(randomSeed(), story);
   $('designer-output').replaceChildren();
   render();
   window.scrollTo({ top: 0 });
@@ -231,13 +221,6 @@ document.addEventListener('keydown', (e) => {
   document.querySelector<HTMLButtonElement>(`#act .arc.current button[data-key="${e.key}"], #act .walk-choices button[data-key="${e.key}"]`)?.click();
 });
 
-window.addEventListener('popstate', () => {
-  loadFromUrl();
-  $('designer-output').replaceChildren();
-  setupDesigner();
-  render();
-});
-
-loadFromUrl();
+begin();
 setupDesigner();
 render();

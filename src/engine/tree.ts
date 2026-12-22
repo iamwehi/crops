@@ -1,4 +1,4 @@
-import { availableOptions, lockReason } from './conditions';
+import { availableOptions, lockReason, meetsAll } from './conditions';
 import { mulberry32, randInt } from './rng';
 import { applyOption, initialState } from './state';
 import { getArc, getOption, getWalk, resolveAct, sceneAt, walkReports, type Story } from './story';
@@ -27,6 +27,12 @@ function afterAct(story: Story, act: number, actArcs: readonly string[], state: 
   const walk = story.walkAfter.get(story.acts[act]?.id ?? '');
   if (walk) return { act, actArcs: [...actArcs], slot: actArcs.length, walk: { id: walk.id, visited: [] } };
   return startOfAct(story, act + 1, state);
+}
+
+/** True when an arc that has not been reached yet no longer applies. */
+function isSkipped(story: Story, arcId: string, state: GameState): boolean {
+  const skipIf = getArc(story, arcId).skipIf;
+  return !!skipIf?.length && meetsAll(state, skipIf);
 }
 
 export function isWalk(node: TreeNode): node is TreeNode & { walk: WalkPosition } {
@@ -95,10 +101,10 @@ export function getOrCreateChild(node: TreeNode, optionId: string, story: Story)
   if (existing) return existing;
 
   const state = applyOption(node.state, option);
+  // Arcs still ahead in this act are dropped if this decision made them moot (`skipIf`).
+  const actArcs = node.actArcs.filter((id, i) => i <= node.slot || !isSkipped(story, id, state));
   const pos: Position | null =
-    node.slot + 1 < node.actArcs.length
-      ? { act: node.act, actArcs: [...node.actArcs], slot: node.slot + 1, walk: null }
-      : afterAct(story, node.act, node.actArcs, state);
+    node.slot + 1 < actArcs.length ? { act: node.act, actArcs, slot: node.slot + 1, walk: null } : afterAct(story, node.act, actArcs, state);
   if (!pos) return null;
   return addChild(node, optionId, `${optionIndex}`, pos, state);
 }
@@ -148,7 +154,7 @@ export function forEachNode(node: TreeNode, fn: (n: TreeNode) => void): void {
   for (const child of node.children.values()) forEachNode(child, fn);
 }
 
-/** Number of decisions in a full run if every act resolves all its slots. */
+/** Number of decisions in a full run if every act resolves all its slots and no arc is skipped. */
 export function plannedLength(story: Story): number {
   return story.acts.reduce((n, a) => n + a.slots.length, 0);
 }

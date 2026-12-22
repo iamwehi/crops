@@ -1,0 +1,254 @@
+# Day 4, first season. v1 dilemma: brandt-elections (elections / refuse / rigged).
+# Brandt argues the vote, and his crowd says why it came. Wren argues refusal. Dace argues
+# the managed vote. Hidden and kept hidden here: what Brandt does with a defeat, and who goes
+# to his meetings.
+
+=== day.brandt-elections.brief
+@card The first season | Brandt demands elections
+You can hear the square from the stair. Not shouting: a hum, the sound of a great many people being patient at once.
+@v1 prompt
+WREN: He spoke in the hall for forty minutes without a note. Then he walked out through the big doors, which nobody has opened since the roof began to leak, and they followed him. He is on the steps. He would like you to come down, in front of them.
+WREN: I would like you to notice that he has chosen where.
+-> be.brief.hub
+
+=== be.brief.hub
+* {once} "What would you do?" -> be.brief.refuse
+* {once} "Can he win?" -> be.brief.win
+* {once} "What is the sergeant doing down there?" -> be.brief.dace
+* Go down to the steps. -> be.brief.leave
+
+=== be.brief.refuse
+WREN: Tell him no, on the steps, and tell him why. The harbor works are half dug. The contracts are signed in your name. Six weeks of campaigning is six weeks in which nobody signs anything, because nobody knows whose name will be worth having on it.
+WREN: Nobody starves under a ruler they did not choose. People do go short when a season's works stop in the middle. Say "after the harvest". Mean it, if you like.
+[doctrine.steady-hand] NERVE: The part that does not flinch. You have already agreed to be that.
+[!doctrine.steady-hand] NERVE 8: Somebody has to be the part that does not flinch. She has said so before.
+COMMONS 9: Count them from here. That is a great many people to tell "after the harvest".
+-> be.brief.hub
+
+=== be.brief.win
+WREN: He thinks so. I think it is closer than he thinks. He is very good in a hall and less good on a doorstep, and elections are won on doorsteps.
+WREN: If you win narrowly, you have a mandate, and an opponent with half the city behind him. If you lose, my resignation is on the desk in the morning, as a courtesy to him. I mention it so that you know I have thought about both.
+-> be.brief.hub
+
+=== be.brief.dace
+WREN: Counting. He has nine men for a crowd that size. He asked to see you before you speak. He was careful to say it was about the streets and not about the Councillor.
+-> be.brief.hub
+
+=== be.brief.leave
+WREN: The hall stair, then out under the arcade. Do not let him hand you anything.
+@time 10
+-> END
+
+=== be.wren
+WREN: I can have "after the harvest" written out in four minutes. A writ of election takes six. I have paper for both.
+-> END
+
+# ---------------------------------------------------------------- the steps: Brandt
+
+=== arc.brandt-elections.scene
+[seen.be.brandt.open] -> be.brandt.back
+-> be.brandt.open
+
+=== be.brandt.open
+He is larger than the doorway behind him: beard, watch chain, a white card folded into his breast pocket. He has left exactly one step between himself and the top, and he does not take it.
+BRANDT: There you are. Come and stand in the light. They've walked a long way to see what you look like.
+BRANDT: I'll say it plainly, since you weren't in the hall to hear it said well. Nobody chose you. I don't say you're bad at it. I say nobody chose you, and I should like the city to be asked. That's all. That is the whole of my treason.
+SOAPBOX 8: We laughed at "treason". He let us. He is very comfortable up here.
+-> be.brandt.hub
+
+=== be.brandt.back
+BRANDT: Take your time. They'll wait. They've brought sandwiches.
+-> be.brandt.hub
+
+=== be.brandt.hub
+* {once} "Why now?" -> be.brandt.now
+* {once} "What do I gain from a vote?" -> be.brandt.shield
+* [heard_shield] {once} "The harbor works are half dug." -> be.brandt.works
+* {once} {red tell 9 brandt_lose} "And if you lose?" -> be.brandt.lose | be.brandt.lose.fail
+    + 1 [heard_shield] He has told you what a mandate is for
+    + 1 [heard_crowd] You have asked his crowd why they came
+* [heard_dace_clear] {once} "Suppose I call it, and you find you cannot get near a microphone." -> be.brandt.mast
+* {needs heard_shield: He has asked you a question in front of the city. Hear what he is offering first.} "I will answer you." -> be.decide
+* "A moment, Councillor." -> END
+
+=== be.brandt.now
+BRANDT: Because you've had a week of deciding things on the pavement. A baker. A boy with a folder. I've no quarrel with the decisions. Some of them I'd have made myself.
+BRANDT: My quarrel is that each one was a favor. A favor is whatever the giver feels like that morning. The city has been living on your moods, and they've been decent moods, and I should like us to stop depending on that.
+SPINE 8: "A ruler in a mood." Your own secretary said it first, on the first morning. It was true then as well.
+-> be.brandt.hub
+
+=== be.brandt.shield
+BRANDT: A shield. You haven't one.
+BRANDT: Today, when you tell a sergeant no, it's you against him. When you tell a bank no, it's you against the bank. You've nothing behind you but a desk on a terrace. Win a vote, and it's the city saying no, and you are only the one who happens to be speaking.
+BRANDT: I mean to take it from you, mind. I'm not here out of kindness. But if you beat me it's yours, and I can't touch it, and you'll be twice the ruler you are this morning. I'm offering you the one thing I can't take back.
+THREAT MODEL 8: Assume he means every word. The offer is still built so that he cannot lose by making it.
+@set heard_shield
+-> be.brandt.hub
+
+=== be.brandt.works
+BRANDT: So they are. I voted the money. Do you suppose I want my own harbor left as a hole?
+BRANDT: Contracts don't stop for a ballot. Clerks stop, because clerks are afraid of signing for the wrong master. Tell them their signatures stand whoever wins. I'll say it with you, from this step, now. That's six weeks saved in one sentence.
+FINE PRINT 9: He is right about clerks. He has also just offered to share your step.
+-> be.brandt.hub
+
+=== be.brandt.lose
+He laughs, and the square laughs with him, and for the length of the laugh you watch his eyes, which do not.
+BRANDT: Then I'll have lost. I'll shake your hand on this step.
+He has the sentence ready. He has the handshake ready. Between them there was a gap the width of a breath, in which he went looking for the face that goes with losing and did not find one. He has never needed it.
+TELL: He has rehearsed winning for thirty years. Losing he would be doing for the first time, in public, without notes.
+@set brandt_lose
+@xp 12
+-> be.brandt.hub
+
+=== be.brandt.lose.fail
+BRANDT: Then I'll have lost, and I'll shake your hand on this step. Was there a second question?
+The square enjoys that. You have handed him a line.
+TELL: You asked it where the whole square could hear the answer, so he gave the square its answer.
+-> be.brandt.hub
+
+=== be.brandt.mast
+The smile stays exactly where it is.
+BRANDT: Then you'll have called an election and locked the door of it. Every soul here will know by the second evening, because they'll switch on to hear me and get a talk about drainage.
+BRANDT: You'd win. Oh, handsomely. And I'd go home with half a city that has learned from its own Ruler that a vote is a thing done to it. I wouldn't know what to do with them. I doubt you would.
+SOAPBOX 9: We heard "done to it", and half of us nodded. He was not speaking to you.
+-> be.brandt.hub
+
+# ---------------------------------------------------------------- the steps: the crowd
+
+=== be.crowd
+[seen.be.crowd.open] -> be.crowd.hub
+-> be.crowd.open
+
+=== be.crowd.open
+The front of the crowd: a man in a docker's cap, a woman with a shopping basket she has not put down in an hour, a young clerk with ink on his cuff. They make room for you, a little, the way people make room for weather.
+-> be.crowd.hub
+
+=== be.crowd.hub
+* {white soapbox 10 crowd_why} "Are you here for him, or for the vote?" -> be.crowd.why | be.crowd.why.fail
+    + 1 [seen.be.brandt.now] You have heard him say why now
+    + 1 [seen.look.a.wall] You have read the wall they read
+    + 1 [opt.papers-please/release | opt.teo-bill/sign] They have watched you let somebody speak
+* {once} "What has he promised you?" -> be.crowd.promise
+* "Thank you." -> END
+
+=== be.crowd.why
+DOCKER: Him. He got us the harbor money. Where were you?
+CLERK: The vote. I don't like him. I copy his speeches, I know what's in them. But I'm twenty-six, and nobody in that building has asked me anything, ever.
+The woman with the basket looks from one to the other.
+WOMAN: I came because everyone was coming. I'll stay for a vote, if there's a vote. If there isn't, I want to have been here when you said so.
+SOAPBOX: Three people, three reasons, and only one of them is Brandt. He is standing in front of a crowd that is larger than his own.
+@set heard_crowd
+@set crowd_split
+@xp 12
+-> be.crowd.hub
+
+=== be.crowd.why.fail
+DOCKER: We're here for the city. Same as you, I'd hope.
+It gets a murmur. You asked a crowd to divide itself in front of you, and it has closed up instead.
+SOAPBOX: We do not tell a ruler which of us is which. Not on the steps, and not when asked like that.
+@set heard_crowd
+-> be.crowd.hub
+
+=== be.crowd.promise
+DOCKER: Nothing. That's what I like. Everybody else who ever stood on those steps promised the fountain.
+CLERK: He's promised to ask. Read the card in his pocket. That's all it says. "ASK US."
+@set heard_crowd
+-> be.crowd.hub
+
+=== be.townsfolk
+Two women and a boy at the back of the square, near enough to hear and far enough to leave. The boy is on tiptoe.
+CHILD: Which one's the Ruler?
+One of the women points at you. The boy looks, is plainly disappointed, and goes back to watching Brandt.
+-> END
+
+# ---------------------------------------------------------------- the square: Dace
+
+=== be.dace
+[seen.be.dace.open] -> be.dace.hub
+-> be.dace.open
+
+=== be.dace.open
+Dace is by the fountain with his back to it, where he can see the steps and both streets. He does not take his eyes off the crowd to talk to you.
+DACE: Nine men, sir. I make it four thousand, and still coming in from the hill. They're good-tempered. I want that noted, the same as I'd note it if they weren't.
+-> be.dace.hub
+
+=== be.dace.hub
+* {once} "What do you want from me before I speak?" -> be.dace.clear
+* [heard_dace_clear] {once} "You are asking me to cheat." -> be.dace.cheat
+* {once} "And if I simply refuse him?" -> be.dace.refuse
+* "Keep counting." -> END
+
+=== be.dace.clear
+DACE: If you call it, sir, call it so that it ends. That's all I ask.
+DACE: I've policed two close ones in my time. A close one isn't over when it's counted. It's a winter of marches, his lot and yours, and my nine men in the gap between them every Saturday. Somebody throws something in the end. It's never the ones who started it that get hurt.
+DACE: You have the mast. Six weeks of him not being on it, and it isn't close, and nobody marches for a man who lost by a mile. I'm not asking you to touch a ballot. I wouldn't. I'm asking who gets the microphone, and you decide that already.
+NERVE 8: He has stood in that gap. This is the cheapest way he knows to keep nine men out of it.
+COMMONS 9: Nobody marches for a man who lost by a mile. Ask him what they do instead.
+@set heard_dace_clear
+-> be.dace.hub
+
+=== be.dace.cheat
+DACE: I'm asking you to win clearly, sir. I know what it is. I've turned it over since six this morning and I can't make it into anything else.
+DACE: But I can count. A fair vote that half of them won't believe, or a tilted one that puts nobody in hospital. I know which of those I'd be writing the reports for.
+SPINE 9: He called it by its name when you did. He did not ask you to call it something else.
+-> be.dace.hub
+
+=== be.dace.refuse
+DACE: Then they go home. Today. They're not angry enough for anything else, and it's nearly dinner time.
+DACE: What they do with it after, sir, I can't count from here. That's the trouble with sending a crowd home. You stop being able to see it.
+-> be.dace.hub
+
+# ---------------------------------------------------------------- the steps: the decision
+
+=== be.decide
+The hum stops. The whole square has noticed that you have turned to face it.
+BRANDT: The Ruler has an answer for us.
+He steps back half a pace, to give you the step. It is a generous gesture. It is also his step.
+* {decide brandt-elections/elections} -> be.after.elections
+* {decide brandt-elections/refuse} -> be.after.refuse
+* {decide brandt-elections/rigged} -> be.after.rigged
+* Not yet. -> be.notyet
+
+=== be.notyet
+BRANDT: Of course. It's a large question. We'll be here.
+-> END
+
+=== be.after.elections
+YOU: You will be asked. Six weeks from today.
+The noise comes up the steps like heat. Brandt takes your hand before you have offered it and holds it up, and for a moment the square cannot tell which of you has won something.
+BRANDT: Six weeks. I'll see you on every doorstep in this city.
+@fade
+Six weeks of doorsteps. He is better in a hall. You find, somewhat to your surprise, that you are not bad on a doorstep.
+@v1 result
+[brandt_lose] TELL: On the steps you watched him look for the face that goes with losing. He never did find it.
+[crowd_split] SOAPBOX: The clerk voted for the vote. The docker voted for Brandt. The woman with the basket will not say, and tells everyone she was there.
+[!crowd_split] SOAPBOX 8: We were asked. Half of us did not like what the other half answered. That is what being asked is.
+WREN: A mandate. I have had it framed. He is contesting four wards. I have had those filed.
+@time 30
+-> END
+
+=== be.after.refuse
+YOU: Not this season. The works are half dug, and the city needs a steady hand. After the harvest, ask me again.
+Nobody boos. That would have been easier. The square takes it in the way a field takes in rain, and then people begin to pick up their baskets.
+BRANDT: You heard the Ruler. Go home. Go home, and remember what day it was.
+@v1 result
+He is the last to leave the steps. He takes the card out of his breast pocket, looks at it, and puts it back instead of on the ground.
+[crowd_split] The clerk with ink on his cuff stands where he was a while longer. Then he goes too, and not toward the hall, where his desk is.
+NERVE 8: It held. One sentence, and four thousand people went home to dinner. Feel how solid that is.
+COMMONS 8: A crowd you can see is a crowd you can count. This one has just gone indoors.
+@time 30
+-> END
+
+=== be.after.rigged
+YOU: You will be asked. Six weeks from today.
+The noise comes up the steps like heat. Brandt takes your hand before you have offered it and holds it up.
+BRANDT: Six weeks. I'll see you on every doorstep in this city.
+Upstairs, with the square still roaring, you tell Wren who is to have the mast for those six weeks, and who is not. She writes it down. She does not look up while she writes, and that is the only comment she makes.
+@fade
+Six weeks. Every evening the set in every kitchen carries the Ruler on the harbor works, the Ruler on drainage, the Ruler at a school. Brandt speaks in halls. The halls are full. Nobody who was not in them hears a word.
+@v1 result
+[heard_dace_clear] DACE: Nobody marched, sir. I said they wouldn't. They've gone quiet. I can't tell you yet what kind of quiet.
+SOAPBOX 8: We counted the votes ourselves, in our heads, on the way home. We got a different number. We have stopped saying so out loud.
+THREAT MODEL 8: Somebody sits at the mast's switch now and decides which voice the city hears. The switch does not know who is sitting at it.
+@time 30
+-> END

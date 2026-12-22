@@ -8,7 +8,8 @@
       "anyFlag": [
         "teo_heard",
         "teo_trusts_you"
-      ]
+      ],
+      "noFlag": "teo_punished"
     },
     "text": "Teo, who joined a rebellion at sixteen, became the ruler after you. He still writes code at night, mostly to make his own job smaller."
   },

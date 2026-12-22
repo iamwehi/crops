@@ -1,0 +1,245 @@
+# Day 11, fourth season. v1 dilemma: police-powers (grant / logged / simplify).
+# Dace argues his three lines, from the last few months as they actually went. Wren argues
+# narrow powers and a book anyone may read. Hollis argues fewer rooms and so fewer keys.
+# Hidden and kept hidden: what one ring of keys is worth to whoever comes next.
+
+=== day.police-powers.brief
+Morning. A single sheet lies on the open ledger, in Dace's square hand: three numbered lines, and no "please".
+@v1 prompt
+WREN: He brought it himself at seven, and stood while I read it. Then he went back to the fort to wait for an answer. I thought that was correct of him.
+WREN: Mr Hollis is at the fort gate. Nobody sent for him. He says he heard that somebody was asking for all the keys.
+-> ppw.brief.hub
+
+=== ppw.brief.hub
+* {once} "What are the three lines?" -> ppw.brief.lines
+* {once} "What would you do?" -> ppw.brief.cost
+* Go to the Old Fort. -> ppw.brief.leave
+
+=== ppw.brief.lines
+WREN: One: to enter and to search without going to the magistrate first. Two: every account at the bank, and every other record the city keeps, on his own signature. Three: that he need not say afterwards why.
+[flag.camera_grid] WREN: The second line includes the camera room. He has underlined that.
+WREN: He has put it more briefly than I have. It fits on a postcard.
+-> ppw.brief.hub
+
+=== ppw.brief.cost
+WREN: Give him the first two as far as an actual case requires them, and refuse him the third.
+WREN: Every search written down, in a book kept where anybody may come in and read it. Who, when, and what for. A man who must write a line before he opens a door opens fewer doors, and can defend the ones he has opened.
+[locked.police-powers/logged & flag.opaque_laws] WREN: I am bound to add that the only law under which anyone could demand to see such a book means whatever two men say it means.
+[locked.police-powers/logged & !flag.opaque_laws] WREN: I am bound to add that I do not know what such a book would be kept in. Every record this city has lives inside a machine that nobody here may open. A record that cannot be checked is only a diary.
+FINE PRINT 8: She would give him the door and keep the receipt.
+-> ppw.brief.hub
+
+=== ppw.brief.leave
+WREN: I shall come down after you. What he is asking for would be kept in his office or in mine, and I should like to say which.
+@time 25
+-> END
+
+# ---------------------------------------------------------------- the fort: Dace
+
+=== arc.police-powers.scene
+[seen.ppw.dace.open] -> ppw.dace.back
+-> ppw.dace.open
+
+=== ppw.dace.open
+The fort in daylight. Dace is at the charge desk, on his feet, with his cap on. He has had the brass done.
+[flag.brandt_arrested] DACE: Twelve men. That is what I took the Councillor with. Twelve men and luck. I should not like to try it on luck a second time.
+[flag.brandt_exposed] DACE: Three weeks I kept the lot of them fed while a court read out letters. Three weeks in which any one of them could have done as he pleased.
+[flag.brandt_deal] DACE: There are sixty rifles somewhere in this city, and a Minister who knows where. I have been told it is not my business.
+[flag.teo_punished] DACE: There is a list in your secretary's table. Forty names. I caught one of them. I am not allowed the others.
+DACE: Security, sir, is not a debate.
+-> ppw.dace.hub
+
+=== ppw.dace.back
+DACE: Sir.
+-> ppw.dace.hub
+
+=== ppw.dace.hub
+* {once} "Take me through the three lines." -> ppw.dace.lines
+* [heard_dace_lines] {red hearth 9 dace_night} "Which night is it that you are thinking of?" -> ppw.dace.night | ppw.dace.night.fail
+    + 1 [seen.tp.dace.basin] He has told you about the boy in the harbor basin
+    + 1 [visited.police] You have come down to this fort before, at night, without being asked
+    + 1 [seen.cf.dace.cell] You have heard how he keeps a prisoner
+* {white keyring 10 dace_ring} "Count the keys that you are asking for." -> ppw.dace.ring | ppw.dace.ring.fail
+    + 1 [heard_dace_lines] He has been through the three lines
+    + 1 [heard_hollis_doors] Hollis has told you what a key is
+    + 1 [heard_wren_logged] Wren has asked about the sergeant after him
+    + 1 [seen.cg.dace.room] He told you once that a room like that does not stay empty
+* [heard_hollis_doors] {once} "Hollis says: fewer doors." -> ppw.dace.naive
+* [heard_wren_logged] {once} "Wren says: every search, in a book that anyone may read." -> ppw.dace.book
+* {needs heard_wren_logged: Wren is standing by the well with the ledger shut. She only shuts it when she has something to say.} "I have decided." -> ppw.decide
+* "As you were." -> END
+
+=== ppw.dace.lines
+DACE: One. A door. I know what is behind it. By the time I have found the magistrate, and he has found his spectacles, it is not behind it any more.
+DACE: Two. I can see half this city and I can touch none of it. The money for those rifles went through somebody's account. I need a form to ask whose.
+[flag.camera_grid] DACE: I have a room full of screens, and I need a second form to ask it a question.
+DACE: Three. Every time I act, I spend the week after it writing down why. I am one sergeant. I would rather be on the street.
+NERVE 8: None of the three is for his own comfort. He is asking for the things he lacked on the nights that went badly.
+@set heard_dace_lines
+-> ppw.dace.hub
+
+=== ppw.dace.night
+He takes the cap off. He has not done that in this courtyard before.
+DACE: Two winters back. The harbor basin.
+DACE: I knew the house the stuff was coming out of. I had known for a month. I could not get the paper. The magistrate wanted more than a policeman's nose, and he was right to, by the book.
+DACE: A lad of sixteen went into the water with a brick of it sewn in his coat. I went to his mother's door myself.
+DACE: I have never told anybody that I knew the house.
+HEARTH: He has been at that door every night since. The three lines are so that he need not stand at it again.
+@doctrine knew-the-house
+@set dace_night
+@xp 12
+-> ppw.dace.hub
+
+=== ppw.dace.night.fail
+DACE: Every night, sir. That is what the job is.
+He squares the sheet of paper on the desk. The cap stays on.
+-> ppw.dace.hub
+
+=== ppw.dace.ring
+He counts on his fingers. It takes both hands.
+DACE: Doors. Accounts. The magistrate's own files. The harbor manifests.
+[flag.camera_grid] DACE: The camera room.
+[flag.migrant_registry] DACE: The register.
+[flag.message_access] DACE: Letters.
+DACE: All on the one ring. On my belt.
+YOU: And the man after you?
+DACE: There's Harker.
+He thinks about Harker.
+DACE: No. Not Harker.
+DACE: I had not thought past myself. I don't steal, sir. I had supposed that was the point.
+KEYRING: The ring is safe on this belt. It is still a ring. It will hang on any belt.
+@doctrine fewer-doors
+@set dace_ring
+@xp 12
+-> ppw.dace.hub
+
+=== ppw.dace.ring.fail
+DACE: As many as there are locks. I'm a policeman, sir, not a locksmith.
+-> ppw.dace.hub
+
+=== ppw.dace.naive
+DACE: He is telling me to guard a city by having less of it. That is naive. People built those rooms because they needed what is in them. You do not make a house safe by knocking out the rooms.
+DACE: He is not wrong that I cannot watch all of it. That is why I am asking for the keys.
+-> ppw.dace.hub
+
+=== ppw.dace.book
+DACE: And every villain in the city reads the book, to see how near I am.
+DACE: I'd fill it in. If it is the rule, I shall fill it in properly, every line. And I shall resent every line.
+TELL 8: He means both halves of that. He has never yet failed to fill in a form.
+-> ppw.dace.hub
+
+# ---------------------------------------------------------------- the well: Wren
+
+=== ppw.wren
+[seen.ppw.wren.open] -> ppw.wren.hub
+-> ppw.wren.open
+
+=== ppw.wren.open
+Wren stands by the well with the ledger shut under her arm. She looks at the cells as she would look at somebody else's filing.
+WREN: I have come down because whatever he is given will be kept either in his office or in mine. I should like to say which.
+-> ppw.wren.hub
+
+=== ppw.wren.hub
+* {once} "Say it." -> ppw.wren.logged
+* [heard_wren_logged] {once} "He says a public book warns the guilty." -> ppw.wren.after
+* "Later." -> END
+
+=== ppw.wren.logged
+WREN: He is an honest man. I would give an honest man what a case requires. The door, tonight, if he can name the case. The one account, if he can name the crime.
+WREN: And for each of them a line in a book, where a baker or a councillor or the next Ruler may read who was searched, and why.
+WREN: The book is not for him. It is for the sergeant after him, whom neither of us has met.
+[locked.police-powers/logged] WREN: I have told you what stands in the way of it. I would still rather say it aloud in this courtyard than not.
+@set heard_wren_logged
+-> ppw.wren.hub
+
+=== ppw.wren.after
+WREN: It is written afterwards, not before. He may be as quick as he likes.
+WREN: A search that nobody may ever ask about has only to satisfy the man who made it. I have known very few men whom I would trust to be the whole of their own audience. He may be one of them. That is not a system.
+SPINE 9: She likes him. She is not letting that into the ledger.
+-> ppw.wren.hub
+
+# ---------------------------------------------------------------- the gate: Hollis
+
+=== ppw.hollis
+[seen.ppw.hollis.open] -> ppw.hollis.hub
+-> ppw.hollis.open
+
+=== ppw.hollis.open
+Hollis is leaning in the fort gate with his goggles up, examining the hinges.
+[flag.hollis_angry & !flag.hollis_heard] HOLLIS: I am not here for you. Somebody is asking for every key in the city, and somebody ought to say that it is stupid. It is always me.
+[!flag.hollis_angry | flag.hollis_heard] HOLLIS: There you are. He wants all the keys. Has anybody asked why there are so many locks?
+-> ppw.hollis.hub
+
+=== ppw.hollis.hub
+* {once} "Go on." -> ppw.hollis.doors
+* [heard_hollis_doors] {once} "Dace calls that naive." -> ppw.hollis.naive
+* "Mind the hinges." -> END
+
+=== ppw.hollis.doors
+HOLLIS: Every system in this city is a room with something kept in it. Half of them keep things that nobody needs kept.
+[flag.migrant_registry] HOLLIS: A book of where every migrant sleeps. Who needs that at three in the morning, apart from somebody you'd rather did not have it?
+[flag.camera_grid] HOLLIS: My own cameras. I built them, and I am the one telling you.
+[flag.informant_files] HOLLIS: His files on schoolboys.
+HOLLIS: Each room wants a lock. Each lock wants a key. He wants one of each. And every key that is cut can be copied, and every room can be got into by somebody who is not Dace.
+HOLLIS: Shut the rooms you don't need. Then there is less to steal, less to guard, and less for him to want a key to. It costs money. Things that people are used to will stop working. They will shout at you.
+SCHEMATIC 8: He would say the same about a relay. You take parts out until it stops falling over.
+@set heard_hollis_doors
+-> ppw.hollis.hub
+
+=== ppw.hollis.naive
+HOLLIS: Dace has never had to keep a machine running that another man designed too big. I have.
+HOLLIS: He is a good guard. I am not saying otherwise. I am saying that there is too much house.
+-> ppw.hollis.hub
+
+# ---------------------------------------------------------------- the charge desk: the decision
+
+=== ppw.decide
+The sheet with the three lines lies on the charge desk between you. Dace has turned it round so that it faces you.
+@v1 clues
+DACE: Sir.
+* {decide police-powers/grant} -> ppw.after.grant
+* {decide police-powers/logged} -> ppw.after.logged
+* {decide police-powers/simplify} -> ppw.after.simplify
+* Not yet. -> ppw.notyet
+
+=== ppw.notyet
+DACE: I'll be here. I am always here.
+-> END
+
+=== ppw.after.grant
+DACE: Thank you, sir.
+He does not smile. He folds the sheet in three and puts it in his breast pocket, behind the whistle.
+@fade
+The same uniform, and a ring on the belt of it that you can hear from across the courtyard. Six men answer to him now, where there was Harker.
+@v1 result
+[dace_night] HEARTH: He will not stand at that door again for want of a paper. He walked the harbor basin the first night, with the ring, to be sure of it.
+[dace_ring] KEYRING: One ring, one belt. He said, "Not Harker." He has not yet said who.
+[heard_wren_logged] Wren enters it in the ledger in a single line. Under it she leaves a space, as for a second line, and rules it off empty.
+NERVE 8: The lamps on Dock Street are lit again, and people walk under them at night. Nobody asks what is on the ring.
+@time 30
+-> END
+
+=== ppw.after.logged
+DACE: A book.
+WREN: A book. Bound, numbered, and chained to a desk by the gate. I have one that will do.
+@fade
+@v1 result
+He fills in the first line that same night: a door on Tanner's Row, the hour, and the reason, in a hand that presses through to the next page.
+By morning a baker has come in off the street and read it, with his finger, and gone out again without saying a word. Dace watches him do it.
+[dace_night] HEARTH: The door is his tonight if he can name the case. He named it. It took him four words.
+[dace_ring] KEYRING: The keys are lent to him one case at a time, and each time it is written down. The sergeant after him will find the book already there.
+TELL 8: He resents every line, exactly as he promised. Every line is complete.
+@time 30
+-> END
+
+=== ppw.after.simplify
+DACE: Naive.
+He says it without heat, as a finding. He picks up his three lines and tears the sheet once across, and puts both halves in his pocket instead of on the floor.
+@fade
+@v1 result
+Wren closes eleven ledgers in a week. Nobody had opened most of them since the day they were begun. Two clerks complain. A councillor writes to ask where his list has gone.
+[heard_hollis_doors] HOLLIS: There. You can hear it, can't you? No? That is the sound of it not falling over.
+[dace_night] HEARTH: The door on the harbor basin is exactly as shut to him as it was two winters back. He knows that. He went on his rounds anyway.
+[dace_ring] KEYRING: There are fewer keys. Nobody has all of them, and that includes you.
+@time 30
+-> END

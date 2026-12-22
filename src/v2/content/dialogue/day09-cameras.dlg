@@ -1,0 +1,260 @@
+# Day 9, third season. v1 dilemma: camera-grid (build / sensors / refuse).
+# Hollis argues the grid, and it is his idea and a good one. Dace argues the fifty-seven cases
+# nobody would witness. Teo, or Dunya if he no longer speaks to you, argues what a list of
+# every face is. "Sensors" is by consent: Hollis has to be brought to want it.
+# Hidden and kept hidden: who the grid will and will not catch.
+
+=== day.camera-grid.brief
+There is a drawing on the desk, done on the back of a railway timetable: the whole city, with a dot at every corner. It is signed with an H and a smear of oil.
+@v1 prompt
+WREN: A boy from the yard brought that. The note with it reads: "Come and see. Bring the policeman." I have sent for the policeman.
+-> cg.brief.hub
+
+=== cg.brief.hub
+* {once} "What are the figures?" -> cg.brief.figures
+* {once} "What would you do?" -> cg.brief.cost
+* Go to the Harbor Yard. -> cg.brief.leave
+
+=== cg.brief.figures
+WREN: Last month sixty-one thefts were reported, and four people were charged. A child was lost at the fish market for four hours. An old woman on Tanner's Row had her pension book taken out of her hand.
+[opt.teo-parents/talk] WREN: And you will remember two people in their work clothes at your desk. They went home with nothing but advice.
+WREN: He says that he can put one on every corner for what the street lamps cost. I have checked his sum. It is right.
+-> cg.brief.hub
+
+=== cg.brief.cost
+WREN: I should build it. And I should want to know, before the first one goes up, who sits in the room.
+WREN: A thing like this is a register that fills itself in. I am fond of registers. I am also the person who will be asked for the key, by every councillor with a grievance. I should like the answer written down before the question arrives.
+KEYRING 8: She is not asking whether there should be a room. She is asking who holds the door.
+-> cg.brief.hub
+
+=== cg.brief.leave
+WREN: He has asked for the policeman. I would count that as progress, from Mr Hollis.
+@time 25
+-> END
+
+# ---------------------------------------------------------------- the balcony: Hollis
+
+=== arc.camera-grid.scene
+[seen.cg.hollis.open] -> cg.hollis.back
+-> cg.hollis.open
+
+=== cg.hollis.open
+The balcony over the yard: the lathe, the kettle, the telescope with its lenses gone. On the rail sits a thing like a brass owl with one glass eye, turning slowly. A wire runs from it to a screen propped in a tea chest.
+On the screen is the yard below, and round every head in the yard a small box with a name in it.
+[flag.hollis_angry & !flag.hollis_heard] HOLLIS: Oh. You. Castellan had not got one of these to sell you, then. Well, look at it anyway.
+[flag.hollis_trusted] HOLLIS: Look! No. There. Stand there. Now look at the screen.
+There is a box round your own head. It reads RULER, and beside that, 99.
+HOLLIS: Eleven days. The lenses are the telescope's. The rest came out of the signal stores. It knows two hundred faces already. I taught it from the platform, with a list.
+-> cg.hollis.hub
+
+=== cg.hollis.back
+HOLLIS: It has learned six more since you went down the stairs.
+-> cg.hollis.hub
+
+=== cg.hollis.hub
+* {once} "What is it for?" -> cg.hollis.for
+* [heard_hollis_grid] {once} "What does it keep?" -> cg.hollis.keeps
+* [cg_keeps] {once} "Who watches it?" -> cg.hollis.watch
+* [cg_keeps] {white commons 9 hollis_count} {arc camera-grid} "Could it count without seeing?" -> cg.hollis.count | cg.hollis.count.fail
+    + 2 [cg_other] You have heard, down in the yard, what it is to be findable
+    + 1 [heard_dace_cases] Dace has told you what he would actually use it for
+    + 1 [cg_keeps] He has said himself that he never thought of it stopping
+    + 1 [seen.cg.hollis.watch] He would rather a bell than a watcher
+    + 1 [flag.audited_railway] He once chalked four bugs on a wall, and liked it
+    + 1 [flag.hollis_heard] You went and heard him out when you did not have to
+* {needs cg_other: Down in the yard, somebody has been looking up at this balcony for as long as you have been on it. Hear them before you answer him.} "I have decided." -> cg.decide
+* "Keep it turning." -> END
+
+=== cg.hollis.for
+HOLLIS: For finding things.
+HOLLIS: Last month there were sixty-one thefts, and the Sergeant caught four. Bicycles. A till. A pension book, out of an old woman's hand, on Tanner's Row. A child lost for four hours at the fish market, with her mother being sick on the cobbles. Four hours!
+HOLLIS: With one of these at every corner it is four minutes. I timed it. I lost the tea boy on purpose.
+[done.teo-parents] HOLLIS: And the two who came to you about their son. They would not have needed you. They would have known by supper.
+HOLLIS: I am not interested in people. I never have been. I am interested in where things went.
+NERVE 8: Four minutes. If the child were yours you would not ask what else it can do.
+@set heard_hollis_grid
+-> cg.hollis.hub
+
+=== cg.hollis.keeps
+HOLLIS: Everything. Why would it throw anything away? You don't know on Monday what you will want to find on Tuesday. Tuesday's thief was standing somewhere on Monday.
+YOU: Kept where?
+HOLLIS: In a room. With a door. With a lock on the door. I'll make the lock.
+YOU: For how long?
+HOLLIS: I had not thought of it stopping.
+KEYRING 8: Every corner of the city, in one room, and he will make the lock himself. He has not said who gets the key. It has not occurred to him that anybody would want it.
+@set cg_keeps
+-> cg.hollis.hub
+
+=== cg.hollis.watch
+HOLLIS: The Sergeant's men, I suppose. Or nobody. It can watch itself and ring a bell when it sees what you told it to look for. I'd rather the bell. A man gets bored, and then he starts looking for what he finds interesting.
+-> cg.hollis.hub
+
+=== cg.hollis.count
+He is quiet. Then he reaches over and stops the owl with one finger, as you would stop a clock.
+HOLLIS: Count.
+HOLLIS: A crowd is a number. A fire is a heat. A lost child is. Damn. A lost child is a face.
+HOLLIS: No. No, it isn't. A lost child is a small thing moving by itself where small things do not go by themselves. I could find that without the face. It would be harder. It would be a great deal harder. I'd have to throw the picture away inside the box, before the wire, so that there is never anything to keep.
+He looks at the owl for some time.
+HOLLIS: It would be rather good.
+HOLLIS: It would not catch your bicycle thief. It would tell you that a bicycle went. I want that understood before anybody thanks me.
+[locked.camera-grid/sensors] HOLLIS: And who would know that I had thrown the picture away? You would have my word for it. Nobody in this city is in the habit of looking inside a box. I could not prove it to them, and I'd not ask them to take it on trust. I know what that's worth.
+COMMONS: He has just designed a thing that he would have to let other people check. He noticed that, and he went on.
+@doctrine nobodys-business
+@set hollis_count
+@xp 12
+-> cg.hollis.hub
+
+=== cg.hollis.count.fail
+HOLLIS: Count? It is a camera. You are asking for a camera that does not look. You are asking for a kettle that does not boil.
+He turns back to it, and feeds it a seventh face.
+HOLLIS: Come back when you know what you are asking for.
+-> cg.hollis.hub
+
+# ---------------------------------------------------------------- the crossing: Dace
+
+=== cg.dace
+[seen.cg.dace.open] -> cg.dace.hub
+-> cg.dace.open
+
+=== cg.dace.open
+Dace stands at the level crossing with his thumbs in his belt, looking up at the balcony as he would look at a ladder somebody else has to climb.
+DACE: He asked for me. By name. It is the first time anyone in this yard has done that.
+-> cg.dace.hub
+
+=== cg.dace.hub
+* {once} "What do you make of it?" -> cg.dace.cases
+* {once} "Would you want the room it feeds?" -> cg.dace.room
+* "Sergeant." -> END
+
+=== cg.dace.cases
+DACE: Sixty-one last month. I charged four. The other fifty-seven, somebody saw. Somebody always sees.
+DACE: They don't say. He's their cousin, or he knows which door is theirs. I don't blame them. I'd want to. I can't.
+DACE: That thing says. It isn't frightened of anybody's cousin. The old woman would have had her pension book back the same afternoon.
+HEARSAY 8: They say on Tanner's Row that everybody knows who took it. They say it quietly, and never to him.
+@doctrine somebody-sees
+@set heard_dace_cases
+-> cg.dace.hub
+
+=== cg.dace.room
+DACE: I'd want to be able to ask it a question. Who was on Tanner's Row at four. That's all. I don't need to sit in it.
+DACE: Somebody will sit in it, mind. A room like that doesn't stay empty.
+-> cg.dace.hub
+
+# ---------------------------------------------------------------- the yard: Teo
+
+=== cg.teo
+[seen.cg.teo.open] -> cg.teo.hub
+-> cg.teo.open
+
+=== cg.teo.open
+Teo is astride his bicycle at the yard gate, with one foot on the ground, looking up at the brass owl with professional dislike.
+TEO: It got me from the gate. Ninety-seven. I have never even met him.
+-> cg.teo.hub
+
+=== cg.teo.hub
+* {once} "What do you think of it?" -> cg.teo.refuse
+* [opt.teo-parents/talk] {once} "Your parents came to see me." -> cg.teo.parents
+* "Mind the points." -> END
+
+=== cg.teo.refuse
+TEO: It's really good. That's the problem. If it was rubbish I wouldn't care.
+TEO: It isn't the camera. It's the list. Every face, every corner, every night, and he never throws anything away. Ask him. He doesn't.
+TEO: So it isn't "who took the bike". It's "where does everybody sleep". Who goes to which doctor. Who goes to which meeting.
+TEO: You wouldn't use it for that. Okay. You are not the last person who's going to sit at that desk.
+THREAT MODEL 8: Assume the next person at the desk. He did it in one breath, at sixteen.
+TELL 8: He said "meeting", and then he went on rather quickly.
+@set cg_other
+-> cg.teo.hub
+
+=== cg.teo.parents
+TEO: I know. They asked me. At the table, with the good plates out, as if somebody had died.
+He turns a pedal backwards with his foot.
+TEO: You told them to ask. Everyone says you could have done the other thing.
+He does not say thank you. He stays where he is, which he did not have to do.
+-> cg.teo.hub
+
+# ---------------------------------------------------------------- the yard: Dunya
+
+=== cg.dunya
+[seen.cg.dunya.open] -> cg.dunya.hub
+-> cg.dunya.open
+
+=== cg.dunya.open
+Dunya has a basket of sheets for the laundry on her hip, and she has stopped in the middle of the yard to look up.
+DUNYA: So that is the thing. It did my name. I never gave it my name.
+-> cg.dunya.hub
+
+=== cg.dunya.hub
+* {once} "What does the street think of it?" -> cg.dunya.refuse
+* {once} "I had expected to find the boy from the roof here." -> cg.dunya.teo
+* "Good morning." -> END
+
+=== cg.dunya.refuse
+DUNYA: The street thinks: lovely, they will catch whoever had old Marta's pension book. Then the street goes home and thinks about its own business.
+DUNYA: I have a lodger. A quiet man. He left a wife who hit him with whatever was nearest to her hand. She is two towns over, and she is looking for him. He has a right not to be found, hasn't he?
+DUNYA: With that on every corner she needs one friend in the right office. One.
+DUNYA: Half my market has a reason like that. Not a bad reason. A reason.
+[flag.migrant_registry | flag.noor_detained] DUNYA: And you know who else has one. You have had her name taken down once already.
+HEARTH 8: A man two towns from a woman's hand. Nobody has stolen anything from him, and he is the one who would be found.
+@set cg_other
+-> cg.dunya.hub
+
+=== cg.dunya.teo
+[flag.teo_questioned] DUNYA: He does not go where a policeman is standing. Not since the spring. You would know more about that than I do.
+[!flag.teo_questioned & flag.teo_followed] DUNYA: With a patrol car sat outside his stair for three nights? He is not talking to you. I should not either.
+[!flag.teo_questioned & flag.teo_betrayed] DUNYA: His mother read his letters, with your help. The whole stair heard what he said to her. He will not come near you.
+DUNYA: He would have told you all this better than I can. He has the words for it.
+-> cg.dunya.hub
+
+# ---------------------------------------------------------------- the balcony: the decision
+
+=== cg.decide
+Hollis has one hand on the owl's brass head, as you would keep a hand on a child near a road.
+@v1 clues
+HOLLIS: Well? Every corner?
+* {decide camera-grid/build} -> cg.after.build
+* {needs hollis_count: He has built a thing that sees. Nobody has yet asked him whether it could do less, and he would have to want to.} {decide camera-grid/sensors} -> cg.after.sensors
+* {decide camera-grid/refuse} -> cg.after.refuse
+* Not yet. -> cg.notyet
+
+=== cg.notyet
+HOLLIS: It will go on learning in the meantime. It does not need your leave for that.
+-> END
+
+=== cg.after.build
+HOLLIS: Every corner! I shall want four men and a ladder, and the lamp-lighters' map.
+@fade
+A month. There is a brass owl under every lamp bracket, and Hollis in the same coat with a pass pinned to it, as proud as a parent.
+@v1 result
+Old Marta has her pension book back within the afternoon. Dace brings it to her door himself. The boy who took it lives three doors down.
+[heard_dace_cases] DACE: Fifty-seven, and they are coming in by threes. I've had to borrow a clerk.
+[cg_keeps] KEYRING: One room, one door, and a lock that he made. The list of who may ask it a question is a blank sheet pinned up inside.
+[cg_other] THREAT MODEL: Where everybody sleeps, and which doctor, and which meeting. It has all been kept since the first owl went up, and none of it will be thrown away.
+NERVE 8: A child was lost at the fish market on Tuesday. She was found in three minutes. Her mother never knew that she had gone.
+@time 30
+-> END
+
+=== cg.after.sensors
+HOLLIS: Counting. Very well. Counting. I shall need the glass-grinder, and twice the time, and nobody is to stand behind me.
+He grumbles all the way down the stairs, and he has started drawing before he reaches the bottom.
+@fade
+@v1 result
+[flag.audited_railway] He chalks the whole design on the platform wall, under the four bugs, and stands beside it for a week daring anybody to find a face in it.
+[!flag.audited_railway] He has the design posted on the notice wall, every sheet of it, and stands beside it for a week daring anybody to find a face in it.
+[heard_dace_cases] DACE: It tells me that a bicycle went. It doesn't tell me who. I've fifty-seven of those already.
+[cg_other] HEARTH: A man two towns from a woman's hand walks under one every morning. It counts him. That is all it does.
+NERVE 8: A fire in the rope store on Dock Street was rung in before anybody had smelled it. Nobody can say who was on the street that night.
+@time 30
+-> END
+
+=== cg.after.refuse
+HOLLIS: No.
+HOLLIS: No. I see. Eleven days. It works, you know. That is the part I cannot get past. It works.
+He takes the owl down off the rail himself, and unscrews its eye, and puts the lens back into the telescope where it came from.
+@v1 result
+[heard_dace_cases] DACE: Fifty-seven, sir. I'll go on knocking. Somebody saw.
+Old Marta does not get her pension book back. She tells the pump that she knows perfectly well who took it. She does not tell Dace.
+[cg_other] THREAT MODEL: Nobody is keeping a list of where everybody sleeps. Nobody is going to be asked for one.
+HEARSAY 8: They say a child was lost at the fish market again on Tuesday. They say it was nearly two hours this time.
+@time 30
+-> END

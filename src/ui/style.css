@@ -98,11 +98,6 @@ body {
   color: var(--text-secondary);
 }
 
-#meta a.seed {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-}
-
 #meta a.debug-on {
   color: var(--accent);
 }

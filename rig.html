@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CROPS · rig tool</title>
+    <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      html, body { height: 100%; }
+      body { margin: 0; display: grid; grid-template-columns: 170px 1fr 1fr 330px; background: #14110f; color: #e9dfcf; font: 13px/1.45 system-ui, sans-serif; overflow: hidden; }
+      nav, aside { height: 100vh; box-sizing: border-box; overflow-y: auto; padding: 14px; background: #1b1714; }
+      nav { border-right: 1px solid #332b24; }
+      aside { border-left: 1px solid #332b24; }
+      h1 { font-size: 15px; margin: 0 0 10px; letter-spacing: 0.04em; }
+      h3 { font-size: 12px; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.1em; color: #a89a86; }
+      button { font: inherit; color: inherit; background: #26201b; border: 1px solid #4a3f35; border-radius: 4px; padding: 5px 8px; cursor: pointer; }
+      button:hover { border-color: #d9a95b; }
+      button:disabled { opacity: 0.4; cursor: default; }
+      button.on { background: #3a2f22; border-color: #d9a95b; }
+      button.danger:hover { border-color: #e0564a; color: #e0564a; }
+      #cast button { display: block; width: 100%; text-align: left; margin: 3px 0; }
+      #cast button.has::after { content: ' ●'; color: #5fd38a; }
+      #sheet, #live { width: 100%; height: 100vh; display: block; }
+      #live { background: radial-gradient(ellipse at 50% 88%, #6d6558, #3a342e 60%, #26211d); }
+      .col { position: relative; }
+      .col > .cap { position: absolute; left: 12px; top: 10px; color: #a89a86; pointer-events: none; }
+      .col > label { position: absolute; left: 12px; bottom: 12px; background: #000a; padding: 4px 8px; border-radius: 4px; }
+      #face { width: 100%; aspect-ratio: 1; display: block; border-radius: 6px; background: #2b2622; cursor: crosshair; touch-action: none; }
+      .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      .sway { display: grid; grid-template-columns: 54px 1fr 50px 28px; gap: 6px; align-items: center; margin: 4px 0; padding: 2px 4px; border-radius: 4px; }
+      .sway.on { background: #3a2f22; }
+      .muted { color: #a89a86; }
+      #dirty { color: #d9a95b; margin: 6px 0; }
+      #json { font: 11.5px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; background: #26201b; padding: 6px 8px; border-radius: 4px; margin: 6px 0; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h1>Rig tool</h1>
+      <div id="cast"></div>
+      <p class="muted">● has a rig</p>
+    </nav>
+    <div class="col">
+      <span class="cap">The cut-out. Drag the lines and the circles.</span>
+      <canvas id="sheet"></canvas>
+    </div>
+    <div class="col">
+      <span class="cap">As the game draws it.</span>
+      <canvas id="live"></canvas>
+      <label><input type="checkbox" id="walking" /> walking</label>
+    </div>
+    <aside>
+      <h3>What sways</h3>
+      <div id="sways"></div>
+      <p class="muted">Hair, a scarf end, a coat tail: put the dot on it and size the ring to cover it. The slider is how far it moves. Everything under the hips swings when walking; the legs part at the yellow line.</p>
+      <h3>Portrait: the eyes</h3>
+      <canvas id="face" width="384" height="384"></canvas>
+      <div id="eyes"></div>
+      <div class="row">
+        <button id="blink">Blink</button>
+        <button id="noeyes" class="danger">No blinking</button>
+      </div>
+      <p class="muted">Press on an eye to put a lid on it, two at most. Drag the middle to move it and the two dots to size it until it just covers the eye; the slider tilts it. The lid takes its colour from the skin under the eye.</p>
+      <h3>This rig</h3>
+      <div id="json"></div>
+      <div class="row"><button id="reset" class="danger">Back to the default rig</button></div>
+      <h3>File</h3>
+      <p id="dirty"></p>
+      <div class="row">
+        <button id="download">Download rigs.json</button>
+        <button id="copy">Copy JSON</button>
+        <button id="revert" class="danger">Revert to the file</button>
+      </div>
+    </aside>
+    <script type="module" src="/src/v2/tools/rig.ts"></script>
+  </body>
+</html>

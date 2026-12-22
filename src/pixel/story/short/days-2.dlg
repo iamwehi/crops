@@ -1,0 +1,256 @@
+# ================================================================ day 5: the railway
+=== day.railway-audit.brief
+WREN: The signals have failed again. Third time this month. The eight-ten stood in the dark for an hour, and the passengers got as far as singing.
+WREN: Hollis is down at the yard with his ear against a box. He says that he can hear what is wrong. I believe him, which is annoying, because he told me so in the middle of my breakfast.
+WREN: The code in that box belongs to Castellan, and their Mr. Vale is on the platform in very clean shoes. Oh, and Dace says he knows a quiet way round it. He is at the fort. He actually winked.
+WREN: I have been through the old ledgers for you. The one with the keys is a curfew. Somebody signed it before I was born, and nobody ever took it back.
+-> END
+
+=== arc.railway-audit.scene
+[seen.ra.hub] -> ra.back
+HOLLIS: Shh! Listen. Click, click, click... there! Every ninth train it goes "clock". A box should not go "clock"!
+HOLLIS: It's in the code. I know it's in the code! And I'm forbidden to look, because it's a SECRET, so four hundred people a day are riding on a secret that goes "clock"!
+HOLLIS: Let me open it. Out here, in daylight! I'll chalk every fault on that wall, and children can come and point at them.
+SCHEMATIC 8: He can hear the fault, and the contract says that he may not look at it.
+-> ra.hub
+=== ra.back
+HOLLIS: Six screws! That's all there is between me and it! Six screws and a lawyer, and I've brought a screwdriver for the screws.
+-> ra.hub
+=== ra.hub
+[ra_vale & ra_dace & !seen.ra.press] -> ra.press
+* {decide railway-audit/audit} -> arc.railway-audit.after.audit
+* {needs ra_vale: First hear Mr. Vale, from Castellan, on the platform.} {decide railway-audit/certificate} -> arc.railway-audit.after.certificate
+* {needs ra_dace: First hear Sergeant Dace, at the Old Fort.} {decide railway-audit/secretly} -> arc.railway-audit.after.secretly
+* Put the screwdriver down, Hollis. -> END
+
+=== ra.press
+Wren is standing on the platform with her hat on. You have never seen the hat.
+WREN: I came by train. I sat in the dark for forty minutes, and a man behind me was praying. Open that box. Let Castellan sue us, let them take the curtains!
+WREN: I know what it costs. I wrote down what it costs. I am telling you to do it anyway, and I shall deny it on Monday.
+-> ra.hub
+
+=== ra.vale
+[ra_vale] -> ra.vale.again
+@set ra_vale
+VALE: What a charming little station. I am told that the passengers sang. One does not get that everywhere.
+VALE: Now, our software is certified safe. I can have the certificate on your desk by four o'clock. It is on rather nice paper, and people frame them.
+VALE: The empire across the strait uses the very same software. Such punctual customers! They ask a great many questions about your harbor.
+VALE: And should anything ever go wrong, you have a firm, with an address, and insurance. Whereas Mr. Hollis has a screwdriver and, I believe, a sandwich in his toolbox.
+* "And who certified it?" -> ra.vale.who
+* "I do like having an address to write to." -> ra.vale.address
+=== ra.vale.who
+VALE: Why, we did. Nobody knows it better! You would hardly ask a stranger.
+@doctrine many-eyes
+-> END
+=== ra.vale.address
+VALE: Everybody does, in the end. Usually on a wet night, at about the time when the singing stops.
+@doctrine send-the-bill
+-> END
+=== ra.vale.again
+VALE: By four, if you say so by three. And may I suggest a dark wood for the frame?
+-> END
+
+=== ra.dace
+[ra_dace] -> ra.dace.again
+@set ra_dace
+DACE: Shut the door, sir. Right. Officially I know nothing about trains.
+DACE: Unofficially, let the old fellow at it. At night, blinds down, nothing in writing. He mends it, the trains run, and Castellan can't sue over what it never hears about.
+DACE: You'd have to stop him telling people. That's the hard part. He told my horse about the relays.
+SPINE 8: It would work. And if he makes a mistake in there, nobody would ever be allowed to notice.
+-> END
+=== ra.dace.again
+DACE: What trains, sir? I never said a word about trains.
+-> END
+
+# ================================================================ day 6: what Noor knows
+=== day.noor-castellan.brief
+WREN: Noor is on the terrace. She has brought you something wrapped in a bread cloth, and for once it is not bread. I checked. I was rather hoping.
+WREN: It turns out that before all this she wrote code for Castellan. And Mr. Vale is already under the arcade, admiring a pillar. I did not send for him. Nobody did. Think about that.
+WREN: Hear her first. Then him. And somebody should tell Hollis, down at the yard, before he hears it from the pigeons.
+-> END
+
+=== arc.noor-castellan.scene
+[seen.nc.hub] -> nc.back
+NOOR: I am going to say this quickly, or else I shall go home. There is a door in the code that runs your city. A back door. Castellan can open it whenever it likes, and you would never know.
+NOOR: I found it. I was so proud! I ran to tell my chief, and he went a very strange color, and by Thursday I did not have a job, or a country.
+NOOR: Here is the proof, and it has some flour on it. They have offered me my old desk back, with a window, if I sign that I never saw anything.
+THREAT MODEL 8: Assume that the door has already been used. Assume that it was used this morning.
+@doctrine assume-breach
+-> nc.hub
+=== nc.back
+NOOR: I have until tomorrow to answer them. I have baked forty rolls since lunch. I bake when I am frightened. Please, take some.
+-> nc.hub
+=== nc.hub
+[nc_hollis & nc_vale & !seen.nc.press] -> nc.press
+* {decide noor-castellan/publish} -> arc.noor-castellan.after.publish
+* {needs nc_hollis: First hear Hollis, the engineer, at the Harbor Yard.} {decide noor-castellan/hire} -> arc.noor-castellan.after.hire
+* {needs nc_vale: First hear Mr. Vale, from Castellan, under the arcade.} {decide noor-castellan/pay-castellan} -> arc.noor-castellan.after.pay-castellan
+* I will take a roll, and think. -> END
+
+=== nc.press
+NOOR: I have been thinking, while you were out. I was wrong to come. Let him close it. Quietly, the way he says.
+NOOR: If you shout about a door, every thief hears it on the same morning, and the door is still open. And if it is my proof, then it is my name, and they know which school my children go to.
+NOOR: I will sign his paper. I will have a window. Please. I was brave yesterday, and I did not like it.
+-> nc.hub
+
+=== nc.hollis
+[nc_hollis] -> nc.hollis.again
+@set nc_hollis
+HOLLIS: The BAKER? The baker wrote that? I have been swearing at that woman's code for six years! It's beautiful! I thought that it was a committee!
+HOLLIS: Well, don't just shout it from the roof! Then you've got a hole and no roof. Hire her! Give her a desk, build a new one with the windows open, and switch the old one off a piece at a time.
+HOLLIS: And ask her about line nine hundred. No. Don't. I'll ask her myself. Do you think she'd sign something for me?
+-> END
+=== nc.hollis.again
+HOLLIS: Have you hired her? Have you asked about line nine hundred? Why are you still HERE?
+-> END
+
+=== nc.vale
+[nc_vale] -> nc.vale.again
+@set nc_vale
+VALE: Good evening. What a remarkable pillar. I gather that a former colleague of ours has been telling stories. She was always so imaginative.
+VALE: I would not call it a "back door". It is an old service entrance, and somebody forgot to brick it up. We can see to it this week, very quietly, for a modest fee.
+* "And how would I know that you had closed it?" -> nc.vale.know
+* "What happens to Noor?" -> nc.vale.noor
+=== nc.vale.know
+VALE: You would have a letter from us, saying so. I write a very reassuring letter.
+-> END
+=== nc.vale.noor
+VALE: A desk, a window, a handsome salary, and nothing whatever to say. You would be surprised how many people are happy like that. I am.
+-> END
+=== nc.vale.again
+VALE: Quietly, and by Friday. Then we can all go back to admiring pillars.
+-> END
+
+# ================================================================ day 6: Castellan's request
+=== day.castellan-favor.brief
+WREN: There is a Mr. Vale on the terrace, from Castellan. He has brought his own pen. In my experience nobody brings a pen to give you something.
+WREN: It is about Noor, the baker you locked up. He has a request, and he has wrapped it in a discount.
+WREN: Dace is pacing about under the arcade, and he never paces. And she lives over the bread stall, behind a green door. Whether she will open it to you is another matter. I would not.
+-> END
+
+=== arc.castellan-favor.scene
+[seen.cf.hub] -> cf.back
+VALE: So good of you to see me. What a view! You must hardly get any work done. I come about a small thing, a former employee. She left us rather suddenly, with some of our code in her luggage.
+VALE: We would so like her to go home. There is a boat on Friday, and we would even pay for the ticket. And in our gratitude we would take a third off your contract.
+FINE PRINT 8: That is a very great deal of money for one baker.
+-> cf.hub
+=== cf.back
+VALE: No hurry at all. The boat sails on Friday, at nine. They are quite punctual.
+-> cf.hub
+=== cf.hub
+[cf_dace & cf_noor & !seen.cf.press] -> cf.press
+* {decide castellan-favor/deport} -> arc.castellan-favor.after.deport
+* {needs cf_dace: First hear Sergeant Dace, under the arcade.} {decide castellan-favor/decline} -> arc.castellan-favor.after.decline
+* {needs cf_noor: First get Noor to open her door, at the market.} {decide castellan-favor/hear} -> arc.castellan-favor.after.hear
+* Admire the view a little longer. -> END
+
+=== cf.press
+Wren puts the ledger down in front of you, open, with her finger on one line.
+WREN: This is the coal for the poorhouse, and this is what is left to pay for it. There are sixty-one people in there. A third off the contract is their winter, all of it.
+WREN: She gets a boat, and a ticket, and her children with her. They get to be warm. I have done this sum four times, because I do not like it either. Sign it. I will take the blame, I am good at that.
+VALE: What a very sensible woman.
+-> cf.hub
+
+=== cf.dace
+[cf_dace] -> cf.dace.again
+@set cf_dace
+DACE: I don't like it, sir. I know, I'm the one who nicked her! That's different. That was for a thing she did.
+DACE: She sat out her week. She folded the blanket. She thanked the lad for the soup, and it's terrible soup, sir, I've had complaints from murderers.
+DACE: I'll arrest anybody you like for what they've done. I won't put a mother on a boat because a man with a nice pen says so. Tell him where he can put his third.
+-> END
+=== cf.dace.again
+DACE: No boats, sir. That's my whole opinion, and I've had it twice now.
+-> END
+
+=== cf.noor
+[cf_noor] -> cf.noor.again
+The green door opens exactly as far as its chain. There is one eye, and some flour.
+NOOR: You. Have you come to arrest the rest of the bread?
+* "I was wrong to lock you up. I came to say so." -> cf.noor.opens
+* "Castellan says that you stole from them." -> cf.noor.shuts
+=== cf.noor.opens
+@set cf_noor
+She looks at you for some time. Behind her a small voice asks if it is the tall one. The chain comes off.
+NOOR: Hm. Nobody in a hat like that has ever said that to me. Come in, and wipe your feet.
+NOOR: I took nothing. I found a door in their code, a secret one, and I kept the proof under the flour. If you will read it out to everybody, loudly, you may have it.
+-> END
+=== cf.noor.shuts
+NOOR: Do they! Then you have already heard it from people with nicer shoes. Good night!
+The door shuts, and a picture falls down on the other side of it. You could knock again, and begin better.
+-> END
+=== cf.noor.again
+NOOR: You have the proof. Why are you still on my stairs? Go and be loud!
+-> END
+
+# ================================================================ day 7: Brandt's law
+=== day.brandt-law.brief
+WREN: Councillor Brandt has written a law. It took two men to bring it up the stairs, and one of them has asked to go home.
+WREN: It is on the subject of "digital order", and it is four hundred pages long. I weighed it against the cat. The cat lost.
+WREN: Ruth has read forty pages for pleasure. She is under the arcade, and she does not look pleased. And you might try one page on Dunya at the market. If she can't tell you what it means, nobody can.
+WREN: They are all in the ledgers, your visitors. Every one is something that a ruler signed and then forgot. The ruler gets buried. The paper gets up at night and looks for whoever has the seal.
+-> END
+
+=== arc.brandt-law.scene
+[seen.bl.hub] -> bl.back
+BRANDT: Behold! Four hundred pages! I did not sleep. My wife did not sleep! Everything is in there, order, dignity, telephones!
+BRANDT: Pass it this week, just as it stands, and my people will remember you warmly. They are very good at remembering.
+BRANDT: Is it difficult? Nonsense. If anybody is ever in doubt about what it means, they have only to come and ask me!
+KEYRING 8: So that is what it is for. A law that only he can explain belongs to him.
+-> bl.hub
+=== bl.back
+BRANDT: Have you reached page ninety? Oh, I envy you. I wish that I could read page ninety again for the first time.
+-> bl.hub
+=== bl.hub
+[bl_ruth & bl_dunya & !seen.bl.press] -> bl.press
+* {decide brandt-law/pass} -> arc.brandt-law.after.pass
+* {needs bl_ruth: First hear Ruth, the bank manager, under the arcade.} {decide brandt-law/plain} -> arc.brandt-law.after.plain
+* {needs bl_dunya: First try a page on Dunya, at the upper market.} {decide brandt-law/comment} -> arc.brandt-law.after.comment
+* I am still on page three. -> END
+
+=== bl.press
+Wren has a stack of letters under her arm, tied up with string.
+WREN: Pass it. Yes, that one, the terrible one. These are from people who have been robbed through a telephone, thirty-eight of them, and the court cannot hear one case until there is a law.
+WREN: The widow on the top has nothing left at all. She does not need twelve beautiful pages in the spring. She needs any page by Monday. Pass it now, and mend it afterwards.
+BRANDT: I could kiss her! I won't. She has a letter opener.
+-> bl.hub
+
+=== bl.ruth
+[bl_ruth] -> bl.ruth.again
+@set bl_ruth
+RUTH: I love rules. You know that I love rules. I read the tram regulations on my holidays! And this is not rules. This is fog, with numbers on.
+RUTH: Page twelve forbids a thing, page thirty requires it, and page thirty-one says "as appropriate". Appropriate to whom? I threw a pencil. I have never thrown a pencil.
+* "What would you do with it?" -> bl.ruth.do
+* "Did you get to the end?" -> bl.ruth.finish
+=== bl.ruth.do
+RUTH: Send it back until my youngest teller can follow it. He is nineteen, and he gets lost in the cloakroom. Twelve pages, I should think.
+-> END
+=== bl.ruth.finish
+RUTH: Nobody has got to the end! I don't believe that HE has. I think that is how it is meant to work.
+@doctrine whole-thing
+-> END
+=== bl.ruth.again
+RUTH: Twelve pages, in ordinary words. And I should like my pencil back, if you see it.
+-> END
+
+=== bl.dunya
+[bl_dunya] -> bl.dunya.again
+@set bl_dunya
+DUNYA: Give it here. "Whereas the aforesaid operator, notwithstanding"... Hey! Everybody! Come and listen to this!
+She reads page ninety to the whole street, in Brandt's voice. By the second line they are crying with laughter. By the fourth they are arguing about it.
+DUNYA: They're only here because the river came down pink again, and nobody can do their washing. It's the tannery, up the hill. It's always the tannery, and it's never anybody's fault.
+DUNYA: See that? Half of them are wrong, and two of them are cleverer than he is, and one of those sells eels! Pin it up for a month, and let everybody have a go at it.
+COMMONS 8: You did not know about the eel man. Neither did the eel man.
+-> END
+=== bl.dunya.again
+DUNYA: The eel man wants page ninety-one. Now look what you've started.
+-> END
+
+=== bl.teo
+[bl_teo] -> bl.teo.again
+@set bl_teo
+TEO: I searched it for the word "may". Three hundred and twelve times! And guess who it is that may. Go on. It rhymes with "grant", sort of.
+-> END
+=== bl.teo.again
+TEO: Three hundred and twelve. I counted again. It got worse.
+-> END
+

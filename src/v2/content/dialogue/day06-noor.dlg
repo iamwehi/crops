@@ -1,0 +1,266 @@
+# Day 6, second season, when Noor was not held. v1 dilemma: noor-castellan (publish / hire / pay-castellan).
+# Noor argues printing it and, if she can be paid, building a replacement. Vale argues the quiet
+# repair, and argues it properly. Hidden and kept hidden: what being public does to Noor
+# afterwards, and whether a quiet repair is a repair.
+
+=== day.noor-castellan.brief
+The lamps are being lit along the arcade. Wren has stayed past her hour, which she does not do.
+@v1 prompt
+WREN: She told the clerk it concerned the software the offices run on and that she would say the rest to you. She has waited since four, on the bench by the fountain, with a flour sack on her knees. There is no flour in it.
+WREN: Mr Vale has also asked for a quarter of an hour. He has been under the arcade since six. He has chosen the one pillar from which the fountain cannot be seen.
+-> nc.brief.hub
+
+=== nc.brief.hub
+* {once} "What runs on Castellan, in this building?" -> nc.brief.runs
+* {once} "What would you do?" -> nc.brief.cost
+* {once} "Who is she to them?" -> nc.brief.who
+* Have her brought up. -> nc.brief.leave
+
+=== nc.brief.runs
+WREN: The payroll. The land register. The tax rolls, the court calendar, the permit office and the lamps in this arcade. I can give you the list of what does not. It is the fountain.
+WREN: If the contract ended on a Tuesday I do not know how four hundred clerks would be paid on the Friday. I would find a way. I would rather not have to find it in a week.
+-> nc.brief.hub
+
+=== nc.brief.cost
+WREN: If there is a fault, the people who made it are the only people who can mend it by Friday. I would ask them to, in private, pay what it costs, and keep the paper.
+WREN: I know how that sounds. I also know that a city which cannot pay its clerks does not get to have principles about its software for very long.
+KEYRING 8: She would leave the key with the people who cut it, and ask them nicely to stop using it.
+-> nc.brief.hub
+
+=== nc.brief.who
+[flag.migrant_registry] WREN: Our own register has her: "former employer, Castellan Systems, payments division". The clerk wrote it down and nobody asked why she left. I include myself.
+[!flag.migrant_registry] WREN: I know her as the woman from the bread stall. If she is anything to Castellan, it is not written anywhere I can read.
+WREN: Mr Vale knows who she is. He went a long way round the square to avoid her.
+-> nc.brief.hub
+
+=== nc.brief.leave
+WREN: I will be at my table. If you want Mr Vale, he will be where he is.
+@time 10
+-> END
+
+=== nc.wren
+WREN: Whatever you sign, I should like to know before the clerks come in. They are paid on Friday, through the thing in that sack.
+-> END
+
+# ---------------------------------------------------------------- the loggia: Noor
+
+=== arc.noor-castellan.scene
+[seen.nc.noor.open] -> nc.noor.back
+-> nc.noor.open
+
+=== nc.noor.open
+She has not taken the petitioners' chair. The flour sack is on your desk, and under its cloth is a stack of printed pages tied with baker's string, and one cream envelope.
+[visited.walk-1/noor-street & !flag.migrant_registry] NOOR: At my table I told you there was a door in it. I said it the way you say a thing to see what the other person does. You did nothing. That is the right thing to do with a rumor. So I have brought the door.
+[flag.migrant_registry] NOOR: Your book has me under "former employer". It is correct. Nobody asked what I did there, so I will tell you, since I am in the book anyway.
+NOOR: Before I left my country I wrote code for Castellan Systems. Payments first. Then they moved me to the thing your offices run on. I found something in it. I told them. They told me to leave.
+TELL 8: Her hands are flat on the sack, one on the pages and one on the envelope. She has not decided which of them she is here about.
+-> nc.noor.hub
+
+=== nc.noor.back
+NOOR: I am still here. So are the pages.
+-> nc.noor.hub
+
+=== nc.noor.hub
+* {once} "What is in the pages?" -> nc.noor.proof
+* [heard_noor_proof] {white schematic 10 noor_door} "Show me the line itself." -> nc.noor.line | nc.noor.line.fail
+    + 1 [seen.nc.brief.runs] Wren has told you what runs on it
+    + 1 [hollis_ninth] You have listened to a Castellan relay miscount
+    + 1 [visited.walk-1/noor-street] She told you once already, at her table
+    + 1 [seen.nc.vale.door] Vale has given you Castellan's word for it
+* {once} "And the envelope?" -> nc.noor.offer
+* [heard_noor_proof] {once} "What do you want done with it?" -> nc.noor.publish
+* [seen.nc.noor.publish] {once} "Is there a way that does not end the contract in a night?" -> nc.noor.hire
+* [seen.nc.noor.offer] {red hearth 9 noor_found} "If this is printed, what happens to you?" -> nc.noor.found | nc.noor.found.fail
+    + 1 [seen.pp.noor.children] You asked about her children once, in the market
+    + 1 [heard_vale_quiet] Vale has told you what the agreement binds
+* [heard_vale_quiet & heard_noor_proof] {once} "Castellan says: mend it quietly and tell no one." -> nc.noor.quiet
+* {needs heard_vale_quiet: A man from Castellan has stood under your arcade since six. You know what she wants. You do not know what he will say.} "I have decided." -> nc.decide
+* "Wait here a moment." -> END
+
+=== nc.noor.proof
+NOOR: A way in that is not on the plan.
+NOOR: Every clerk in this building has a name and a password, and there is a part of the program that decides who is who. In that part there is one name more than there are clerks. It is not in the list of names. It does not write in the log. It opens from outside the building.
+NOOR: Whoever at Castellan holds that name can read your tax rolls tonight. Or change them. In the morning your own records will say that nobody was there.
+SCHEMATIC 8: This is not a broken lock. It is an extra key, cut at the factory, and no hook for it on the board.
+@set heard_noor_proof
+-> nc.noor.hub
+
+=== nc.noor.line
+She unties the string and turns to a page she does not have to look for. Forty lines. One of them is underlined in pencil, once, lightly.
+NOOR: Here. And here is the date it was written, and two initials. It is tidy. Somebody careful did this, on purpose, on a day when he was not in a hurry.
+NOOR: I think I know why. It is how they mend things. Every repair your offices have had since you bought it came in through this, at night, with no technician on a train. Twenty cities, one name. He was saving everyone trouble.
+YOU: Has it been used for anything else?
+NOOR: It does not write in the log. That is what it is for. I cannot tell you no, and neither can they.
+SCHEMATIC: It is the burglar's way in and the plumber's way in, and it is the same hole. Shut it and you also shut out everyone who has ever mended this.
+@doctrine assume-breach
+@set noor_door
+@xp 12
+-> nc.noor.hub
+
+=== nc.noor.line.fail
+She unties the string and shows you a page. It is forty lines of something. You read it from the top, carefully, and at the bottom you know what you knew at the top.
+NOOR: You are reading it like a letter. It is not a letter.
+She ties the string again, without impatience. She has shown it to people before.
+-> nc.noor.hub
+
+=== nc.noor.offer
+She slides it across. It has been opened and closed many times.
+Castellan Systems is pleased to offer her previous post, one grade higher, with a housing allowance and school fees for two dependants. Schedule C, attached: confidentiality, "without limit of time".
+NOOR: It is a good offer. I am not saying that to be clever. It is more than I have ever been paid. The little one could stop wearing her brother's shoes.
+[flag.noor_unbanked] NOOR: And they pay into an account, which they would open for me themselves. They mention that. They know about the jars.
+HEARTH 8: The paper has gone soft along one line. It is the line with the school fees.
+-> nc.noor.hub
+
+=== nc.noor.publish
+NOOR: Print it. All of it. And open the code, so that anyone can see I am not lying, and so that somebody cleverer than me can find the next one.
+NOOR: If I alone say there is a door, I am a baker with a grudge against her old employer. If everyone can read it, it does not matter who I am.
+NOOR: Castellan will leave. I know. I have watched them leave a city. They are very correct about it and they take the manuals.
+COMMONS 8: She is not asking to be believed. She is asking for it to stop depending on whether she is.
+-> nc.noor.hub
+
+=== nc.noor.hire
+NOOR: Yes. I would rather build than burn.
+NOOR: Give me a desk and a year. I write the replacement where people can watch me write it, a piece at a time, and for each piece of mine that works you switch one of theirs off. Nobody misses a Friday.
+NOOR: It is slower. The door stays open on every piece I have not reached yet. And for that year you pay a contract and a baker both.
+[locked.noor-castellan/hire] NOOR: And you would have to pay me, and your treasury pays into accounts. I keep my money in three jars. You will remember how that was decided.
+[flag.noor_banked] NOOR: I can be paid now. In spring that was not true. I notice these things.
+-> nc.noor.hub
+
+=== nc.noor.found
+NOOR: My name goes on it. It has to. Without a name it is an anonymous letter, and you should not run a city on those.
+NOOR: Then Castellan's lawyers know which stair I live on. And at home there are people whose work is to read foreign newspapers for names. I have been on a list. I know what it is to be easy to find.
+NOOR: I have counted it. I came anyway. Please do not count it for me.
+THRESHOLD: She has told you the price and asked you to leave it on her side of the desk.
+@set noor_found
+@xp 12
+-> nc.noor.hub
+
+=== nc.noor.found.fail
+NOOR: I will be busy, I expect.
+She moves the envelope a finger's width, squaring it to the edge of the desk. That is all the answer there is going to be.
+THRESHOLD: It was hers not to say, and she has not said it.
+-> nc.noor.hub
+
+=== nc.noor.quiet
+NOOR: He is not wrong. A door that is printed is a door every thief knows about by Friday, in every city that has one. I have thought about the other nineteen. It is why this came to you in a flour sack and is not already on your wall.
+NOOR: But they have known since before I left. I told them. What they mended was me.
+NOOR: If they close it quietly you will have a letter saying it is closed. You had a letter before. It said there was no door.
+THREAT MODEL 8: Assume nineteen other cities. Then assume the letter. She has had to hold both of those for longer than you have.
+-> nc.noor.hub
+
+# ---------------------------------------------------------------- the arcade: Vale
+
+=== nc.vale
+[seen.nc.vale.open] -> nc.vale.hub
+-> nc.vale.open
+
+=== nc.vale.open
+Vale stands under the third lamp of the arcade with his case under his arm, exactly as he stood on a railway platform. From here the fountain is behind a pillar.
+VALE: Good evening. I asked for a quarter of an hour. I shall need less.
+[opt.railway-audit/audit] VALE: We are in litigation, you and I. I have been told to treat this as a separate matter. I would have done so without being told.
+-> nc.vale.hub
+
+=== nc.vale.hub
+* {once} "You know why she is here." -> nc.vale.know
+* {once} "Is there a door in what you sold us?" -> nc.vale.door
+* {once} "What are you proposing?" -> nc.vale.quiet
+* [heard_vale_quiet] {white fineprint 10 vale_nocheck} "When it is closed, how do I know that it is closed?" -> nc.vale.check | nc.vale.check.fail
+    + 1 [vale_cap] You have read clause fourteen with him before
+    + 1 [seen.ra.brief.cost] Wren has read you clause nine
+    + 1 [noor_door] You have seen the line itself
+    + 1 [seen.nc.noor.quiet] Noor has told you about the earlier letter
+* [seen.nc.noor.quiet] {once} "She told Castellan before she left." -> nc.vale.ticket
+* "Thank you, Mr Vale." -> END
+
+=== nc.vale.know
+VALE: I know that she was made an offer on Monday, and that she is sitting by your fountain instead of answering it. I am able to add those together.
+THRESHOLD 8: He has not said her name. He is being careful about what he can later say he did not discuss.
+-> nc.vale.hub
+
+=== nc.vale.door
+VALE: I am told there is a remote support facility. I am told it is how every repair for some years has reached your offices without a technician being put on a train. I am told that it is not documented to customers.
+VALE: I asked whether that is the same thing as a door. I was told it is a question of vocabulary.
+TELL 8: "I am told", three times. He did not enjoy any of the three.
+-> nc.vale.hub
+
+=== nc.vale.quiet
+VALE: That you let us close it. This week, at night. The engineering is at our cost. There is a fee for re-examining your installation, which I have brought down as far as I am able to bring it.
+VALE: Nothing is announced. We would be embarrassed, and that is not the reason. The same facility is in nineteen other cities. A notice on your wall is a notice on theirs, on the same morning, before one of them has closed anything. Two of them run their hospitals on it.
+VALE: She would come back to us. She found it. She should be the one who is paid for finding it, and I said so in the tower. The agreement asks that she does not describe it. That is what such agreements are for.
+THREAT MODEL 8: Assume nineteen cities with the same extra key. He is describing the order in which careful people do this: shut it, and only then say so. He has left out the second half.
+@set heard_vale_quiet
+-> nc.vale.hub
+
+=== nc.vale.check
+VALE: You would have our certificate of remediation.
+YOU: Signed by the people who built it.
+VALE: By their superiors. Yes.
+VALE: There is no clause under which the city, or anybody acting for it, inspects the result. I looked before I came, because I thought you would ask. I should have liked to find one.
+FINE PRINT: The repair will be exactly as visible as the fault was.
+@set vale_nocheck
+@xp 12
+-> nc.vale.hub
+
+=== nc.vale.check.fail
+VALE: You would have our written assurance, on the day.
+It is a complete answer. There was a second question behind yours, and you could not find the words for it before he had finished being helpful.
+-> nc.vale.hub
+
+=== nc.vale.ticket
+VALE: So I learned on Monday. I asked why nothing had been done. I was told a ticket was opened. I asked to see it.
+VALE: It is a good ticket. It was closed the week she left.
+He does not add anything, and he does not look away.
+-> nc.vale.hub
+
+# ---------------------------------------------------------------- the loggia: the decision
+
+=== nc.decide
+Noor has tied the string again. The envelope lies between you on the desk, turned so that either of you could pick it up.
+@v1 clues
+NOOR: Then say it.
+* {decide noor-castellan/publish} -> nc.after.publish
+* {decide noor-castellan/hire} -> nc.after.hire
+* {decide noor-castellan/pay-castellan} -> nc.after.pay
+* Not yet. -> nc.notyet
+
+=== nc.notyet
+NOOR: I have waited since four. I can wait while you think. It is a better use of a chair than most.
+-> END
+
+=== nc.after.publish
+She asks for a pen, and writes her name at the foot of the first page, in full, before anyone can suggest that she need not.
+@fade
+By morning it is on the notice wall, forty sheets to a row, and the clerks are carrying the rest down to the market in baskets.
+@v1 result
+Vale reads the first row where it is pasted, with his hat in his hand. Then he asks Wren, very civilly, where the telegraph office is. He does not say whom he means to wire.
+WREN: Friday's pay. I shall have it counted out by hand. We did it by hand before, and I still have the trays.
+[noor_door] SCHEMATIC: The plumber's way in is shut as well. Whatever breaks next, somebody here mends it, or nobody does.
+[noor_found] HEARTH: At the bread stall a man with a notebook is asking, pleasantly, which stair is hers.
+KEYRING 8: The extra key is hanging on the wall now, where everyone can see it. So is the lock.
+@time 30
+-> END
+
+=== nc.after.hire
+NOOR: Then I need a desk near a window, and a boy to carry paper, and the pages back.
+She takes the pages. She leaves the envelope where it is. After a moment Wren removes it to a drawer, as she would remove a cup.
+@fade
+@v1 result
+There is a desk in the clerks' room now with ink on it where there used to be nothing, and under it, most evenings, two children doing sums.
+VALE: Then Castellan will continue to serve the city, for as long as there is something left to serve. I shall report it in those words. They are the accurate ones.
+[noor_door] SCHEMATIC: She has pinned up a list of which pieces to reach first. The part that decides who is who is at the top. It is also the largest.
+KEYRING 8: The door stands open on everything she has not got to. She has said so, in public, with dates.
+@time 30
+-> END
+
+=== nc.after.pay
+Vale is sent for. He comes at the same pace at which he does everything, and he has both documents with him: one for the city, and one for her.
+Noor reads hers to the end. She is the only person in the room who would. Then she signs it, and gives him the pen back, and then the flour sack.
+NOOR: I have been sent away for this once. I am not going to be sent away for it twice.
+@v1 result
+VALE: The work will be done on Thursday night. You will have our certificate on Friday. Good evening. Good evening, madam.
+She says good night to you as people say it to a bank.
+[vale_nocheck] FINE PRINT: No clause lets anyone look. On Friday a sheet of paper will arrive that says it has been done.
+[noor_found] THRESHOLD: Nobody will learn which stair she lives on. You did count it for her, in the end.
+NERVE 8: The clerks will be paid on Friday. Nothing goes on the wall here, or in nineteen other cities.
+@time 30
+-> END

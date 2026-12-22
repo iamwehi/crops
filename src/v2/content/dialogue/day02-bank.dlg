@@ -1,0 +1,276 @@
+# Day 2, first season. v1 dilemma: bank-account (back-ruth / order / open-payments).
+# Played only if Noor was not detained. Ruth argues the rules, Wren the order, Noor the network.
+# Hidden and kept hidden here: where Noor learned payments, and what an order makes possible later.
+
+=== day.bank-account.brief
+@card The first season | An account of her own
+Wren has the ledger open before you reach the desk. Under yesterday's entry there is a new one, and the name in it is the same.
+@v1 prompt
+WREN: The harbor paymaster will take her on. Tally clerk, nights, steady. He pays into accounts. He has not handled a coin in six years and he is proud of it.
+WREN: So she went to the bank, and the bank said what banks say. Ruth is at her counter. She asked me to tell you that she has a queue.
+@task ba-both Hear them both: Ruth is at her counter, Noor is waiting on the pavement outside.
+-> ba.brief.hub
+
+=== ba.brief.hub
+* {once} "What would you do?" -> ba.brief.order
+* {once} "Who is Ruth?" -> ba.brief.ruth
+* [flag.migrant_registry] {once} "She is in the register now. Is that not papers?" -> ba.brief.register
+* Go to Bank Row. -> ba.brief.leave
+
+=== ba.brief.order
+WREN: Sign an order. One line: the bank will open an account in this name. Ruth files it under your signature instead of hers, which is all she wants, and it is done before lunch.
+WREN: It costs nothing. It needs no new office. The bank holds its charter from the city. This is what the seal is for.
+NERVE 8: One line. Nobody argues with one line.
+THREAT MODEL 9: Assume the seal is on somebody else's side of this desk one day. What does one line do then?
+-> ba.brief.hub
+
+=== ba.brief.ruth
+WREN: Twenty-six years at that counter. She has never lost a depositor a coin, and she can give you the date of every time it nearly happened.
+WREN: She is not unkind. She will say it is the rules. Listen for whose. Half of them are hers, written the week after something went wrong.
+-> ba.brief.hub
+
+=== ba.brief.register
+WREN: It is a page in a sergeant's notebook. I am having it copied fair. A bank wants a document with a history behind it, and that page has one day of history.
+FINE PRINT 8: You made a paper yesterday. It is not a kind of paper that anybody accepts.
+-> ba.brief.hub
+
+=== ba.brief.leave
+WREN: The arcade on the shaded side of the Row. She will be the one not looking at the clock.
+@time 20
+-> END
+
+# ---------------------------------------------------------------- Bank Row: Ruth
+
+=== arc.bank-account.scene
+[seen.ba.ruth.open] -> ba.ruth.back
+-> ba.ruth.open
+
+=== ba.ruth.open
+The banking hall gives onto the arcade through its arches, and under each arch there is a counter with a brass grille. Behind the one with the papers on it: a woman in a cardigan, reading glasses on a chain, a clipboard held flat against her chest.
+It is the quiet hour. Behind the grilles of the other counters the tellers have found work that keeps them within earshot.
+RUTH: Thank you for coming down. I won't keep you. I have a form here with eleven boxes, and she can fill in two of them.
+RUTH: It isn't personal. I'd like that understood before anything else is. It's the rules.
+TELL 8: She said "the rules" the way people say the name of someone who is in the room.
+-> ba.ruth.hub
+
+=== ba.ruth.back
+RUTH: Yes?
+-> ba.ruth.hub
+
+=== ba.ruth.hub
+* {once} "Which boxes?" -> ba.ruth.boxes
+* [seen.ba.ruth.boxes] {once} "What happens if a box is left empty?" -> ba.ruth.harm
+* [seen.ba.ruth.boxes] {white fineprint 10 ruth_discretion} "Show me the form. All of it." -> ba.ruth.form | ba.ruth.form.fail
+    + 1 [seen.ba.ruth.harm] She has told you why the boxes are there
+    + 1 [heard_noor_offer] You have read the paymaster's letter
+    + 1 [seen.look.c.counter] You have read the notice over the counter
+* [seen.ba.ruth.boxes] {once} "My secretary says one signature from me would settle it." -> ba.ruth.order
+* [heard_noor_net] {once} "She has drawn me a way to pay people that does not go through you." -> ba.ruth.net
+* [seen.ba.ruth.boxes] {needs heard_noor_offer: You have not asked Noor what she needs it for.} "I have heard enough." -> ba.decide
+* "One moment." -> END
+
+=== ba.ruth.boxes
+She turns the clipboard round. She has done this for people before. She knows which way up you need it.
+RUTH: Name. Address. Those she has. Then: papers of identity, number and office of issue. Previous bank. Years at previous address. Employer's letter. Two depositors who will stand for her. And so on down.
+RUTH: Every one of those boxes is somebody I can go and ask, if the money turns out not to be hers. With her I can ask nobody. I have a name and a door.
+KEYRING 8: A form is a list of the people who can be made to answer. Hers is a short list.
+-> ba.ruth.hub
+
+=== ba.ruth.harm
+RUTH: Nine years ago I opened an account for a man with one box filled in and a very good coat. A shipping agent. A councillor brought him in.
+RUTH: For five months, forty families' remittances went through it. Then one Friday they went through it and did not come out. He had no previous address because he had never been anybody. I had signed the card.
+RUTH: The bank made the families whole. That took the bank three years, and it took me three more to be trusted with the cards again. The boxes are mine. I added four of them myself.
+HEARTH 8: Forty families. She can still see the Friday.
+-> ba.ruth.hub
+
+=== ba.ruth.form
+You read it to the foot of the second side. She lets you. Nobody ever does.
+In small type under box eleven: "or, at the manager's discretion and on the manager's personal surety, initialled."
+RUTH: Yes. That's there. It has been there since before me.
+RUTH: You've found the line that says I may do it if I am willing to be the one who did. I used it once. I have told you about the once.
+FINE PRINT: The rules do not say no. They say: not unless Ruth puts her own name under it. She is not hiding behind the form. She is standing in front of it.
+@set ruth_discretion
+@xp 12
+-> ba.ruth.hub
+
+=== ba.ruth.form.fail
+You read the first side. The type gets smaller toward the bottom, and the queue gets louder.
+RUTH: It doesn't improve on the back.
+FINE PRINT: You skimmed it. She watched you skim it. Come back when you have a reason to read it properly.
+-> ba.ruth.hub
+
+=== ba.ruth.order
+RUTH: She's right. It would.
+She takes her glasses off and lets them hang.
+RUTH: I'd open it this afternoon. Your name on the card instead of mine, and if it goes wrong, it went wrong upstairs. I won't pretend I'd mind that.
+RUTH: But I've a drawer of cards. If one of them can be opened from the hall with a line of ink, the rest can be shut from there as well. I only say it because nobody at your desk will.
+[ruth_discretion] SPINE: An order costs her nothing; her own initials would cost her everything. She has just argued against the cheap one.
+[!ruth_discretion] SPINE 9: An order costs her nothing, and she has told you its price anyway.
+-> ba.ruth.hub
+
+=== ba.ruth.net
+RUTH: Has she.
+She looks along the arcade to where Noor is standing, long enough that it is not rude.
+RUTH: I've seen drawings like it. Everybody keeps the book, so nobody has to be let in. It works. I'm not going to tell you it doesn't work.
+RUTH: Here is what it costs. Somebody builds it, and that's the treasury. Then my fees halve, because the fees are the door, and I close four of these windows. Those six in the queue are here because they like a face behind the glass when the pension is short.
+RUTH: And when a payment goes to the wrong name on a thing nobody owns, who do they come and shout at? I'm asking. At the moment it's me. I'm good at it.
+COMMONS 9: Nobody to shout at is also nobody who can say no. She has described both halves and priced one.
+SOAPBOX 8: We are six in a queue and we heard "four windows". We are against it already.
+@set heard_ruth_net
+-> ba.ruth.hub
+
+# ---------------------------------------------------------------- Bank Row: Noor
+
+=== ba.noor
+[seen.ba.noor.open] -> ba.noor.back
+-> ba.noor.open
+
+=== ba.noor.open
+Noor is on the pavement outside the arcade, near the lamp, with a letter folded small in one hand. She seems not to know what to do with the other.
+[flag.migrant_registry] When she sees you her face does what it did yesterday when the sergeant said "glasses off". It becomes exact.
+NOOR: I did not ask them to send for you. I asked for an account. They sent for the Ruler. Here everything becomes large very quickly.
+-> ba.noor.hub
+
+=== ba.noor.back
+NOOR: Yes.
+-> ba.noor.hub
+
+=== ba.noor.hub
+* {once} "What is the letter?" -> ba.noor.offer
+* [heard_noor_offer] {once} "Could the paymaster not pay you in coin?" -> ba.noor.coin
+* [heard_noor_offer] {once} "What would you do, in my place?" -> ba.noor.net
+* [heard_noor_net] {once} {red schematic 9 noor_ledger} "And when two of the books disagree?" -> ba.noor.ledger | ba.noor.ledger.fail
+    + 1 [heard_ruth_net] Ruth has told you what she thinks is wrong with it
+    + 1 [seen.look.c.grating] You have looked at how the bank keeps its own
+* [heard_noor_offer] {once} "I could order them to open it." -> ba.noor.order
+* "Wait here." -> END
+
+=== ba.noor.offer
+She unfolds it once, not all the way, and holds it so that you can read the top half.
+The harbor paymaster's hand: tally clerk, night shift, crates in and crates out. A figure per week that is more than bread makes in three. Printed at the foot: "Wages are remitted to the employee's account. The Harbor Office does not handle cash."
+NOOR: I can count crates. I can count them faster than the man who has the job now. I watched him for an hour. It is the first letter in this city with my name on it that does not ask me to prove something.
+HEARTH 8: Nights. So the bread stops, or she does both, and somebody else puts the children to bed.
+@set heard_noor_offer
+@done ba-both
+-> ba.noor.hub
+
+=== ba.noor.coin
+NOOR: I asked him. He was polite. He said the last man who was paid in coin was paid twice, by mistake, for a year, and nobody could show it. Now the bank writes everything down, and he sleeps.
+NOOR: He is not wrong. I would also sleep.
+-> ba.noor.hub
+
+=== ba.noor.net
+NOOR: In your place.
+She turns the letter over. The back is blank. A pencil stub comes out of her sleeve. It has been there the whole time.
+She draws six circles, and a line from each to each. Then a seventh, a little apart, joined to the nearest two.
+NOOR: Each one keeps the same book. To pay, you tell all of them. If most agree you had the money, it is paid. Nobody is the door. This one, the new one, did not ask anybody. She only began to keep the book.
+NOOR: A harbor can be a circle. A bank can be a circle, if it wants.
+SCHEMATIC 8: No center. Rub out any one circle and the drawing stands. Rub the bank out of this arcade and see what stands.
+KEYRING 9: Seven books is seven places to break into. She has not drawn the locks.
+YOU: That is not an account. That is public works.
+NOOR: Yes. It is expensive. You asked what I would do. You did not ask what is cheap.
+@set heard_noor_net
+-> ba.noor.hub
+
+=== ba.noor.ledger
+The pencil stops. She looks at you, and for a moment you are not the Ruler. You are somebody who asked the right question.
+NOOR: Then the payment waits until they agree. Sometimes that is a minute. On a bad night it is until morning, and a man does not get his wages on the night he was promised them.
+NOOR: And every circle must keep a lamp lit, always. That is rent, and a clerk who does not sleep. A baker cannot be a circle. I drew her because it looks well.
+NOOR: It is slower than this bank, and it costs more to run than this bank. I did not want to say that first.
+SCHEMATIC: Now it is an honest drawing: slower, dearer, and nobody's permission anywhere in it.
+TELL 9: She knew both faults before you asked. That is not learned at an oven.
+@set noor_ledger
+@xp 12
+-> ba.noor.hub
+
+=== ba.noor.ledger.fail
+NOOR: Then they are made to agree.
+She folds the letter along its old lines. The drawing is on the inside now.
+SCHEMATIC: You asked it like someone hunting for the catch. She has met that question, and she keeps a short answer for it.
+-> ba.noor.hub
+
+=== ba.noor.order
+NOOR: Yes. You could.
+NOOR: Then I have an account because the Ruler walked through an arcade. The woman behind me in the queue at the paper office has waited fourteen months. You did not walk through her arcade.
+NOOR: I would take it. I have children. I am not proud. But you should know what it is you gave me. You gave me your afternoon.
+HEARTH 9: She would take it. She said that first, before the rest.
+@set heard_noor_order
+-> ba.noor.hub
+
+# ---------------------------------------------------------------- Bank Row: the decision
+
+=== ba.decide
+Behind the grille of the next counter somebody has stopped pretending to count.
+RUTH: Whatever it is, I'll need it in writing. I'm sorry. I always will.
+* {decide bank-account/back-ruth} -> ba.after.back
+* {decide bank-account/order} -> ba.after.order
+* {decide bank-account/open-payments} -> ba.after.open
+* Not yet. -> ba.notyet
+
+=== ba.notyet
+RUTH: I'm here until four.
+-> END
+
+=== ba.after.back
+Ruth nods, writes one word across the top of the form, and puts it in a tray with others like it.
+RUTH: Thank you. I know it isn't the pleasant answer.
+@v1 result
+Noor has heard. She folds the letter into quarters, then eighths, until it is a thing that fits inside a fist.
+NOOR: I will tell him no. He will be polite.
+She goes out through the middle arch, past the queue. The queue makes room, does not look at her, and goes on being a queue.
+[ruth_discretion] FINE PRINT: There was a line under box eleven. You both knew it was there. Neither of you used it.
+HEARTH 8: Bread, then, for as long as there is somewhere to pin the card.
+@time 30
+-> END
+
+=== ba.after.order
+You write it on the back of her own form, because that is the paper to hand. One line. The seal takes the ink well.
+Ruth reads it twice, which is once more than it needs.
+RUTH: Under your name, then.
+@v1 result
+She takes a card from a drawer and fills in eleven boxes: two from Noor, nine with the words "by order". She blots it. She files the order behind the card, where anyone who looks will find it.
+NOOR: Thank you.
+It is said correctly, to the right person, at the right volume. She takes the passbook in both hands.
+[heard_noor_order] THRESHOLD: She told you what this would be. She is taking it the way she said she would.
+NERVE 8: One line, and a thing that was impossible at noon is filed by one. Remember how little it weighed.
+@time 30
+-> END
+
+=== ba.after.open
+RUTH: A network.
+She puts the clipboard down on the counter, face up, for the first time since you arrived.
+RUTH: Then I had better find out what a bank is for when it isn't the door. I'd have liked longer than an afternoon to do it in.
+@v1 result
+Behind her a teller has begun, quietly, to count the windows.
+Noor is still holding the letter with the drawing on the back. She looks at it as if it had been taken out of her hand and built.
+NOOR: You will need people to make it. People who make such things are expensive, and they argue.
+[noor_ledger] NOOR: Tell them about the bad nights. Tell them first, so that nobody says later they were not told.
+COMMONS 8: Seven circles on the back of a letter. By the time it is real there will be seven hundred, and none of them will have asked you.
+SOAPBOX 8: We came for our pensions. We are going home to say the bank is closing. It is not true, and it will be all over the hill by supper.
+@time 30
+-> END
+
+# ---------------------------------------------------------------- Bank Row: things to look at
+
+=== look.c.counter
+Brass grilles, and a wooden ledge worn into shallow dips by a century of elbows. A framed notice: "The Bank requires of every depositor such particulars as shall make him answerable." The glass over it was cleaned this week.
+FINE PRINT 8: "Answerable." Not "known". Somebody chose between those two words.
+-> END
+
+=== look.c.service
+A narrow door in the side wall, painted the color of the wall. No handle on this side. The step is worn at one end only, where one person at a time comes out to smoke.
+-> END
+
+=== look.c.stair
+An iron stair up the outside of the building to the roof, with a chain across the bottom that anybody could step over. Pigeons have had the upper landing for years.
+-> END
+
+=== look.c.grating
+A grating at the level of the pavement. Below it, a lit basement room with one desk, one lamp and the upper half of a steel door.
+SCHEMATIC 8: One book, behind one door, under one lamp. If the door holds, everything holds. That is a great deal to ask of a door.
+-> END
+
+=== look.c.tower
+Glass, taller than anything else on the Row, with three interlocked squares at the top that are lit at midday. Castellan Systems. It was not built by the city, and it is the only building here without a date over the entrance.
+HEARSAY 8: They say you can see into the hall's upper windows from the ninth floor. They say nobody up there troubles to look.
+-> END

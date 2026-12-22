@@ -1,0 +1,171 @@
+# What people say on a day that is not theirs: a line or two. And what there is to look at: one line.
+# A person who holds one of the day's decrees sends the Ruler to that talk first.
+
+=== amb.wren
+[arc.bank-account] -> ba.wren
+[flag.noor_deported] WREN: I have closed the baker's page in the ledger. There was a good deal of room left on it. I thought that you should know that.
+[!flag.noor_deported] WREN: Off you go. The desk will still be here when you come back. In nineteen years it has not once gone for a walk, and I have often wished it would.
+-> END
+
+=== amb.dace
+[arc.railway-audit] -> ra.dace
+[flag.noor_detained & act == 1] DACE: Third cell, sir. She's had her soup. She said thank you, and I went and checked it was the same soup.
+[!(flag.noor_detained & act == 1)] DACE: All quiet, sir. One drunk, one bicycle, and I've a feeling that they know each other.
+-> END
+
+=== amb.ruth
+[arc.papers-please] -> pp.ruth
+[arc.brandt-elections] -> be.ruth
+[flag.open_payments] RUTH: Half my fees, gone! I've stopped saying it aloud, it frightens the tellers. I say it to the plant.
+[!flag.open_payments] RUTH: If this is official, I shall need it in writing. If it's a social call, I shall need a minute to remember how those go.
+-> END
+
+=== amb.vale
+[arc.teo-parents] -> tp.vale
+[flag.open_gov_software] VALE: I am winding up our affairs in your city. Eleven boxes, and nobody has offered to carry one. I do not say it bitterly.
+[!flag.open_gov_software] VALE: Everything is in perfect order. If it were not, you would have heard so from me, in writing, with my warmest regards.
+-> END
+
+=== amb.dunya
+[arc.teo-bill] -> tb.dunya
+[arc.brandt-law] -> bl.dunya
+[flag.noor_deported] DUNYA: If you're looking for Noor, you won't find her, and you know that better than I do. Mind the step. I'd hate for something to happen to you.
+[!flag.noor_deported] DUNYA: Onions? No? Then you've come to look. Look! Looking is free. Touching is two pennies, and squeezing is a sale.
+-> END
+
+=== amb.noor
+[flag.noor_detained & act == 1] NOOR: Is it Thursday yet? The Sergeant keeps telling me that it is nearly Thursday. I did not know that Thursdays could be this far apart.
+[flag.noor_hired] NOOR: Not now! A clerk is locked out of the land register, and for once in my life it is my fault. I am enjoying it enormously.
+[!flag.noor_hired & !(flag.noor_detained & act == 1)] NOOR: One round loaf left, and it is a beauty. I was hiding it from the Sergeant. For you, full price.
+-> END
+
+=== amb.teo
+[flag.teo_betrayed | flag.teo_questioned] TEO: Excellency. Lovely weather, Excellency. Was there anything else, Excellency?
+[flag.teo_confessed | flag.teo_caught] TEO: I'm fine. Everybody keeps asking, and bringing me soup. I've had so much soup. I'm fine.
+[!flag.teo_betrayed & !flag.teo_questioned & !flag.teo_confessed & !flag.teo_caught] TEO: Mind the cable! And that one. That one's holding up the other one. Actually, can you just stand exactly there?
+-> END
+
+=== amb.brandt
+[flag.brandt_arrested & !flag.brandt_exposed] BRANDT: No charge, no judge, no date! I asked the Sergeant which law I am held under. He has been looking for it since Tuesday. He's quite upset about it.
+[flag.brandt_exposed] BRANDT: I am writing my memoirs! You come in at chapter nine. I've made you taller. It reads better if I lost to somebody tall.
+[flag.brandt_deal] BRANDT: Minister of Works, at your service! I am inspecting this drain. For twenty years I complained about it from those steps, and now I find that I must write to myself.
+[!flag.brandt_arrested & !flag.brandt_exposed & !flag.brandt_deal] BRANDT: Ah! Come to listen? No? Just passing, very slowly, with one ear out? That is how it always starts!
+-> END
+
+=== amb.hollis
+[arc.noor-castellan] -> nc.hollis
+[flag.hollis_angry & !flag.hollis_heard] HOLLIS: Oh, it's you. I'd shake your hand, but I'd want to see a certificate for it first.
+[!(flag.hollis_angry & !flag.hollis_heard)] HOLLIS: Hold this. No, the other end! Don't squeeze it! Is it warm? It shouldn't be warm. Put it down. Put it down and walk away.
+-> END
+
+=== amb.stallholders
+FISHSELLER: You're in the road!
+BAKER: So are we.
+FISHSELLER: We're having a discussion. That's different!
+-> END
+=== amb.shoppers
+WOMAN: If this is the queue, then the end of it is behind me. If it isn't, I've been standing here for half an hour admiring a turnip.
+-> END
+
+# ---------------------------------------------------------------- the Square
+=== look.a.desk
+Your desk. The seal lives on your side, and the ink on Wren's.
+-> END
+=== look.a.wall
+A hundred years of paste. The newest sheet is always the loudest.
+-> END
+=== look.a.fountain
+They say the last three rulers each promised to mend it. One of them must have.
+-> END
+=== look.a.doors
+The council sits behind these, when it sits.
+-> END
+=== look.a.mast
+One mast, one switch. Whoever holds it is the evening news.
+-> END
+=== look.a.arcade
+Petitioners wait here, because it is out of the sun.
+-> END
+# ---------------------------------------------------------------- the Market
+=== look.b.board
+[flag.speech_licensing] Two planks, nailed across bare cork.
+[!flag.speech_licensing] Bread, a room to let, a lost cat. Not one of them has a stamp.
+-> END
+=== look.b.bread
+Long loaves stacked like firewood, and a third dearer than Noor's.
+-> END
+=== look.b.scales
+The pans hang where a child can see them. Whoever built it expected to be doubted.
+-> END
+=== look.b.fish
+Mackerel on ice. The groove in the board is the shape of one knife.
+-> END
+=== look.b.door
+[arc.castellan-favor] -> cf.noor
+[flag.noor_deported] The green door. Somebody else's name is on it.
+[!flag.noor_deported] A green door, with flour on the handle.
+-> END
+=== look.b.roof
+Somebody's whole education, in bent wire.
+-> END
+# ---------------------------------------------------------------- Bank Row
+=== look.c.counter
+"The Bank requires such particulars as shall make the depositor answerable."
+-> END
+=== look.c.service
+A narrow door with no handle on this side.
+-> END
+=== look.c.stair
+An iron stair to the roof. The chain across it would not stop a pigeon.
+-> END
+=== look.c.grating
+One vault, one door, one lamp. That is a great deal to ask of a door.
+-> END
+=== look.c.tower
+Castellan Systems. It is the only building here with no date on it.
+-> END
+# ---------------------------------------------------------------- the Yard
+=== look.d.balcony
+A lathe, a telescope, a kettle, and several things that did not go back together.
+-> END
+=== look.d.signal
+He pulls the lever, and does not believe it until the arm has moved.
+-> END
+=== look.d.tracks
+Bright on top, brown at the sides. And one glove.
+-> END
+=== look.d.warehouse
+A shut door. Somebody has swept the step.
+-> END
+=== look.d.laundry
+She knows which houses have a new lodger. She has never told.
+-> END
+=== look.d.platform
+The eight-ten has been corrected in pencil, by several people who do not agree.
+-> END
+# ---------------------------------------------------------------- the Old Fort
+=== look.e.charge
+A lamp that is never put out, and a bell that nobody rings.
+-> END
+=== look.e.cells
+Three cells, and a blanket folded square in each.
+-> END
+=== look.e.records
+Boxes of paper, by year. Everything in here was urgent once.
+-> END
+=== look.e.iron
+The key hangs beside it in plain sight, so that everybody would see it gone.
+-> END
+=== look.e.board
+A lost dog, a found bicycle, and the magistrate's hours. Thursdays.
+-> END
+=== look.e.well
+Two hundred years of soldiers drank from it. Now the constables rinse their cups.
+-> END
+
+# ---------------------------------------------------------------- the evenings; each place is v1's own scene
+=== walk.walk-3.desk
+@v1 walkintro
+@v1 reports
+@doctrine outlives
+-> END

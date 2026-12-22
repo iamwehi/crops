@@ -1,0 +1,177 @@
+# After the Ruler: v1's own ending, staged as in v2's ambient.dlg with less said round it.
+
+=== walkaway.start
+@portrait none
+@light 23
+@go a desk
+@v1 death
+@set ruler_gone
+@fade
+@light 8
+@go a desk
+@portrait wren
+@card Morning | Someone else is at the desk
+Wren knocks twice, as she has every morning for nineteen years. Somebody says "come in", and it is not your voice.
+@v1 successor
+-> walkaway.legacy
+
+=== walkaway.legacy
+@card What they inherit |
+@v1 legacy
+@portrait none
+[flag.bug_bounty] -> walkaway.bank
+[flag.vault_hole & !flag.hollis_arrested & !flag.bank_fixed] -> walkaway.bank
+-> walkaway.years
+
+# What the last decree did to the bank is only ever seen from here.
+=== walkaway.bank
+@go c arcade
+@light 17
+Bank Row, the week the last page was signed.
+@look bug_bounty
+@look bank_guard
+-> walkaway.years
+
+# v1's catastrophe, where it happens. Each is shown in two places: first what was turned
+# against the city, then what held, and what the city did not have.
+=== walkaway.years
+@portrait none
+@fade
+@years
+@cracks
+[cat.rebellion] -> years.rebellion
+[cat.war] -> years.war
+[cat.great-breach] -> years.breach
+[cat.red-river] -> years.river
+[cat.bank-run] -> years.bankrun
+-> years.ironward
+
+=== years.rebellion
+@light 4.5
+@go d crossing
+@v1 catastrophe
+The Harbor Yard, an hour before it is light.
+@look cat_rebellion
+@v1 turned
+@fade
+@light 9
+@go a crowd
+The Assembly Square, once it is light.
+@look cat_rebellion
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.war
+@light 18.3
+@go d crossing
+@v1 catastrophe
+The Harbor Yard, the evening the ships are sighted.
+@look cat_war
+@v1 turned
+@fade
+@light 9
+@go b street
+The Market, a week into the rationing.
+@look cat_war
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.breach
+@light 7.5
+@go c street
+@v1 catastrophe
+Bank Row, the morning after.
+@look cat_breach
+@v1 turned
+@fade
+@light 9
+@go a steps
+The Assembly Square, the same morning.
+@look cat_breach
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.river
+@light 15.5
+@go b street
+@v1 catastrophe
+The Market, the week the river turns.
+@look cat_river
+@v1 turned
+@fade
+@light 17.5
+@go a crowd
+The Assembly Square, toward evening.
+@look cat_river
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.bankrun
+@light 12.5
+@go c arcade
+@v1 catastrophe
+Bank Row, at noon.
+@look cat_bankrun
+@v1 turned
+@fade
+@go b street
+The Market, the same hour.
+@look cat_bankrun
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== years.ironward
+@light 8
+@go a crowd
+@v1 catastrophe
+The Assembly Square, the morning after the count.
+@look cat_ironward
+@v1 turned
+@fade
+@light 10.5
+@go e well
+The Old Fort, the same week.
+@look cat_ironward
+@v1 held
+@v1 lacked
+@look cracks
+-> walkaway.people
+
+=== walkaway.people
+@card What became of them |
+@home teo b roof
+@portrait teo
+@v1 epilogue teo
+@home noor b door
+@portrait noor
+@v1 epilogue noor
+@home brandt a steps
+@portrait brandt
+@v1 epilogue brandt
+@home hollis d yard
+@portrait hollis
+@v1 epilogue hollis
+@home ruth c counter
+@portrait ruth
+@v1 epilogue ruth
+@home dace e charge
+@portrait dace
+@v1 epilogue dace
+-> walkaway.verdict
+
+=== walkaway.verdict
+@portrait none
+@go a desk
+@light 6
+@v1 verdict
+-> END
