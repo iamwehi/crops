@@ -1,10 +1,10 @@
 /** Keyboard, mouse and gamepad, reduced to named buttons. In a menu H, J, K and L go left, down, up and right; in a fight they strike and dash. `pressed` is true for one tick. */
-export type Button = 'up' | 'down' | 'left' | 'right' | 'ok' | 'attack' | 'dash' | 'burst' | 'map' | 'menu' | 'mute' | 'next' | 'prev' | 'west' | 'east' | 'night';
+export type Button = 'up' | 'down' | 'left' | 'right' | 'ok' | 'attack' | 'dash' | 'burst' | 'map' | 'menu' | 'mute' | 'next' | 'prev' | 'west' | 'east' | 'night' | 'settings';
 
 const KEYS: Record<string, Button[]> = {
   ArrowUp: ['up'], KeyW: ['up'], ArrowDown: ['down'], KeyS: ['down'], ArrowLeft: ['left'], KeyA: ['left'], ArrowRight: ['right'], KeyD: ['right'],
   Enter: ['ok'], KeyE: ['ok'], Space: ['ok', 'dash'], KeyJ: ['attack', 'next'], KeyX: ['attack'], KeyK: ['dash', 'prev'], ShiftLeft: ['dash'], KeyL: ['burst', 'east'], KeyH: ['west'], KeyC: ['burst'], KeyQ: ['burst'],
-  KeyM: ['map'], KeyN: ['night'], Tab: ['menu'], Escape: ['menu'], Digit0: ['mute'],
+  KeyM: ['map'], KeyN: ['night'], KeyO: ['settings'], Tab: ['menu'], Escape: ['menu'], Digit0: ['mute'],
 };
 const PAD: Array<[number, Button[]]> = [
   [12, ['up']], [13, ['down']], [14, ['left']], [15, ['right']], [0, ['ok', 'dash']], [2, ['attack']], [1, ['burst']], [3, ['map']], [8, ['night']], [9, ['menu']],

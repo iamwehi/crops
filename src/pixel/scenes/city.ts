@@ -10,7 +10,7 @@ import { STABILITY_LOW } from '../../v2/game/world';
 import { PLACES, cityMap, sailboat } from '../art/citymap';
 import { drawPerson, type Dir } from '../art/people';
 import { blob, px } from '../art/paint';
-import { SIGHT_ART, SIGHT_PEOPLE, drawObject, objectSprite } from '../art/props';
+import { SIGHT_PEOPLE } from '../art/props';
 import { drawText, measure } from '../engine/font';
 import { airAt, gloomy } from '../engine/gpu';
 import { H, W, type Ctx } from '../engine/screen';
@@ -29,6 +29,8 @@ import { HELP_LINE, placeLine } from './lines';
 import { DiedScene } from './died';
 import { EndingScene } from './ending';
 import { NightScene, type NightPlan } from './night';
+import { WHEEL_ROOM } from './settings';
+import { nightSights, sightThing, sightsAt } from './sights';
 import { PeopleScene } from './people';
 import { TELLS, phases, visitsLeft, visitsLine, type Phase } from './phases';
 import { Talk } from './talk';
@@ -68,6 +70,11 @@ export class CityScene implements Scene {
     this.sync();
     app.audio.music('day');
     this.story();
+  }
+
+  /** The journal and the map are written once, when they open: the language stays while they are there. */
+  get wheel(): boolean {
+    return !this.overlay;
   }
 
   private on(e: GameEvent): void {
@@ -117,14 +124,10 @@ export class CityScene implements Scene {
       const s = map.spots[h.id];
       if (s) t.push({ label: h.label, x: s.x * TILE, y: s.y * TILE, mark: next.some((l) => l.door === h.id), act: () => this.start(() => (this.rest ? this.rest.look(h.id) : g.look(h.id))) });
     }
-    for (const s of this.sights()) if (g.script.nodes.has(`ov.${s.id}`)) t.push({ label: s.label, x: s.x, y: s.y + 6, mark: false, act: () => this.start(() => (this.rest ? this.rest.look(s.id) : g.look(s.id))) });
+    for (const s of sightsAt(g)) if (g.script.nodes.has(`ov.${s.id}`)) t.push({ label: s.label, x: s.x, y: s.y + 6, mark: false, act: () => this.start(() => (this.rest ? this.rest.look(s.id) : g.look(s.id))) });
     const sign = map.objects.find((o) => o.kind === 'sign');
     if (sign) t.push({ label: 'The way to the rest of the city', x: (sign.x + 0.5) * TILE, y: (sign.y + 1) * TILE, mark: false, act: () => this.openMap() });
     this.targets = t;
-  }
-  private sights(): Array<{ id: string; label: string; x: number; y: number }> {
-    const { sights } = this.world.map;
-    return this.game.overlays().slice(0, sights.length).map((o, i) => ({ id: o.id, label: o.label, x: sights[i]!.x * TILE, y: sights[i]!.y * TILE }));
   }
 
   private start(open: () => void): void {
@@ -197,7 +200,7 @@ export class CityScene implements Scene {
   private get button(): { x: number; y: number; w: number; h: number; text: string } {
     const text = this.goesTo() === 'night' ? 'Go into the night' : 'Go into the evening';
     const w = measure(text) + 44;
-    return { x: W - w - 6, y: 25, w, h: 26, text };
+    return { x: W - w - 8 - WHEEL_ROOM, y: 25, w, h: 26, text };
   }
   private leaveDay(): void {
     const { rest } = this;
@@ -225,12 +228,13 @@ export class CityScene implements Scene {
     const last = g.s.stage === 'walkaway';
     const m = muster(g.state, n, g.s.seed, last);
     const mortal = lastDecree(g);
-    const arc = g.s.decided.at(-1)?.arc;
+    const loc = nightPlace(g);
     this.listening = false; // the city is built anew in the morning
     save(g, nights);
     if (last) return app.go(() => new NightScene(app, lastNight(g, nights, () => this.die())));
     app.go(() => new NightScene(app, {
-      loc: (arc && STAGING_BY_ARC.get(arc)?.loc) || 'a',
+      loc,
+      sights: nightSights(g, loc),
       title: mortal ? 'The night before the last' : `The ${ORD[n] ?? 'next'} night`,
       sign: n === 0 ? 'The seal changed hands this evening. Nobody told you that things come up out of the paving to look at whoever holds it. The night watch left a lamp in the square, and did not stay.' : `${SPIRIT_INFO[m.chief].sign} You take the seal, because it is the heaviest thing in the house, and go down to the lamp.${mortal ? ' If you fall tonight, you stay down.' : ''}`,
       mortal,
@@ -464,14 +468,10 @@ export class CityScene implements Scene {
     const g = this.game;
     const t = this.app.time;
     const things: Thing[] = [];
-    for (const s of this.sights()) {
+    for (const s of sightsAt(g)) {
       const crowd = SIGHT_PEOPLE[s.id];
       if (crowd) things.push(...peopleThings(crowd, s.x, s.y + 6, 'down', t, this.world.lift(s.x, s.y)));
-      else {
-        const kind = SIGHT_ART[s.id] ? s.id : 'paper';
-        const y = s.y + 6 - this.world.lift(s.x, s.y);
-        things.push({ y: s.y + 6, draw: (k) => drawObject(k, kind, s.x - 8, y), cast: { img: objectSprite(kind), x: s.x - 8, y: y - 1, ox: 4, oy: 68, k: 0.8 } });
-      }
+      else things.push(sightThing(s, this.world));
     }
     for (const p of this.people) {
       const close = Math.hypot(this.me.x - p.x, this.me.y - p.y) < 60;
@@ -824,7 +824,7 @@ class Journal implements Overlay {
       for (const a of ATTRS) rows.push([{ text: `${tr(ATTR_INFO[a].name)} ${g.s.attrs[a]}`, color: ATTR_COLOR[a], note: ATTR_INFO[a].blurb }, null]);
       for (const id of this.nights.boons) rows.push([{ text: BOON_BY_ID.get(id)?.name ?? id, note: BOON_BY_ID.get(id)?.text, icon: id }, null]);
     } else
-      rows.push([{ text: 'Go on' }, () => this.close()], [{ text: this.app.audio.muted ? 'Sound: off' : 'Sound: on' }, () => this.app.audio.toggle()], [{ text: 'Leave for the title', note: 'The reign is kept.' }, () => this.close(true)]);
+      rows.push([{ text: 'Go on' }, () => this.close()], [{ text: 'Settings' }, () => { this.close(); this.app.openSettings(); }], [{ text: 'Leave for the title', note: 'The reign is kept.' }, () => this.close(true)]);
     if (!rows.length) rows.push([{ text: 'Nothing yet.', disabled: true }, null]);
     this.list.set(rows.map((r) => r[0]));
     this.acts = rows.map((r) => r[1]);
@@ -866,13 +866,19 @@ class Journal implements Overlay {
   }
 }
 
+/** The night comes where the day's decree was signed. */
+function nightPlace(g: Game): LocId {
+  const arc = g.s.decided.at(-1)?.arc;
+  return (arc && STAGING_BY_ARC.get(arc)?.loc) || 'a';
+}
 /** The night that ends a reign: nothing to win, and no second try. */
 function lastNight(g: Game, nights: Nights, done: () => void): NightPlan {
   const n = g.s.decided.length;
   const m = muster(g.state, n, g.s.seed, true);
-  const arc = g.s.decided.at(-1)?.arc;
+  const loc = nightPlace(g);
   return {
-    loc: (arc && STAGING_BY_ARC.get(arc)?.loc) || 'a',
+    loc,
+    sights: nightSights(g, loc),
     title: 'The last night',
     sign: 'The chair is not outside your door. It has gone down ahead of you, and it is waiting by the lamp. The last ruler never got out of it. You take the seal, and go down.',
     waves: m.waves,

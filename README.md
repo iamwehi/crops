@@ -60,7 +60,7 @@ lamp burning against the spirits that come up out of the paving.
 
 `VITE_BALANCE=1 bunx vitest run src/pixel/night --reporter=verbose` prints win rates per night.
 
-**Languages.** The game opens in the browser's language if it has it; *Language* in the top right corner of the title page changes it. Code, story and
+**Languages.** The game opens in the browser's language if it has it; *Language* in the top right corner of the title page changes it, and so do the *settings* while playing (the wheel at the top right, or O), where music and sound can be turned off too. Code, story and
 saves stay in English. The English text is the key in `src/pixel/i18n/{es,ru,ja,zh}.json`, and `measure`, `wrap` and `drawText` look
 it up, so changing an English line means changing its key and its four translations. Sentences put together as they are shown have holes,
 `Pick {0} more`; the scenes' own words are listed in `i18n/ui.ts`. `i18n.test.ts` fails on a missing or stale text, a letter

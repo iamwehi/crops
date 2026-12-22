@@ -8,10 +8,13 @@ import { rngFor } from '../../engine/rng';
 import { R, type Ramp } from '../art/palette';
 import { blob, px } from '../art/paint';
 import { relic } from '../art/relics';
+import { Settings, drawWheel, overWheel } from './settings';
 
 export interface Scene {
   update(dt: number): void;
   draw(c: Ctx): void;
+  /** Whether the settings can be opened now, by the wheel in the corner. */
+  readonly wheel?: boolean;
 }
 export interface Assets { portraits: Map<string, HTMLCanvasElement> }
 
@@ -27,6 +30,7 @@ export class App {
   readonly input: Input;
   scene: Scene | null = null;
   time = 0;
+  private settings: Settings | null = null;
   private black = 1;
   private next: (() => Scene) | null = null;
   private toasts: Array<{ text: string; color: string; left: number }> = [];
@@ -37,6 +41,13 @@ export class App {
   /** Fade to black, change the scene, fade back. */
   go(make: () => Scene): void {
     this.next = make;
+  }
+  openSettings(): void {
+    this.settings = new Settings(this, () => {
+      this.settings = null;
+      this.input.clear();
+    });
+    this.input.clear();
   }
   dip(): void {
     this.black = 1;
@@ -70,12 +81,20 @@ export class App {
       return;
     }
     this.black = Math.max(0, this.black - dt * 3);
+    if (this.settings) return this.settings.update();
+    const { mouse } = this.input;
+    if (this.scene?.wheel && (this.input.pressed('settings') || (mouse.click && overWheel(mouse.x, mouse.y)))) {
+      this.audio.play('ok');
+      return this.openSettings();
+    }
     this.scene?.update(dt);
   }
   draw(): void {
     const c = this.screen.ctx;
     this.screen.reset();
     this.scene?.draw(c);
+    this.settings?.draw(c);
+    if (this.scene?.wheel || this.settings) drawWheel(c, this.input.mouse.active && overWheel(this.input.mouse.x, this.input.mouse.y));
     this.toasts.forEach((t, i) => {
       const w = measure(t.text) + 14;
       const x = W - w - 6;

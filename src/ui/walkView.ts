@@ -82,7 +82,6 @@ export function renderWalk(container: HTMLElement, run: Run, debug: boolean, han
       { class: i === thisWalk.length - 1 ? 'walk-scene latest' : 'walk-scene' },
       el('span', { class: 'arc-head' }, faces(run, v.place.characters), el('span', { class: 'arc-title' }, el('strong', { text: v.place.name }), el('span', { class: 'arc-people', text: people(run, v.place.characters) }))),
       el('p', { class: 'walk-scene-text', text: v.scene.text }),
-      ...(v.scene.clue ? [el('p', { class: 'walk-remember', text: "You'll remember this." })] : []),
       ...(debug && v.scene.setsFlags?.length ? [el('code', { class: 'effects', text: `sets ${v.scene.setsFlags.join(', ')}` })] : []),
     ),
   );

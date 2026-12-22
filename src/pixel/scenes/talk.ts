@@ -4,6 +4,7 @@ import type { Beat, ChoiceView, Game } from '../../v2/game/game';
 import { VOICES } from '../../v2/game/skills';
 import { SAY_LINE, drawText, measure, wrap } from '../engine/font';
 import { H, W, type Ctx } from '../engine/screen';
+import { lang } from '../i18n';
 import { px } from '../art/paint';
 import { R } from '../art/palette';
 import { dayIsDone } from '../story/rest';
@@ -11,7 +12,7 @@ import { ATTR_COLOR, C, INKS, List, panel, para, picture, plaque, seal, type App
 
 const ROWS = 5;
 const BOX = 100;
-interface Page { name: string; color: string; ink: string; portrait: HTMLCanvasElement | null; text: string; /** Set for a screen this wide. */ wide: number; lines: string[]; from: number; /** Said or sealed aloud: on parchment. What is only thought or seen is on blue. */ paper: boolean }
+interface Page { name: string; color: string; ink: string; portrait: HTMLCanvasElement | null; text: string; /** Set for a screen this wide, in this language. */ wide: string; lines: string[]; from: number; /** Said or sealed aloud: on parchment. What is only thought or seen is on blue. */ paper: boolean }
 
 export class Talk {
   private page: Page | null = null;
@@ -29,15 +30,16 @@ export class Talk {
   }
 
   private show(name: string, color: string, text: string, ink: string = C.text, portrait: HTMLCanvasElement | null = null, paper = false): void {
-    this.page = { name, color, ink, portrait, paper, text, wide: 0, lines: [], from: 0 };
+    this.page = { name, color, ink, portrait, paper, text, wide: '', lines: [], from: 0 };
     this.set(this.page);
     this.typed = 0;
   }
 
-  /** Breaks the page into lines, again whenever the window has changed. */
+  /** Breaks the page into lines, again whenever the window or the language has changed. */
   private set(p: Page): void {
-    if (p.wide === W) return;
-    p.wide = W;
+    const wide = `${W} ${lang()}`;
+    if (p.wide === wide) return;
+    p.wide = wide;
     p.lines = wrap(p.text, Math.min(W - (p.portrait ? 106 : 36), 440));
     p.from = Math.min(p.from, Math.floor((p.lines.length - 1) / ROWS) * ROWS);
   }

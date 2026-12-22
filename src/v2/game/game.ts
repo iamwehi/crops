@@ -897,11 +897,8 @@ export class Game {
       }
       case 'scene': {
         const v = run.visits.at(-1);
-        if (v) {
-          paragraphs(v.scene.text);
-          // v1 words a clue as it is recalled on the day it matters: that wording waits for that day.
-          if (v.scene.clue) this.say(null, 'You will remember this.', 'memory');
-        }
+        // A clue found here is not announced: it is recalled on the day it matters.
+        if (v) paragraphs(v.scene.text);
         return;
       }
     }

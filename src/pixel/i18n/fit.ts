@@ -27,6 +27,8 @@ export function tooLong(story: Story): string[] {
   one(430, 'By day you rule. By night it comes up to see you.');
   one(116, 'How it ended', 'Continue', 'A new rule', 'The endless night', 'Endings', 'Sound: on', 'Sound: off');
   if (14 + measure(bestLine(99999)) + 20 + measure(KEYS_LINE) + 8 > BASE_W) out.push(`together over ${BASE_W - 42} px: ${bestLine(99999)} + ${KEYS_LINE}`);
+  one(176, 'Settings', 'Music: on', 'Music: off', 'Go on');
+  one(100, 'Settings');
   // Traits
   one(232, 'Pick your two best traits', 'What will you carry?', 'Endings: 6 of 6', 'What became of them', 'The walkaway test', ...story.catastrophes.map((c) => c.title));
   one(470, 'They start at 3, the other two at 1. Lose a night, and one of them can slip.');

@@ -3,6 +3,7 @@ export const UI = [
   // Title
   'By day you rule. By night it comes up to see you.', 'How it ended', 'Continue', 'A new rule', 'The endless night', 'Endings', 'Sound: on', 'Sound: off', 'Language: {0}',
   'Arrows or WASD · Enter · mouse · gamepad', 'Endless best: {0}', 'That save cannot be read', 'Sound on', 'Sound off',
+  'Settings', 'Music: on', 'Music: off',
   // Choosing traits
   'Pick your two best traits', 'They start at 3, the other two at 1. Lose a night, and one of them can slip.', 'Take the seal', 'Pick {0} more', 'Back', 'Replaces your kept reign.', 'By day', 'By night', 'PICKED', 'Pick',
   'Win people over', 'Longer reach', 'Know machines', 'Bigger light', 'Read people', 'More dashes', 'Spot the danger', 'More hearts',
@@ -19,7 +20,7 @@ export const UI = [
   // The map
   'Go home, and into the night', 'The evening ends here.', 'You are here.', 'Start with {0}.', 'Hear {0}.', 'Decide with {0}.', '{0} and {1}', '{0} is waiting for your decree.', '{0} (here)',
   // Talk
-  'Signed and sealed', 'What came of it', 'This cannot be taken back. Once more to seal it.', 'SIGN: {0}', '[{0} {1}%] {2}', '[{0} {1}%, once] {2}', 'Success', 'Failure', 'You will remember this.', 'On the desk: {0}.', 'You remember: {0}',
+  'Signed and sealed', 'What came of it', 'This cannot be taken back. Once more to seal it.', 'SIGN: {0}', '[{0} {1}%] {2}', '[{0} {1}%, once] {2}', 'Success', 'Failure', 'On the desk: {0}.', 'You remember: {0}',
   'Dice {0} and {1}, {2} {3}: {4} against {5}. {6}.', 'You tried. Something has to change first: you, or what you know.', 'Not possible in your city as it stands.',
   'Journal updated', 'A point to spend on a voice', 'Taken: {0}', 'A thought: {0}', '{0}: it has settled',
   // Journal

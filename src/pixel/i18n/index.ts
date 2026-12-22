@@ -66,6 +66,17 @@ export function keepLang(id: Lang): void {
   }
 }
 
+/** On to the next one. Its words and letters are fetched first; until then, or if they cannot be, all stays as it was. */
+export async function nextLang(): Promise<void> {
+  const next = LANG_IDS[(LANG_IDS.indexOf(current) + 1) % LANG_IDS.length]!;
+  try {
+    await setLang(next);
+    keepLang(next);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
 /** The text in the language of the game; as it is when there is nothing for it. */
 export function tr(text: string): string {
   if (!dict.size || !text) return text;

@@ -9,6 +9,8 @@ const TUNES: Record<'day' | 'night' | 'boss', { step: number; bass: number[]; le
   boss: { step: 0.125, bass: [33, 33, 0, 33, 36, 0, 33, 0, 32, 32, 0, 32, 39, 0, 38, 0], lead: [69, 0, 68, 69, 0, 0, 76, 0, 75, 0, 72, 0, 68, 0, 0, 0, 69, 72, 76, 81, 0, 80, 0, 76, 75, 0, 72, 68, 0, 64, 0, 0] },
 };
 
+const KEY = 'crops.pixel.sound';
+
 export class Audio {
   private ac: AudioContext | null = null;
   private out: GainNode | null = null;
@@ -17,6 +19,24 @@ export class Audio {
   private step = 0;
   private next = 0;
   muted = false;
+  /** Music off, everything else as it was. */
+  quiet = false;
+  constructor() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as { muted?: boolean; quiet?: boolean } | null;
+      this.muted = !!s?.muted;
+      this.quiet = !!s?.quiet;
+    } catch {
+      // Unreadable: with everything on.
+    }
+  }
+  private keep(): void {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ muted: this.muted, quiet: this.quiet }));
+    } catch (e) {
+      console.warn('Could not keep the sound settings', e);
+    }
+  }
 
   /** Browsers only let sound start from a key press or click. */
   unlock(): void {
@@ -32,6 +52,11 @@ export class Audio {
   toggle(): void {
     this.muted = !this.muted;
     if (this.out) this.out.gain.value = this.muted ? 0 : 0.5;
+    this.keep();
+  }
+  toggleMusic(): void {
+    this.quiet = !this.quiet;
+    this.keep();
   }
   private tone(f: number, to: number, len: number, vol: number, type: OscillatorType = 'square', at = 0): void {
     if (!this.ac || !this.out) return;
@@ -92,7 +117,7 @@ export class Audio {
   }
   /** Schedules the next notes a little ahead of time; call every frame. */
   frame(): void {
-    if (!this.ac || !this.tune || this.ac.state !== 'running') return;
+    if (!this.ac || !this.tune || this.quiet || this.ac.state !== 'running') return;
     const t = TUNES[this.tune];
     const now = this.ac.currentTime;
     if (this.next < now) this.next = now + 0.05;

@@ -15,7 +15,7 @@ import { GalleryScene } from './gallery';
 import { PackScene } from './pack';
 import { endings, record } from '../endings';
 import { cutShort } from '../story/rest';
-import { LANGS, LANG_IDS, keepLang, lang, setLang } from '../i18n';
+import { LANGS, lang, nextLang } from '../i18n';
 import { KEYS_LINE, bestLine } from './lines';
 
 export class TitleScene implements Scene {
@@ -39,17 +39,6 @@ export class TitleScene implements Scene {
     }]);
     this.list = new List(rows.map(([text]) => ({ text })));
     this.acts = rows.map((r) => r[1]);
-  }
-  /** The next language. Its words and letters are fetched first; until then everything stays as it was. */
-  private async speak(): Promise<void> {
-    const next = LANG_IDS[(LANG_IDS.indexOf(lang()) + 1) % LANG_IDS.length]!;
-    try {
-      await setLang(next);
-    } catch (e) {
-      console.error(e);
-      return;
-    }
-    keepLang(next);
   }
   /** A reign that ended before endings were kept. */
   private catchUp(): void {
@@ -79,7 +68,7 @@ export class TitleScene implements Scene {
     if (this.corner) {
       if (!input.pressed('ok') && !(mouse.click && over)) return;
       audio.play('ok');
-      return void this.speak();
+      return void nextLang();
     }
     // The key that leaves the corner does not also move along the list.
     if (was && !mouse.click) return;

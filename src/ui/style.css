@@ -1676,13 +1676,6 @@ details.arc[open] summary {
   margin: 10px 0 0;
 }
 
-.walk-remember {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--text-secondary);
-  font-style: italic;
-}
-
 .walk-report {
   border-left: 3px solid var(--critical);
   padding: 6px 0 6px 14px;

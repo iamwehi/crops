@@ -12,10 +12,13 @@ import { Fight, SPIRITS, type Spirit, type SpiritKind, type Stats } from '../nig
 import { SPIRIT_INFO, type Boon } from '../night/muster';
 import { MH, MW, TILE } from '../world/maps';
 import { C, List, drawRelic, panel, para, type App, type Scene } from './app';
+import { sightThing, type Sight } from './sights';
 import { World, castOf, dirOf, shadow, type Light, type Thing } from './world';
 
 export interface NightPlan {
   loc: LocId;
+  /** What the decrees have left standing there. It is walked through, as by day. */
+  sights?: Sight[];
   title: string;
   sign: string;
   waves: SpiritKind[][];
@@ -72,6 +75,7 @@ function sealHead(): HTMLCanvasElement {
 type Seen = Pick<Fight, 'player' | 'shots' | 'rings' | 'flare'> & { spirits: Array<Spirit & { at: number }> };
 
 export class NightScene implements Scene {
+  readonly wheel = true;
   private world: World;
   private fight!: Fight;
   private phase: 'intro' | 'fight' | 'won' | 'lost' = 'intro';
@@ -106,6 +110,8 @@ export class NightScene implements Scene {
   update(dt: number): void {
     const { input, audio } = this.app;
     const f = this.fight;
+    // Out of the endless night there is a way back; in any other, this only stops it for a while.
+    if (input.pressed('menu') && !this.plan.endless) return this.app.openSettings();
     if (this.phase === 'intro') {
       if (input.pressed('ok') || input.pressed('attack') || input.mouse.click) {
         this.phase = 'fight';
@@ -261,6 +267,7 @@ export class NightScene implements Scene {
     const t = this.app.time;
     const things: Thing[] = [];
     things.push({ y: f.lamp.y, draw: (k) => this.drawLamp(k, t) });
+    for (const s of this.plan.sights ?? []) things.push(sightThing(s, this.world));
     for (const s of v.spirits) {
       const lift = s.kind === 'watcher' ? Math.sin(s.age * 3) * 3 : 0;
       const h = 50 - (s.kind === 'watcher' ? 6 : 0);

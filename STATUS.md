@@ -411,7 +411,7 @@ Verdict: bar points 1–6 pass; point 7 failed on six blocking items. All six ar
 **Should fix, done**
 - Day 12 no longer tips its hand (Wren's and Hollis's lines are neutral, Dace's arguments are
   whole, every aftermath has a doubting voice). A clue's recall wording is no longer printed
-  on the evening it is found ("You will remember this."), nor in the journal before its day.
+  on the evening it is found, nor in the journal before its day.
 - Lines that disagreed with the drawing (who stands where on days 1, 2, 4, 5, 7 and 10 and on
   the walks); "four uniforms"; the menu's seed line; v1's "after midnight" is visited after
   midnight.
