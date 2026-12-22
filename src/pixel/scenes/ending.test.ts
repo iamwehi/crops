@@ -5,7 +5,7 @@ import { choose, startRun } from '../../engine/tree';
 import fixtures from '../../v2/game/fixtures.json';
 import { MAPS } from '../world/maps';
 import { DISASTERS } from './disasters';
-import { sum } from './ending';
+import { OUTCOME, sum } from './ending';
 
 const story = loadStory();
 
@@ -16,6 +16,10 @@ describe('the ending', () => {
       expect(MAPS[d.loc]).toBeDefined();
       for (const [at] of d.sounds) expect(at).toBeLessThan(d.length);
     }
+  });
+  it('says what became of the city for every catastrophe and verdict, each in its own words', () => {
+    expect(Object.keys(OUTCOME).sort()).toEqual(story.catastrophes.map((c) => c.id).sort());
+    expect(new Set(Object.values(OUTCOME).flatMap((o) => [o.passed, o.shaken, o.failed])).size).toBe(story.catastrophes.length * 3);
   });
   it('works the sum out to the figure the story reached, in every recorded reign', () => {
     const verdicts = new Set<string>();

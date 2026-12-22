@@ -10,7 +10,7 @@ import { PLACES } from '../art/citymap';
 import { LINE, measure, wrap } from '../engine/font';
 import { BASE_W } from '../engine/screen';
 import { BOONS, SPIRIT_INFO } from '../night/muster';
-import { VERDICT } from '../scenes/ending';
+import { OUTCOME, VERDICT } from '../scenes/ending';
 import { CARDS } from '../scenes/gallery';
 import { HELP_LINE, KEYS_LINE, bestLine, placeLine } from '../scenes/lines';
 import { ROWS, TEXT_W } from '../scenes/people';
@@ -87,7 +87,7 @@ export function tooLong(story: Story): string[] {
   one(300, 'Go in', 'Light the lamp again', 'Back to the title', 'Try again', 'Give up the night', 'Costs nothing.', 'A darker city, and one random trait goes down.');
   one(78, 'YOU DIED');
   // After
-  one(470, 'Years later', 'You are gone. Can the city stand without you?', 'Nothing held it, and nothing helped it.', 'The wrong person sat down in your chair.', ...Object.values(VERDICT).map((v) => v.line), ...heirs.flatMap((h) => [`${h.name} rules the city.`, `In your chair: ${h.name}, ${h.title}`]));
+  one(470, 'Years later', 'You are gone. Can the city stand without you?', 'Nothing held it, and nothing helped it.', 'The wrong person sat down in your chair.', ...Object.values(VERDICT).map((v) => v.line), ...Object.values(OUTCOME).flatMap((o) => Object.values(o)), ...heirs.flatMap((h) => [`${h.name} rules the city.`, `In your chair: ${h.name}, ${h.title}`]));
   one(225, ...story.catastrophes.flatMap((c) => [...c.impact.shields, ...c.impact.amplifiers].map((f) => f.label.replace(/ [+-]\d or (more|less)$/, ''))));
   one(53, ...Object.values(VERDICT).map((v) => v.word));
   one(250, 'The blow: 200%');

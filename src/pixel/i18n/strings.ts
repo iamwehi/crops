@@ -9,7 +9,7 @@ import { ATTR_INFO, VOICES } from '../../v2/game/skills';
 import { OVERLAYS } from '../../v2/game/world';
 import { PLACES } from '../art/citymap';
 import { BOONS, SPIRIT_INFO } from '../night/muster';
-import { VERDICT } from '../scenes/ending';
+import { OUTCOME, VERDICT } from '../scenes/ending';
 import { CARDS } from '../scenes/gallery';
 import { UI } from './ui';
 
@@ -57,6 +57,7 @@ export function strings(story: Story, script: Script): Record<string, string[]> 
   for (const s of Object.values(SPIRIT_INFO)) things.push(s.name, s.hint, s.sign);
   for (const c of CARDS) things.push(c.name, c.hint);
   for (const v of Object.values(VERDICT)) things.push(v.word, v.word.toLowerCase(), v.line);
+  for (const o of Object.values(OUTCOME)) things.push(...Object.values(o));
   // The story says long texts a paragraph at a time.
   const seen = new Set<string>();
   const once = (list: readonly string[]): string[] => list.flatMap((s) => s.split(/\n+/)).map((s) => s.trim()).filter((s) => s && !seen.has(s) && !!seen.add(s));

@@ -1,5 +1,5 @@
 /** After the Ruler: who sits down at the desk, what comes to the city, and whether the city can take it. All of it is the reign's own result, moving. */
-import { PASS_MAX_MULTIPLIER, FAIL_MIN_MULTIPLIER } from '../../engine/walkaway';
+import { PASS_MAX_MULTIPLIER, FAIL_MIN_MULTIPLIER, type VerdictId } from '../../engine/walkaway';
 import type { Ended } from '../endings';
 import { cityMap } from '../art/citymap';
 import { drawPerson } from '../art/people';
@@ -29,6 +29,39 @@ export const VERDICT = {
   shaken: { word: 'SHAKEN', color: '#ffd05c', line: 'It stood, but only just.' },
   failed: { word: 'FAILED', color: '#ff5a4c', line: 'What you left behind was used against it.' },
 } as const;
+/** What became of the city, for each thing that can come to it. A test is also failed when the blow was light but a tyrant ruled, so those lines blame neither. */
+export const OUTCOME: Record<string, Record<VerdictId, string>> = {
+  rebellion: {
+    passed: "Brandt's people came out at night. By breakfast they had gone home.",
+    shaken: "The rebels were beaten, street by street. Some streets still don't speak.",
+    failed: 'By morning, one half of the city was hunting the other.',
+  },
+  war: {
+    passed: "The empire's ships turned back. The bakers had never stopped baking.",
+    shaken: 'The empire went home in the end. Half the harbor had burned.',
+    failed: 'The city learned to salute. After a while nobody asked whose flag it was.',
+  },
+  'great-breach': {
+    passed: 'The holes were closed in a day, by people nobody had to ask.',
+    shaken: 'The lights came back after a week. Some of the ledgers never did.',
+    failed: "Everyone's secrets were for sale by noon. Nobody ever got them back.",
+  },
+  'red-river': {
+    passed: 'The tannery paid, the river cleared, and the children got well.',
+    shaken: 'The river cleared in the end. Some of the children still cough.',
+    failed: 'The river was declared clean. The poor quarter went on burying its children.',
+  },
+  'bank-run': {
+    passed: 'The queues went home by supper. Every coin was where it should be.',
+    shaken: 'The banks opened again after a month. Not everyone got everything back.',
+    failed: 'The bank doors stayed shut. People sold their wedding rings for bread.',
+  },
+  'iron-ward': {
+    passed: 'They gave orders until the next vote. Then the city sent them home.',
+    shaken: 'They lost the next vote by a hair, and took a year to leave.',
+    failed: 'There was no next vote. Citizens are called inputs now.',
+  },
+};
 const INTRO = 4;
 /** The black bar below covers this much, so the camera may go that far past the edge of the map. */
 const LOW = 40;
@@ -107,7 +140,7 @@ export class EndingScene implements Scene {
     } else if (next) {
       // The first press brings the verdict, the next one ends it.
       if (this.t < this.beats.word) this.t = this.beats.word;
-      else if (this.t > this.beats.word + 0.8) this.done();
+      else if (this.t > this.beats.word + 1.8) this.done();
     }
   }
   draw(c: Ctx): void {
@@ -219,11 +252,12 @@ export class EndingScene implements Scene {
     // The word comes down like a seal.
     const scale = over < 0.12 ? 9 : over < 0.22 ? 7 : 5;
     const y = Math.round(H / 2) - 34 + (over > 0.22 && over < 0.4 ? Math.round(Math.sin(over * 90) * 3) : 0);
-    px(c, 'rgba(8,4,16,0.72)', 0, Math.round(H / 2) - 48, W, 92);
+    px(c, 'rgba(8,4,16,0.72)', 0, Math.round(H / 2) - 48, W, 108);
     px(c, v.color, 0, Math.round(H / 2) - 49, W, 1);
-    px(c, v.color, 0, Math.round(H / 2) + 44, W, 1);
+    px(c, v.color, 0, Math.round(H / 2) + 60, W, 1);
     drawText(c, v.word, W / 2, y, v.color, { align: 'center', scale, shadow: '#0c0410' });
     if (over > 0.7) drawText(c, w.verdict === 'failed' && w.impact.multiplier < FAIL_MIN_MULTIPLIER ? 'The wrong person sat down in your chair.' : v.line, W / 2, Math.round(H / 2) + 22, C.text, { align: 'center' });
+    if (over > 1.5) drawText(c, OUTCOME[w.catastrophe.id]![w.verdict], W / 2, Math.round(H / 2) + 40, v.color, { align: 'center' });
     if (over > 2.4 && Math.floor(t * 1.4) % 2) drawText(c, 'Enter', W / 2, H - 20, C.dim, { align: 'center', shadow: '#0c0828' });
   }
   /** The Ruler, leaving: out of the square, along the road, and off the map. */
