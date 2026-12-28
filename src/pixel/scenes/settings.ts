@@ -3,6 +3,7 @@ import { px } from '../art/paint';
 import { drawText } from '../engine/font';
 import { H, W, type Ctx } from '../engine/screen';
 import { LANGS, lang, nextLang } from '../i18n';
+import { slack, touching } from '../engine/touch';
 import { C, List, panel, plaque, type App, type Item } from './app';
 import { frame } from './title';
 
@@ -14,13 +15,21 @@ export const WHEEL_ROOM = SIZE + 6;
 
 export function overWheel(x: number, y: number): boolean {
   const s = spot();
-  return x >= s.x - 2 && x < s.x + SIZE + 2 && y >= s.y - 2 && y < s.y + SIZE + 2;
+  const m = slack(2);
+  return x >= s.x - m && x < s.x + SIZE + m && y >= s.y - m && y < s.y + SIZE + m;
 }
 export function drawWheel(c: Ctx, lit: boolean): void {
   const { x, y } = spot();
   plaque(c, x, y, SIZE, SIZE);
   WHEEL.forEach((r, j) => { for (const m of r.matchAll(/#+/g)) { px(c, '#24081c', x + 5 + m.index, y + 5 + j, m[0].length, 1); px(c, lit ? '#fff6d0' : C.gold, x + 4 + m.index, y + 4 + j, m[0].length, 1); } });
   if (lit) frame(c, x - 2, y - 2, SIZE + 4, SIZE + 4, C.gold);
+}
+
+/** Only where a browser's own bars take room from the picture, and where it lets them be put away. */
+const canFill = (): boolean => touching() && document.fullscreenEnabled === true;
+function fill(): void {
+  const did = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+  did.catch((e) => console.warn('Could not change to or from the full screen', e));
 }
 
 export class Settings {
@@ -30,7 +39,7 @@ export class Settings {
   }
   private rows(): Item[] {
     const { audio } = this.app;
-    return [{ text: `Language: ${LANGS[lang()]}` }, { text: audio.quiet ? 'Music: off' : 'Music: on' }, { text: audio.muted ? 'Sound: off' : 'Sound: on' }, { text: 'Go on', color: C.gold }];
+    return [{ text: `Language: ${LANGS[lang()]}` }, { text: audio.quiet ? 'Music: off' : 'Music: on' }, { text: audio.muted ? 'Sound: off' : 'Sound: on' }, ...(canFill() ? [{ text: document.fullscreenElement ? 'Full screen: on' : 'Full screen: off' }] : []), { text: 'Go on', color: C.gold }];
   }
   update(): void {
     const { input, audio } = this.app;
@@ -40,7 +49,8 @@ export class Settings {
     if (i === 0) void nextLang();
     else if (i === 1) audio.toggleMusic();
     else if (i === 2) audio.toggle();
-    else if (i === 3) this.close();
+    else if (i === 3 && canFill()) fill();
+    else if (i !== null) this.close();
   }
   draw(c: Ctx): void {
     c.fillStyle = 'rgba(10,7,18,0.6)';

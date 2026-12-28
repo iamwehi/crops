@@ -12,6 +12,7 @@ import { drawPerson, type Dir } from '../art/people';
 import { blob, px } from '../art/paint';
 import { SIGHT_PEOPLE } from '../art/props';
 import { drawText, measure } from '../engine/font';
+import { slack, touching } from '../engine/touch';
 import { airAt, gloomy } from '../engine/gpu';
 import { H, W, type Ctx } from '../engine/screen';
 import { record, settle } from '../endings';
@@ -25,7 +26,8 @@ import { Rest, cutShort, endDay, lastDecree, readOut } from '../story/rest';
 import { nextStep, stepLine } from '../story/script';
 import { lang, list, sentences, tr } from '../i18n';
 import { ATTR_COLOR, C, List, drawRelic, panel, para, plaque, type App, type Item, type Scene } from './app';
-import { HELP_LINE, placeLine } from './lines';
+import { HELP_LINE, forHands, placeLine } from './lines';
+import type { Pad } from './thumbs';
 import { DiedScene } from './died';
 import { EndingScene } from './ending';
 import { NightScene, type NightPlan } from './night';
@@ -75,6 +77,12 @@ export class CityScene implements Scene {
   /** The journal and the map are written once, when they open: the language stays while they are there. */
   get wheel(): boolean {
     return !this.overlay;
+  }
+
+  get pad(): Pad {
+    if (this.overlay) return { hands: this.overlay instanceof DayDone ? 'menu' : 'leave' };
+    if (this.talk || this.card) return { hands: 'menu' };
+    return { hands: 'street', glow: this.near() ? 'ok' : undefined };
   }
 
   private on(e: GameEvent): void {
@@ -175,7 +183,7 @@ export class CityScene implements Scene {
     if (this.rest) return;
     if (g.walkId) {
       if (g.s.stage === 'desk') this.openMap();
-      else this.app.toast('M: where else tonight, or home');
+      else this.app.toast(forHands('M: where else tonight, or home', 'Map: where else tonight, or home'));
     } else if (g.s.stage === 'open' && this.briefed !== g.s.day) {
       this.briefed = g.s.day;
       if (g.staging && g.staging.loc !== g.s.loc) this.openMap();
@@ -219,7 +227,7 @@ export class CityScene implements Scene {
     blob(c, '#fff0b0', x + 14, y + 13, 7, 7);
     blob(c, '#54242c', x + 17, y + 11, 6, 6);
     drawText(c, text, x + 27, y + 9, over ? '#ffffff' : C.gold, { shadow: '#24081c' });
-    drawText(c, 'N', x + w - 11, y + 9, C.dim, { shadow: '#24081c' });
+    if (!touching()) drawText(c, 'N', x + w - 11, y + 9, C.dim, { shadow: '#24081c' });
   }
 
   private night(): void {
@@ -427,7 +435,7 @@ export class CityScene implements Scene {
     const g = this.game;
     this.goal = null;
     if (!g.canTravel()) {
-      if (g.walkId) this.app.toast('M: where else tonight, or home');
+      if (g.walkId) this.app.toast(forHands('M: where else tonight, or home', 'Map: where else tonight, or home'));
       return;
     }
     const p = arriving(g.s.loc, e.to);
@@ -450,7 +458,9 @@ export class CityScene implements Scene {
       let x = Math.round(e.side === 'left' ? sx + 4 : e.side === 'right' ? sx - w - 4 : sx - w / 2);
       let y = Math.round(e.side === 'bottom' ? sy - 20 : sy - 34);
       // The one to follow stays in sight, at the edge of the screen it lies beyond.
-      if (next.has(e.to)) [x, y] = [Math.max(4, Math.min(W - w - 4, x)), Math.max(42, Math.min(H - 20, y))];
+      // Thumbs lie over the lower corners when there is no deck for them.
+      const under = touching() && !this.app.screen.deck && e.side !== 'bottom' ? (e.side === 'right' ? 124 : 104) : 20;
+      if (next.has(e.to)) [x, y] = [Math.max(4, Math.min(W - w - 4, x)), Math.max(42, Math.min(H - under, y))];
       if (x + w < 0 || x > W || y < 36 || y > H) continue;
       const col = next.has(e.to) ? C.gold : C.text;
       plaque(c, x, y, w, 16);
@@ -538,9 +548,9 @@ export class CityScene implements Scene {
       // The roofs come up behind these, so they get a backing.
       const where = placeLine(d.title, LOCATIONS[g.s.loc].name);
       px(c, 'rgba(13,10,20,0.66)', 4, 4, measure(where) + 8, 16);
-      px(c, 'rgba(13,10,20,0.66)', W - 12 - measure(HELP_LINE), 4, measure(HELP_LINE) + 8, 16);
+      if (!touching()) px(c, 'rgba(13,10,20,0.66)', W - 12 - measure(HELP_LINE), 4, measure(HELP_LINE) + 8, 16);
       drawText(c, where, 8, 8, C.text, { shadow: '#17131f' });
-      drawText(c, HELP_LINE, W - 8, 8, C.text, { align: 'right', shadow: '#17131f' });
+      if (!touching()) drawText(c, HELP_LINE, W - 8, 8, C.text, { align: 'right', shadow: '#17131f' });
       const step = nextStep(g);
       if (g.canTravel()) this.signs(c, step);
       if (this.rest) this.drawButton(c);
@@ -550,7 +560,8 @@ export class CityScene implements Scene {
         px(c, 'rgba(13,10,20,0.66)', 4, 21, measure(text) + 8, 15);
         drawText(c, text, 8, 24, C.gold, { shadow: '#17131f' });
       }
-      if (g.s.unspent) drawText(c, 'A voice can be raised', W - 8, H - 14, C.green, { align: 'right', shadow: '#17131f' });
+      if (g.s.unspent && touching()) px(c, 'rgba(13,10,20,0.66)', W - 12 - measure('A voice can be raised'), 4, measure('A voice can be raised') + 8, 16);
+      if (g.s.unspent) drawText(c, 'A voice can be raised', W - 8, touching() ? 8 : H - 14, C.green, { align: 'right', shadow: '#17131f' });
     }
     this.talk?.draw(c);
     if (this.card) this.drawCard(c, this.card);
@@ -639,7 +650,7 @@ class MapView implements Overlay {
     if (today >= 0) this.list.sel = today;
   }
   private get box(): { x: number; y: number; w: number; h: number } {
-    const h = this.list.height(210) + 41;
+    const h = Math.min(H - 12, this.list.height(210) + 41);
     return { x: W - 226, y: H - h - 6, w: 220, h };
   }
   /** The row of the place under the mouse, if it is on the map and not on the list. */
@@ -734,7 +745,7 @@ class MapView implements Overlay {
     if (!late) drawPerson(c, 'ruler', 'down', 0, m.at[here].x + PLACES[here].w / 2 - 6, m.at[here].y + 4);
     const b = this.box;
     panel(c, b.x, b.y, b.w, b.h);
-    this.list.draw(c, W - 221, b.y + 6, 210, this.list.height(210));
+    this.list.draw(c, W - 221, b.y + 6, 210, b.h - 41);
     para(c, this.list.items[this.list.sel]?.note ?? '', W - 216, H - 35, 204, C.dim, 2);
   }
   private train(c: Ctx, rail: Array<[number, number]>, t: number): void {
@@ -777,12 +788,13 @@ class DayDone implements Overlay {
   draw(c: Ctx): void {
     c.fillStyle = 'rgba(10,7,18,0.5)';
     c.fillRect(0, 0, W, H);
-    const [x, y] = [Math.round(W / 2) - 160, Math.round(H / 2) - 78];
-    panel(c, x, y, 320, 156);
+    const rows = this.list.height(288);
+    const [x, y] = [Math.round(W / 2) - 160, Math.round((H - rows) / 2) - 63];
+    panel(c, x, y, 320, rows + 126);
     drawText(c, 'The day is done', W / 2, y + 14, C.gold, { align: 'center', scale: 2 });
     para(c, this.to === 'night' ? 'The decree is signed. Next is the night: a fight to keep your lamp burning. Ready?' : 'The season is over. Next is a quiet evening: two visits in the city. The night and its fight come after it.', x + 18, y + 58, 286, '#d5cbb8', 4);
     phases(c, W / 2, y + 38, 'day', this.to === 'evening');
-    this.list.draw(c, x + 16, y + 112, 288, 32);
+    this.list.draw(c, x + 16, y + 112, 288, rows + 2);
   }
 }
 
@@ -795,7 +807,7 @@ const matter = (text: string): string => {
 /** What the Ruler knows: matters, people, voices, doctrines, nights. */
 class Journal implements Overlay {
   private tab = 0;
-  private list = new List([]);
+  private list = new List([], true);
   private acts: Array<(() => void) | null> = [];
   private tabs = ['Matters', 'People', 'Voices', 'Doctrines', 'Nights', 'Menu'];
   constructor(private app: App, private game: Game, private nights: Nights, private close: (quit?: boolean) => void) {
@@ -831,7 +843,7 @@ class Journal implements Overlay {
   }
   private turn(d: number): void {
     this.tab = (this.tab + d + this.tabs.length) % this.tabs.length;
-    this.list = new List([]);
+    this.list = new List([], true);
     this.app.audio.play('move');
     this.fill();
   }
@@ -840,7 +852,7 @@ class Journal implements Overlay {
     if (input.pressed('menu') || input.mouse.right) return this.close();
     if (input.pressed('left') || input.pressed('west')) return this.turn(-1);
     if (input.pressed('right') || input.pressed('east')) return this.turn(1);
-    if (input.mouse.click && input.mouse.y > 22 && input.mouse.y < 40) {
+    if (input.mouse.click && input.mouse.y > 22 - slack() && input.mouse.y < 40 + slack() / 2) {
       const i = Math.floor((input.mouse.x - 36) / 68);
       if (i >= 0 && i < this.tabs.length) return this.turn(i - this.tab);
     }
@@ -914,12 +926,14 @@ class EndScene implements Scene {
   draw(c: Ctx): void {
     const w = this.game.run.walkaway!;
     c.drawImage(cityMap(W, H).img, 0, 0);
-    panel(c, 40, 24, W - 80, H - 48);
-    drawText(c, VERDICTS[w.verdict].title, W / 2, 38, C.gold, { align: 'center', scale: 2 });
-    let y = para(c, VERDICTS[w.verdict].text, 58, 64, W - 116) + 8;
+    // Rows for fingers take more room: from the edges, not from the words.
+    const up = touching() ? 14 : 0;
+    panel(c, 40, 24 - up, W - 80, H - 48 + up * 2);
+    drawText(c, VERDICTS[w.verdict].title, W / 2, 38 - up, C.gold, { align: 'center', scale: 2 });
+    let y = para(c, VERDICTS[w.verdict].text, 58, 64 - up, W - 116) + 8;
     y = para(c, `${w.elected ? 'Elected after you' : 'After you, unelected'}: ${w.successorName} (${w.successor.title}). Years later: ${w.catastrophe.title}.`, 58, y, W - 116, '#d5cbb8') + 8;
     y = para(c, w.successor.summary, 58, y, W - 116, '#d5cbb8') + 8;
     para(c, `Nights kept: ${this.nights.kept}. Nights given up: ${this.nights.lost}.`, 58, y, W - 116, C.dim);
-    this.list.draw(c, W / 2 - 95, H - 78, 190, 48);
+    this.list.draw(c, W / 2 - 95, H - 78 - Math.round(up * 0.6), 190, Math.max(48, this.list.height(190)));
   }
 }

@@ -38,5 +38,8 @@ def png(path, k):
     chunk = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
     open(path, 'wb').write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 16 * k, 16 * k, 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
 png('public/favicon.png', 2)
+# For a phone's home screen.
+png('public/icon-192.png', 12)
+png('public/icon-512.png', 32)
 import sys
 if len(sys.argv) > 1: png(sys.argv[1], 24)

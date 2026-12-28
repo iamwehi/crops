@@ -5,6 +5,7 @@ import { endings, type Endings } from '../endings';
 import { drawText } from '../engine/font';
 import { BASE_H, BASE_W, H, W, makeCanvas, type Ctx } from '../engine/screen';
 import { TILE } from '../world/maps';
+import { slack } from '../engine/touch';
 import { C, picture, type App, type Scene } from './app';
 import { DISASTERS } from './disasters';
 import { EndingScene, VERDICT, drawDisaster } from './ending';
@@ -28,6 +29,7 @@ const BACK = CARDS.length;
 const pictures = new Map<string, HTMLCanvasElement>();
 
 export class GalleryScene implements Scene {
+  readonly pad = { hands: 'leave' } as const;
   private readonly e: Endings = endings();
   constructor(private app: App, private sel = Math.max(0, CARDS.findIndex((c) => c.id === endings().last))) {
     app.audio.music('day');
@@ -42,7 +44,7 @@ export class GalleryScene implements Scene {
       const [a, b] = this.spot(k);
       return x >= a - 5 && x < a + PW + 5 && y >= b - 5 && y < b + PH + 20;
     });
-    return i >= 0 ? i : x >= 200 && x < 280 && y >= 252 ? BACK : -1;
+    return i >= 0 ? i : x >= 200 && x < 280 && y >= 252 - slack() / 2 ? BACK : -1;
   }
   private choose(): void {
     const { app, sel } = this;

@@ -1366,5 +1366,14 @@
  "Without you, the city became what your tools allowed. Whatever you meant by them, your successor meant something else.": "Без вас город стал тем, что позволяли ваши инструменты. Вы хотели одного, ваш преемник — другого.",
  "Settings": "Настройки",
  "Music: on": "Музыка: вкл",
- "Music: off": "Музыка: выкл"
+ "Music: off": "Музыка: выкл",
+  "Tap to go out": "Коснитесь, чтобы выйти к лампе",
+  "Drag to move · buttons: strike, dash, light when full": "Ведите пальцем: ход · кнопки: удар, рывок, свет",
+  "Map: where else tonight, or home": "Карта: куда ещё сегодня, или домой",
+  "Visits left tonight: {0}  (map)": "Осталось визитов: {0}  (карта)",
+  "No visits left. Open the map to go home.": "Визитов не осталось. Откройте карту и идите домой.",
+  "light ready": "свет готов",
+  "Tap": "Коснитесь",
+  "Full screen: on": "Полный экран: вкл",
+  "Full screen: off": "Полный экран: выкл"
 }

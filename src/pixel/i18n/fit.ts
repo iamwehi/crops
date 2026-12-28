@@ -28,6 +28,7 @@ export function tooLong(story: Story): string[] {
   one(116, 'How it ended', 'Continue', 'A new rule', 'The endless night', 'Endings', 'Sound: on', 'Sound: off');
   if (14 + measure(bestLine(99999)) + 20 + measure(KEYS_LINE) + 8 > BASE_W) out.push(`together over ${BASE_W - 42} px: ${bestLine(99999)} + ${KEYS_LINE}`);
   one(176, 'Settings', 'Music: on', 'Music: off', 'Go on');
+  one(176, 'Full screen: on', 'Full screen: off');
   one(100, 'Settings');
   // Traits
   one(232, 'Pick your two best traits', 'What will you carry?', 'Endings: 6 of 6', 'What became of them', 'The walkaway test', ...story.catastrophes.map((c) => c.title));
@@ -48,13 +49,15 @@ export function tooLong(story: Story): string[] {
   one(470, ...CARDS.map((c) => c.hint), 'Not seen yet', ...heirs.flatMap((h) => ['passed', 'shaken', 'failed'].map((v) => `${h.name} had your chair. Test ${v}.`)));
   // The street
   for (const id of LOC_IDS) if (20 + measure(placeLine('Day 12', LOCATIONS[id].name)) + measure(HELP_LINE) + 12 > BASE_W || 20 + measure(placeLine('Evening', LOCATIONS[id].name)) + measure(HELP_LINE) + 12 > BASE_W) out.push(`together over ${BASE_W - 32} px: ${placeLine('Day 12', LOCATIONS[id].name)} + ${HELP_LINE}`);
-  one(464, ...Object.values(TELLS), visitsLine(0), visitsLine(2));
+  // On a touch screen that corner has the voice in it, not the keys.
+  for (const id of LOC_IDS) for (const day of ['Day 12', 'Evening']) if (20 + measure(placeLine(day, LOCATIONS[id].name)) + measure('A voice can be raised') + 12 > BASE_W) out.push(`together over ${BASE_W - 32} px: ${placeLine(day, LOCATIONS[id].name)} + A voice can be raised`);
+  one(464, 'Visits left tonight: 2  (map)', 'No visits left. Open the map to go home.', ...Object.values(TELLS), visitsLine(0), visitsLine(2));
   for (const st of STAGING) for (const kind of ['first', 'hear', 'decide'] as const) {
     const at = kind === 'hear' ? (LEADS[st.arc] ?? []).filter((l) => l.who !== 'dunya' || st.arc !== 'camera-grid') : [{ who: st.presenter, loc: st.loc }];
     for (const here of LOC_IDS) one(464, stepLine({ kind, at }, here));
   }
   one(230, 'Go into the night', 'Go into the evening', 'A voice can be raised');
-  one(400, 'The way to the rest of the city', 'M: where else tonight, or home', 'Journal updated', 'A point to spend on a voice', "Taken: The students' proposal", ...DOCTRINES.map((d) => `A thought: ${d.name}`), ...OVERLAYS.map((o) => o.label), ...Object.values(LOCATIONS).flatMap((l) => l.hotspots.map((h) => h.label)));
+  one(400, 'The way to the rest of the city', 'M: where else tonight, or home', 'Map: where else tonight, or home', 'Journal updated', 'A point to spend on a voice', "Taken: The students' proposal", ...DOCTRINES.map((d) => `A thought: ${d.name}`), ...OVERLAYS.map((o) => o.label), ...Object.values(LOCATIONS).flatMap((l) => l.hotspots.map((h) => h.label)));
   one(100, ...Object.values(PLACES).map((p) => p.name));
   // Cards between days
   one(156, 'Day 12', 'Evening', 'The night won', ...Object.values(ATTR_INFO).map((a) => `You lost some ${a.name}`));
@@ -79,6 +82,8 @@ export function tooLong(story: Story): string[] {
     ...Object.values(SPIRIT_INFO).map((s) => `${s.sign} You take the seal, because it is the heaviest thing in the house, and go down to the lamp. If you fall tonight, you stay down.`));
   one(344, ...Object.values(SPIRIT_INFO).map((s) => s.hint));
   one(392, 'WASD move · J or click strike · Space dash · Q light, when full', 'Keep the lamp burning until the street is quiet.', 'Enter to go out');
+  one(392, 'Drag to move · buttons: strike, dash, light when full', 'Tap to go out');
+  one(110, 'light ready');
   one(60, 'lamp', 'light');
   one(110, 'light ready: Q');
   one(280, 'Wave 60  Laid to rest 999', 'The Empty Chair does not die');

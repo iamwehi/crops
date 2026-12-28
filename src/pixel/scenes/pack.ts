@@ -5,6 +5,7 @@ import { BOONS, BOON_BY_ID, endlessStats, endlessWaves } from '../night/muster';
 import { POCKETS, keep, relics, wear, type Relics } from '../relics';
 import { setBest, wonSoFar } from '../save';
 import { tr } from '../i18n';
+import { slack } from '../engine/touch';
 import { C, drawRelic, panel, plaque, type App, type Scene } from './app';
 import { NightScene } from './night';
 import { TitleScene, dusk, frame } from './title';
@@ -18,6 +19,7 @@ const GO = BOONS.length;
 const BACK = GO + 1;
 
 export class PackScene implements Scene {
+  readonly pad = { hands: 'leave' } as const;
   /** Which of the things, then the button, then the way back. */
   private sel = GO;
   private r: Relics;
@@ -40,7 +42,7 @@ export class PackScene implements Scene {
     });
     if (i >= 0) return i;
     if (x >= 150 && x < 330 && y >= 224 && y < 246) return GO;
-    return x >= 200 && x < 280 && y >= 250 && y < 266 ? BACK : -1;
+    return x >= 200 && x < 280 && y >= 250 - slack() / 4 && y < 266 + slack() ? BACK : -1;
   }
   private choose(): void {
     const { app } = this;

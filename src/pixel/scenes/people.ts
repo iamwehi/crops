@@ -5,6 +5,7 @@ import { px } from '../art/paint';
 import { LINE, SAY_LINE, drawText, wrap } from '../engine/font';
 import { H, W, type Ctx } from '../engine/screen';
 import { sentences } from '../i18n';
+import { forHands } from './lines';
 import { C, INKS, panel, picture, plaque, type App, type Scene } from './app';
 
 export interface Card { look: string | null; name: string; text: string }
@@ -70,6 +71,6 @@ export class PeopleScene implements Scene {
     const step = lines.length > ROWS ? LINE : SAY_LINE;
     lines.slice(0, ROWS + 1).forEach((l, k) => drawText(c, l, x + 92, y + 36 + k * step, INKS.text, { shadow: '#e2c08a' }));
     this.cards.forEach((_, k) => px(c, k === this.i ? C.gold : '#6a5c94', Math.round(W / 2) - this.cards.length * 5 + k * 10, y + h + 12, 5, 5));
-    if (Math.floor(this.app.time * 1.4) % 2) drawText(c, 'Enter', W / 2, y + h + 24, C.text, { align: 'center', shadow: '#0c0828' });
+    if (Math.floor(this.app.time * 1.4) % 2) drawText(c, forHands('Enter', 'Tap'), W / 2, y + h + 24, C.text, { align: 'center', shadow: '#0c0828' });
   }
 }

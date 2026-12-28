@@ -6,12 +6,15 @@ import { R } from '../art/palette';
 import { GLOW, drawSpirit, drawSpiritLights, spiritIcon, spiritSprite } from '../art/spirits';
 import { LINE, drawBits, drawText, measure, wrap } from '../engine/font';
 import { FIGHT, gpu } from '../engine/gpu';
+import { touching } from '../engine/touch';
 import type { Button } from '../engine/input';
 import { H, W, type Ctx } from '../engine/screen';
 import { Fight, SPIRITS, type Spirit, type SpiritKind, type Stats } from '../night/fight';
 import { SPIRIT_INFO, type Boon } from '../night/muster';
 import { MH, MW, TILE } from '../world/maps';
 import { C, List, drawRelic, panel, para, type App, type Scene } from './app';
+import { forHands } from './lines';
+import type { Pad } from './thumbs';
 import { sightThing, type Sight } from './sights';
 import { World, castOf, dirOf, shadow, type Light, type Thing } from './world';
 
@@ -107,6 +110,23 @@ export class NightScene implements Scene {
     this.world.look(lamp.x, lamp.y);
   }
 
+  get pad(): Pad {
+    if (this.phase !== 'fight') return { hands: 'menu' };
+    return { hands: this.plan.endless ? 'endless' : 'night', glow: this.fight.player.meter >= 100 ? 'burst' : undefined };
+  }
+  /** A thumb has no pointer to aim with: it strikes at whatever is nearest, if a blow would reach it, and else the way it faces. */
+  private nearest(): { x: number; y: number } | null {
+    const { player: p, spirits, cfg } = this.fight;
+    let best: Spirit | null = null;
+    let least = Infinity;
+    for (const s of spirits) {
+      if (s.rise > 0) continue;
+      const d = Math.hypot(s.x - p.x, s.y - p.y) - SPIRITS[s.kind].r;
+      if (d < least) [best, least] = [s, d];
+    }
+    return best && least < cfg.stats.reach + 8 ? { x: best.x, y: best.y } : null;
+  }
+
   update(dt: number): void {
     const { input, audio } = this.app;
     const f = this.fight;
@@ -127,8 +147,8 @@ export class NightScene implements Scene {
       this.freeze -= dt;
       if (this.freeze <= 0) {
         const a = input.axis();
-        const mouse = input.mouse.active ? this.world.under(input.mouse.x, input.mouse.y) : null;
-        f.update(dt, { ...a, attack: input.down('attack') || input.pressed('attack') || input.mouse.click, dash: input.pressed('dash') || input.mouse.right, burst: input.pressed('burst'), aim: input.mouse.click ? mouse : null });
+        const aim = input.mouse.click ? this.world.under(input.mouse.x, input.mouse.y) : touching() ? this.nearest() : null;
+        f.update(dt, { ...a, attack: input.down('attack') || input.pressed('attack') || input.mouse.click, dash: input.pressed('dash') || input.mouse.right, burst: input.pressed('burst'), aim });
         this.walk = f.player.moving ? this.walk + dt * 9 : 0;
       }
       if (f.wave >= 0 && f.cfg.waves[f.wave]?.includes('throne')) audio.music('boss');
@@ -176,7 +196,8 @@ export class NightScene implements Scene {
     const over = boons.findIndex((_, i) => input.mouse.x >= x + i * 80 && input.mouse.x < x + i * 80 + 62 && input.mouse.y >= y && input.mouse.y < y + 62);
     if (over >= 0 && (input.mouse.moved || input.mouse.click)) this.list.sel = over;
     if (this.list.sel !== was) audio.play('move');
-    if (!input.pressed('ok') && !(input.mouse.click && over >= 0)) return null;
+    // A finger cannot hover: its first tap shows what the thing does, the second takes it.
+    if (!input.pressed('ok') && !(input.mouse.click && over >= 0 && !(touching() && over !== was))) return null;
     audio.play('ok');
     return this.list.sel;
   }
@@ -209,7 +230,7 @@ export class NightScene implements Scene {
       this.list = new List(this.plan.boons.length ? this.plan.boons.map((b) => ({ text: b.name, note: b.text })) : [{ text: 'Go in', note: 'The street is quiet.' }]);
     } else {
       this.phase = 'lost';
-      this.list = new List(this.plan.endless ? [{ text: 'Light the lamp again' }, { text: 'Back to the title' }] : [{ text: 'Try again', note: 'Costs nothing.' }, { text: 'Give up the night', color: C.red, note: 'A darker city, and one random trait goes down.' }]);
+      this.list = new List(this.plan.endless ? [{ text: 'Light the lamp again' }, { text: 'Back to the title' }] : [{ text: 'Try again', note: 'Costs nothing.' }, { text: 'Give up the night', color: C.red, note: 'A darker city, and one random trait goes down.' }], true);
     }
   }
 
@@ -459,7 +480,7 @@ export class NightScene implements Scene {
     const f = this.fight;
     const p = f.player;
     const ready = p.meter >= 100;
-    const light = ready ? 'light ready: Q' : 'light';
+    const light = ready ? forHands('light ready: Q', 'light ready') : 'light';
     // Lit windows can be behind this: keep it readable.
     px(c, 'rgba(13,10,20,0.72)', 4, 4, Math.max(p.max * 11 + 8, 84 + Math.max(measure('lamp'), measure(light))), 38);
     for (let i = 0; i < p.max; i++) {
@@ -513,10 +534,10 @@ export class NightScene implements Scene {
       cy += step;
     }
     if (this.plan.teach) {
-      drawText(c, 'WASD move · J or click strike · Space dash · Q light, when full', W / 2, cy + 3, C.text, { align: 'center' });
+      drawText(c, forHands('WASD move · J or click strike · Space dash · Q light, when full', 'Drag to move · buttons: strike, dash, light when full'), W / 2, cy + 3, C.text, { align: 'center' });
       drawText(c, 'Keep the lamp burning until the street is quiet.', W / 2, cy + 15, C.dim, { align: 'center' });
     }
-    if (Math.floor(t * 2) % 2) drawText(c, 'Enter to go out', W / 2, y + h - 16, C.gold, { align: 'center' });
+    if (Math.floor(t * 2) % 2) drawText(c, forHands('Enter to go out', 'Tap to go out'), W / 2, y + h - 16, C.gold, { align: 'center' });
   }
 
   private after(c: Ctx): void {
@@ -529,7 +550,7 @@ export class NightScene implements Scene {
     drawText(c, won ? 'The street is quiet' : this.fight.lamp.hp <= 0 ? 'The lamp is out' : 'You are down', W / 2, y + 12, won ? C.gold : C.red, { align: 'center', scale: 2 });
     const note = won ? '' : this.plan.endless ? `${this.fight.slain} laid to rest, in ${this.fight.wave + 1} waves.` : 'If you give up, what came up keeps the street. The city wakes darker, and a trait goes with it.';
     para(c, note, 82, y + 36, W - 164, '#d5cbb8');
-    this.list.draw(c, 80, y + 66, W - 160, 44);
+    this.list.draw(c, 80, y + 66, W - 160, Math.max(44, this.list.height(W - 160)));
     const it = this.list.items[this.list.sel];
     if (it?.note) drawText(c, it.note, W / 2, y + 122, it.color ?? C.green, { align: 'center' });
   }

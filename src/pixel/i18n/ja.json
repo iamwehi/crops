@@ -1366,5 +1366,14 @@
  "Without you, the city became what your tools allowed. Whatever you meant by them, your successor meant something else.": "あなたが去り、街はあなたの道具が許すとおりになった。あなたがどんなつもりでも、後継者のつもりは違った。",
  "Settings": "設定",
  "Music: on": "音楽：オン",
- "Music: off": "音楽：オフ"
+ "Music: off": "音楽：オフ",
+  "Tap to go out": "タップして外へ",
+  "Drag to move · buttons: strike, dash, light when full": "ドラッグで移動 · ボタンで打つ、ダッシュ、光（満ちたら）",
+  "Map: where else tonight, or home": "地図：今夜の行き先を選ぶ、または帰る",
+  "Visits left tonight: {0}  (map)": "今夜の訪問：あと{0}か所  （地図）",
+  "No visits left. Open the map to go home.": "今夜の訪問は終わり。地図を開いて帰ろう。",
+  "light ready": "光が満ちた",
+  "Tap": "タップ",
+  "Full screen: on": "全画面：オン",
+  "Full screen: off": "全画面：オフ"
 }

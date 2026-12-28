@@ -2,6 +2,7 @@ import { ATTRS, ATTR_INFO, ATTR_MIN, type Attr } from '../../v2/game/skills';
 import { Game, newState } from '../../v2/game/game';
 import type { Button } from '../engine/input';
 import { rngFor } from '../../engine/rng';
+import { slack, touching } from '../engine/touch';
 import { R, type Ramp } from '../art/palette';
 import { drawPerson } from '../art/people';
 import { blob, px } from '../art/paint';
@@ -59,7 +60,7 @@ export class TitleScene implements Scene {
     const { input, audio } = this.app;
     const { mouse } = input;
     const b = this.board;
-    const over = mouse.x >= b.x && mouse.x < b.x + b.w && mouse.y >= b.y && mouse.y < b.y + b.h;
+    const over = mouse.x >= b.x - slack() && mouse.x < b.x + b.w + slack() && mouse.y >= b.y - slack() && mouse.y < b.y + b.h + slack();
     const was = this.corner;
     if (mouse.moved || mouse.click) this.corner = over;
     if (input.pressed('right') || input.pressed('east')) this.corner = true;
@@ -71,7 +72,7 @@ export class TitleScene implements Scene {
       return void nextLang();
     }
     // The key that leaves the corner does not also move along the list.
-    if (was && !mouse.click) return;
+    if (was && !mouse.click && !mouse.wheel) return;
     const i = this.list.update(this.app);
     if (i !== null) this.acts[i]!();
   }
@@ -98,7 +99,7 @@ export class TitleScene implements Scene {
     };
     // On one line, at either end: together they fit the narrowest screen.
     if (best()) board(bestLine(best()), 14, H - 14);
-    board(KEYS_LINE, W - 8 - measure(KEYS_LINE), H - 14);
+    if (!touching()) board(KEYS_LINE, W - 8 - measure(KEYS_LINE), H - 14);
   }
 }
 
@@ -117,6 +118,7 @@ const cardX = (i: number): number => 15 + i * (CW + 6);
 
 /** Four cards, pick two: those start at 3, the others at 1. */
 class CreateScene implements Scene {
+  readonly pad = { hands: 'leave' } as const;
   private picks: Attr[] = [];
   /** 0 to 3 are the cards, 4 takes the seal, 5 goes back. */
   private sel = 0;
@@ -149,7 +151,7 @@ class CreateScene implements Scene {
     const [x, y] = [mx - this.ox, my - this.oy];
     if (y >= CY && y < CY + CH) return ATTRS.findIndex((_, i) => x >= cardX(i) && x < cardX(i) + CW);
     if (y >= 212 && y < 234 && x >= 150 && x < 330) return 4;
-    return y >= 240 && y < 258 && x >= 200 && x < 280 ? 5 : -1;
+    return y >= 240 - slack() / 2 && y < 258 + slack() && x >= 200 && x < 280 ? 5 : -1;
   }
   update(): void {
     const { input, audio } = this.app;

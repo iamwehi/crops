@@ -1366,5 +1366,14 @@
  "Without you, the city became what your tools allowed. Whatever you meant by them, your successor meant something else.": "Sin ti, la ciudad se convirtió en lo que tus herramientas permitían. Quisieras lo que quisieras con ellas, tu sucesor quiso otra cosa.",
  "Settings": "Ajustes",
  "Music: on": "Música: sí",
- "Music: off": "Música: no"
+ "Music: off": "Música: no",
+  "Tap to go out": "Toca para salir",
+  "Drag to move · buttons: strike, dash, light when full": "Arrastra: mover · botones: golpe, impulso, luz si está llena",
+  "Map: where else tonight, or home": "Mapa: otro lugar esta noche, o a casa",
+  "Visits left tonight: {0}  (map)": "Visitas que te quedan esta noche: {0}  (mapa)",
+  "No visits left. Open the map to go home.": "No te quedan visitas. Abre el mapa para ir a casa.",
+  "light ready": "luz lista",
+  "Tap": "Toca",
+  "Full screen: on": "Pantalla completa: sí",
+  "Full screen: off": "Pantalla completa: no"
 }

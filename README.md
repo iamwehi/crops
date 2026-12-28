@@ -41,6 +41,11 @@ lamp burning against the spirits that come up out of the paving.
 - **The night changes no decree.** It never writes to v1's state. `src/pixel/save.test.ts` holds it to that.
 - **Voice, Source, Veil and Ward** also set reach, light, dash and health.
 - Keys: WASD move, J or click strike, Space (or Shift, K) dash by day and night, Q light, E talk, M map, Tab journal, N end the day, 0 sound. In menus H, J, K and L go left, down, up and right.
+- On a phone or tablet: drag anywhere to walk, tap to go somewhere, talk or choose, swipe to move through a list. Buttons for the
+  thumbs strike, dash and light at night, and talk, dash and open the map and journal by day (`scenes/thumbs.ts`). They lie over the
+  picture when the phone is on its side, and on a deck under it when upright. A thumb cannot aim, so a strike turns to the
+  nearest spirit within reach. Where a tap would act on something not yet read, the first tap only chooses. Touch and keys
+  can be mixed; what was used last decides what is shown (`engine/touch.ts`).
 - After the decree the game asks before the night begins; until then the day can be walked out
   (`story/rest.ts`), with a button in the corner to go on.
 - Places join at their edges (`world/roads.ts`): walk off along a road, or use the map.

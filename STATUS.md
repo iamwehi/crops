@@ -13,6 +13,8 @@ dialogue files are unchanged.
 Later still: people who insist before a decree, Wren's account of the nights, hints of the disasters, hidden weight for
 stability and prosperity at night, and a card for each person after the verdict. The user turned down limiting whom
 the Ruler can hear in a day.
+2026-12-23: made playable by touch, on its side and upright (README, *Keys*). Checked in emulated phones and a tablet, Chromium and
+WebKit; not yet on a real phone.
 Staged v2 work as it stood before this change: tree `10de403406c69703fae68114aef6ced496003647`.
 
 ## Current state (2026-12-03, round 5 closed: critic round 5's six blocking items and its should-fix list done; critic round 6 next)

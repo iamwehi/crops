@@ -15,6 +15,12 @@ describe('the screen', () => {
     expect(w * scale).toBeGreaterThanOrEqual(dw - 1);
     expect(h * scale).toBeGreaterThanOrEqual(dh - 1);
   });
+  it.each([[2532, 1170], [1334, 640], [2400, 1080], [2048, 1400]])('is as large as it goes on a phone or tablet of %i by %i', (dw, dh) => {
+    const { w, h, scale } = shape(dw, dh, true);
+    expect(scale).toBeCloseTo(Math.min(dw / 480, dh / 270));
+    expect(w * scale).toBeGreaterThanOrEqual(dw - 1);
+    expect(h * scale).toBeGreaterThanOrEqual(dh - 1);
+  });
   it('is never smaller than the layout needs, nor larger than a map', () => {
     for (const [dw, dh] of [[300, 200], [390, 844], [5120, 1440], [500, 2000]] as const) {
       const { w, h } = shape(dw, dh);

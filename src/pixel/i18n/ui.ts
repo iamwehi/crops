@@ -4,6 +4,8 @@ export const UI = [
   'By day you rule. By night it comes up to see you.', 'How it ended', 'Continue', 'A new rule', 'The endless night', 'Endings', 'Sound: on', 'Sound: off', 'Language: {0}',
   'Arrows or WASD · Enter · mouse · gamepad', 'Endless best: {0}', 'That save cannot be read', 'Sound on', 'Sound off',
   'Settings', 'Music: on', 'Music: off',
+  // For fingers
+  'Tap to go out', 'Drag to move · buttons: strike, dash, light when full', 'Map: where else tonight, or home', 'Visits left tonight: {0}  (map)', 'No visits left. Open the map to go home.', 'light ready', 'Tap', 'Full screen: on', 'Full screen: off',
   // Choosing traits
   'Pick your two best traits', 'They start at 3, the other two at 1. Lose a night, and one of them can slip.', 'Take the seal', 'Pick {0} more', 'Back', 'Replaces your kept reign.', 'By day', 'By night', 'PICKED', 'Pick',
   'Win people over', 'Longer reach', 'Know machines', 'Bigger light', 'Read people', 'More dashes', 'Spot the danger', 'More hearts',

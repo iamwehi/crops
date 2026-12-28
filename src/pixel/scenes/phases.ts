@@ -5,6 +5,7 @@ import { px } from '../art/paint';
 import { drawText, measure } from '../engine/font';
 import type { Ctx } from '../engine/screen';
 import { C } from './app';
+import { forHands } from './lines';
 
 export type Phase = 'day' | 'evening' | 'night';
 const NAME: Record<Phase, string> = { day: 'Day', evening: 'Evening', night: 'Night' };
@@ -31,4 +32,4 @@ export function visitsLeft(g: Game): number | null {
   if (!g.walkId || g.s.aftermath) return null;
   return Math.max(0, getWalk(g.story, g.walkId).visits - g.run.visits.filter((v) => v.walk.id === g.walkId).length);
 }
-export const visitsLine = (n: number): string => (n ? `Visits left tonight: ${n}  (M map)` : 'No visits left. Open the map (M) to go home.');
+export const visitsLine = (n: number): string => (n ? `Visits left tonight: ${n}${forHands('  (M map)', '  (map)')}` : forHands('No visits left. Open the map (M) to go home.', 'No visits left. Open the map to go home.'));

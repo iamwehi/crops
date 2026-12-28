@@ -2,6 +2,7 @@
 import { drawText } from '../engine/font';
 import { H, W, type Ctx } from '../engine/screen';
 import { C, type App, type Scene } from './app';
+import { forHands } from './lines';
 import { TitleScene } from './title';
 
 export class DiedScene implements Scene {
@@ -29,6 +30,6 @@ export class DiedScene implements Scene {
     c.globalAlpha = k;
     drawText(c, 'YOU DIED', W / 2, mid - 24, '#c01c30', { align: 'center', scale: 6 });
     c.globalAlpha = 1;
-    if (this.t > 3 && Math.floor(this.t * 1.4) % 2) drawText(c, 'Enter', W / 2, H - 24, C.dim, { align: 'center' });
+    if (this.t > 3 && Math.floor(this.t * 1.4) % 2) drawText(c, forHands('Enter', 'Tap'), W / 2, H - 24, C.dim, { align: 'center' });
   }
 }

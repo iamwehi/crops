@@ -8,13 +8,17 @@ import { rngFor } from '../../engine/rng';
 import { R, type Ramp } from '../art/palette';
 import { blob, px } from '../art/paint';
 import { relic } from '../art/relics';
+import { slack, touching } from '../engine/touch';
 import { Settings, drawWheel, overWheel } from './settings';
+import { Thumbs, type Pad } from './thumbs';
 
 export interface Scene {
   update(dt: number): void;
   draw(c: Ctx): void;
   /** Whether the settings can be opened now, by the wheel in the corner. */
   readonly wheel?: boolean;
+  /** What there is for thumbs to do. Nothing said: reading and picking. */
+  readonly pad?: Pad;
 }
 export interface Assets { portraits: Map<string, HTMLCanvasElement> }
 
@@ -28,6 +32,7 @@ export const ATTR_COLOR = { voice: '#ffae54', source: '#6ce0ae', veil: '#bca4ff'
 export class App {
   readonly audio = new Audio();
   readonly input: Input;
+  private readonly thumbs: Thumbs;
   scene: Scene | null = null;
   time = 0;
   private settings: Settings | null = null;
@@ -37,6 +42,11 @@ export class App {
 
   constructor(readonly screen: Screen, readonly story: Story, readonly script: Script, readonly assets: Assets) {
     this.input = new Input(screen.canvas, (x, y) => screen.toScreen(x, y), () => this.audio.unlock());
+    this.thumbs = new Thumbs(this.input, screen);
+    // A call, or another app: the fight waits.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && touching() && !this.settings && !this.next && ['night', 'endless'].includes(this.scene?.pad?.hands ?? '')) this.openSettings();
+    });
   }
   /** Fade to black, change the scene, fade back. */
   go(make: () => Scene): void {
@@ -91,6 +101,7 @@ export class App {
   }
   draw(): void {
     const c = this.screen.ctx;
+    this.thumbs.show(this.next ? null : this.settings ? { hands: 'menu' } : (this.scene?.pad ?? { hands: 'menu' }));
     this.screen.reset();
     this.scene?.draw(c);
     this.settings?.draw(c);
@@ -374,13 +385,16 @@ export function seal(c: Ctx, x: number, y: number): void {
 
 export interface Item { text: string; color?: string; disabled?: boolean; note?: string; /** Why it is closed: under it, in its own colour. */ why?: string; /** A thing from the paving, by id. */ icon?: string }
 const rowsOf = (it: Item, w: number): Array<{ text: string; why: boolean }> => [...wrap(it.text, w - 14).map((text) => ({ text, why: false })), ...(it.why ? wrap(it.why, w - 14).map((text) => ({ text, why: true })) : [])];
-/** A list to pick from by keys, wheel or mouse. Long items wrap; long lists scroll. */
+/** Rows stand further apart for fingers. */
+const roomy = (): number => slack();
+/** A list to pick from by keys, wheel, mouse or finger. Long items wrap; long lists scroll. */
 export class List {
   sel = 0;
   private top = 0;
   private rows: Array<{ i: number; y: number; h: number }> = [];
   private box = { x: 0, y: 0, w: 0, h: 0 };
-  constructor(public items: Item[]) {
+  /** `careful`: what a row does is told only once it is chosen, so a finger, which cannot hover, chooses first and takes with a second tap. */
+  constructor(public items: Item[], private careful = false) {
     this.sel = Math.max(0, items.findIndex((x) => !x.disabled));
   }
   set(items: Item[]): void {
@@ -388,7 +402,7 @@ export class List {
     this.sel = Math.min(this.sel, Math.max(0, items.length - 1));
   }
   height(w: number): number {
-    return this.items.reduce((n, it) => n + rowsOf(it, w).length * LINE + 2, 0);
+    return this.items.reduce((n, it) => n + rowsOf(it, w).length * LINE + 2 + roomy(), 0);
   }
   update(app: App): number | null {
     const { input } = app;
@@ -402,7 +416,7 @@ export class List {
     const over = inside ? this.rows.find((r) => y >= r.y && y < r.y + r.h) : undefined;
     if (over && (input.mouse.moved || input.mouse.click)) this.sel = over.i;
     if (this.sel !== was) app.audio.play('move');
-    if (input.pressed('ok') || (input.mouse.click && over)) {
+    if (input.pressed('ok') || (input.mouse.click && over && !(this.careful && touching() && over.i !== was))) {
       if (this.items[this.sel]!.disabled) return null;
       app.audio.play('ok');
       return this.sel;
@@ -413,7 +427,8 @@ export class List {
     this.box = { x, y, w, h };
     this.rows = [];
     const lines = this.items.map((it) => rowsOf(it, w));
-    const hs = lines.map((l) => l.length * LINE + 2);
+    const air = roomy();
+    const hs = lines.map((l) => l.length * LINE + 2 + air);
     if (this.sel < this.top) this.top = this.sel;
     const sum = (a: number, b: number): number => hs.slice(a, b + 1).reduce((p, q) => p + q, 0);
     while (this.top < this.sel && sum(this.top, this.sel) > h) this.top++;
@@ -424,13 +439,14 @@ export class List {
       const it = this.items[i]!;
       if (i === this.sel) {
         plaque(c, x, cy - 1, w, hs[i]!, it.disabled);
+        const mid = cy + air / 2;
         const G = it.disabled ? [C.dim, '#7a6c9c'] : [R.gold[4], R.gold[2]];
         for (let k = 0; k < 4; k++) {
-          px(c, G[0]!, x + 3 + k, cy + 3 + k, 1, 4 - k);
-          px(c, G[1]!, x + 3 + k, cy + 7, 1, 4 - k);
+          px(c, G[0]!, x + 3 + k, mid + 3 + k, 1, 4 - k);
+          px(c, G[1]!, x + 3 + k, mid + 7, 1, 4 - k);
         }
       }
-      lines[i]!.forEach((l, k) => drawText(c, l.text, x + 10, cy + 3 + k * LINE, l.why ? '#e8a878' : it.disabled ? '#a094c0' : (it.color ?? C.text), { shadow: UNDER }));
+      lines[i]!.forEach((l, k) => drawText(c, l.text, x + 10, cy + air / 2 + 3 + k * LINE, l.why ? '#e8a878' : it.disabled ? '#a094c0' : (it.color ?? C.text), { shadow: UNDER }));
       this.rows.push({ i, y: cy, h: hs[i]! });
       cy += hs[i]!;
     }

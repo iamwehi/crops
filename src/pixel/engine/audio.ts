@@ -38,9 +38,9 @@ export class Audio {
     }
   }
 
-  /** Browsers only let sound start from a key press or click. */
+  /** Browsers only let sound start from a key press or click. A phone also stops it for a call, and wants to be asked again. */
   unlock(): void {
-    if (this.ac) return void (this.ac.state === 'suspended' && this.ac.resume());
+    if (this.ac) return void (this.ac.state !== 'running' && this.ac.resume());
     const ac = (this.ac = new AudioContext());
     this.out = ac.createGain();
     this.out.gain.value = this.muted ? 0 : 0.5;

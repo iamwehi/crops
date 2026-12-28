@@ -1366,5 +1366,14 @@
  "Without you, the city became what your tools allowed. Whatever you meant by them, your successor meant something else.": "没有你，城市成了你的工具允许它成为的样子。不管你当初是什么用意，你的继任者另有用意。",
  "Settings": "设置",
  "Music: on": "音乐：开",
- "Music: off": "音乐：关"
+ "Music: off": "音乐：关",
+  "Tap to go out": "点击出门",
+  "Drag to move · buttons: strike, dash, light when full": "拖动移动 · 按键：攻击、冲刺、放光（蓄满时）",
+  "Map: where else tonight, or home": "地图：今晚还能去哪儿，或者回家",
+  "Visits left tonight: {0}  (map)": "今晚还能走访：{0}  （地图）",
+  "No visits left. Open the map to go home.": "走访次数用完了。打开地图回家。",
+  "light ready": "光已蓄满",
+  "Tap": "点击",
+  "Full screen: on": "全屏：开",
+  "Full screen: off": "全屏：关"
 }
