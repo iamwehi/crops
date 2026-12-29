@@ -290,6 +290,20 @@ bun run preview   # serve dist/ locally
 `dist/` uses relative asset paths and makes no network calls, so you can upload it
 to any static host, at any sub-path.
 
+### Container and releases
+
+```sh
+podman build -t crops .                     # Bun builds, unprivileged nginx serves
+podman run --rm -p 8080:8080 crops          # http://localhost:8080
+scripts/smoke-container.sh crops            # what CI checks (ENGINE=docker for Docker)
+```
+
+- **CI** (`.github/workflows/ci.yml`) typechecks, tests, lints and auto-plays the story, then builds and smoke-tests the
+  image. A push to `main` that passes is published as `ghcr.io/iamwehi/crops:edge`, for amd64 and arm64.
+- **Release** (`.github/workflows/release.yml`): set `version` in `package.json`, commit, then push the matching tag, for example
+  `git tag v0.2.0 && git push origin v0.2.0`. After the same checks it publishes `:0.2.0`, `:0.2` and `:latest`, and a GitHub
+  release with the built site attached. A tag such as `v0.2.0-rc.1` is a prerelease and leaves `:latest` alone.
+
 ## URL parameters
 
 | Param | Effect |

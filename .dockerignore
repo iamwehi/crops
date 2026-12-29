@@ -1,0 +1,15 @@
+# Read by both Docker and Podman. Raw art and notes are not needed to build the site.
+.git
+.github
+.claude
+.DS_Store
+*.log
+node_modules
+dist
+/archive
+/assets
+/docs
+/refs
+/scripts
+/Containerfile
+*.md
