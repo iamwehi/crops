@@ -29,11 +29,13 @@ jobs:
   ci:
     needs: version
     uses: ./.github/workflows/ci.yml
-    # publish-edge asks for packages: write. It is skipped on tags, but GitHub
-    # refuses to start the workflow unless the caller grants it.
+    # publish-edge and pages ask for these. They are skipped on tags, but GitHub
+    # refuses to start the workflow unless the caller grants them.
     permissions:
       contents: read
       packages: write
+      pages: write
+      id-token: write
 
   image:
     needs: ci

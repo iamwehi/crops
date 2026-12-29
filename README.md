@@ -300,6 +300,7 @@ scripts/smoke-container.sh crops            # what CI checks (ENGINE=docker for 
 
 - **CI** (`.github/workflows/ci.yml`) typechecks, tests, lints and auto-plays the story, then builds and smoke-tests the
   image. A push to `main` that passes is published as `ghcr.io/iamwehi/crops:edge`, for amd64 and arm64.
+- **GitHub Pages**: the same push puts the site on <https://iamwehi.github.io/crops/>, so it follows `main`, not the last release.
 - **Release** (`.github/workflows/release.yml`): set `version` in `package.json`, commit, then push the matching tag, for example
   `git tag v0.2.0 && git push origin v0.2.0`. After the same checks it publishes `:0.2.0`, `:0.2` and `:latest`, and a GitHub
   release with the built site attached. A tag such as `v0.2.0-rc.1` is a prerelease and leaves `:latest` alone.
