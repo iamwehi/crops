@@ -14,5 +14,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
+    // Some tests walk every path of the story, which takes over 5 s on GitHub's runners.
+    testTimeout: 30_000,
   },
 });
